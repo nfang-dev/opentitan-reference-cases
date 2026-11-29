@@ -17,7 +17,7 @@
     "behavior": "The answer describes how the design reacts to a condition."
   },
   "review": {
-    "date": null,
+    "date": "2026-11-29",
     "method": "Every target passage was read against the source text at the recorded revision and confirmed to answer its question. Every passage that either method ranked in its first three for a question, but that was not a target, was read; the ones that state at least part of the answer were added as targets."
   },
   "queries": [
@@ -35,9 +35,17 @@
             229
           ],
           "quote": "one `rng_b` value (i.e. a symbol) every two clock cycles"
+        },
+        {
+          "path": "hw/ip/entropy_src/README.md",
+          "lines": [
+            22,
+            22
+          ],
+          "quote": "maximum rate of one symbol every second clock cycle"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N02",
@@ -53,9 +61,25 @@
             23
           ],
           "quote": "384 bits instead of 2048 bits"
+        },
+        {
+          "path": "hw/ip/entropy_src/doc/theory_of_operation.md",
+          "lines": [
+            31,
+            31
+          ],
+          "quote": "By default, 512 tested symbols are used."
+        },
+        {
+          "path": "hw/ip/entropy_src/README.md",
+          "lines": [
+            75,
+            75
+          ],
+          "quote": "In boot-time / bypass mode health checks only operate on a window of 384 bits."
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N03",
@@ -73,7 +97,7 @@
           "quote": "register twelve times"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N04",
@@ -99,7 +123,7 @@
           "quote": "already triggered to finalize computation"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N05",
@@ -125,7 +149,7 @@
           "quote": "Whilst the FIFO is full, the HMAC will block writes"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N06",
@@ -149,9 +173,17 @@
             127
           ],
           "quote": "up to 512-bit for SHA-2 256"
+        },
+        {
+          "path": "hw/ip/hmac/README.md",
+          "lines": [
+            32,
+            32
+          ],
+          "quote": "1024-bit keys are not supported for SHA-2 256 where the block size is 512-bit"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N07",
@@ -167,9 +199,17 @@
             30
           ],
           "quote": "41 ns"
+        },
+        {
+          "path": "hw/ip/i3c/doc/integration_notes.md",
+          "lines": [
+            70,
+            70
+          ],
+          "quote": "must be <= 41 ns"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N08",
@@ -185,9 +225,17 @@
             26
           ],
           "quote": "does not support the Secondary Controller role"
+        },
+        {
+          "path": "hw/ip/i3c/README.md",
+          "lines": [
+            79,
+            79
+          ],
+          "quote": "it does not support the Secondary Controller role"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N09",
@@ -205,7 +253,7 @@
           "quote": "Not implemented"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N10",
@@ -229,9 +277,25 @@
             63
           ],
           "quote": "the SCL signal is still being driven in push-pull mode"
+        },
+        {
+          "path": "hw/ip/i3c/doc/integration_notes.md",
+          "lines": [
+            137,
+            137
+          ],
+          "quote": "SCL is always driven in push-pull mode by the Active Controller"
+        },
+        {
+          "path": "hw/ip/i3c/doc/design_parameters.md",
+          "lines": [
+            72,
+            72
+          ],
+          "quote": "It is driven in push-pull mode"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N11",
@@ -247,9 +311,17 @@
             55
           ],
           "quote": "limited to 24"
+        },
+        {
+          "path": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            406,
+            406
+          ],
+          "quote": "has 24 strokes"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N12",
@@ -275,7 +347,7 @@
           "quote": "This transition is not permanent"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N13",
@@ -293,7 +365,7 @@
           "quote": "errors should return silently"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N14",
@@ -311,7 +383,7 @@
           "quote": "This contains SRAM and NVM scrambling keys"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N15",
@@ -337,7 +409,7 @@
           "quote": "This check applies to LIFE_CYCLE, HW_CFG* and SECRET* partitions."
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N16",
@@ -353,9 +425,17 @@
             192
           ],
           "quote": "pauses background checks on this partition"
+        },
+        {
+          "path": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            193,
+            193
+          ],
+          "quote": "to disable the background consistency checks of the life cycle OTP partition"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N17",
@@ -381,7 +461,7 @@
           "quote": "the FSM transitions to the `END` state"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N18",
@@ -397,9 +477,25 @@
             31
           ],
           "quote": "between 1 and 64 bits in length"
+        },
+        {
+          "path": "hw/ip/pattgen/README.md",
+          "lines": [
+            24,
+            24
+          ],
+          "quote": "pattern of up to 64 bits"
+        },
+        {
+          "path": "hw/ip/pattgen/README.md",
+          "lines": [
+            44,
+            44
+          ],
+          "quote": "Each channel can send a pattern of up to 64 bits."
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N19",
@@ -415,9 +511,17 @@
             45
           ],
           "quote": "By default, the `pcl` and `pda` outputs are zero when pattgen is inactive"
+        },
+        {
+          "path": "hw/ip/pattgen/README.md",
+          "lines": [
+            96,
+            96
+          ],
+          "quote": "set to a level that can be configured"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N20",
@@ -443,7 +547,7 @@
           "quote": "Only priority of the interrupt greater than"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N21",
@@ -459,9 +563,17 @@
             52
           ],
           "quote": "that edge will be ignored"
+        },
+        {
+          "path": "hw/ip_templates/rv_plic/doc/theory_of_operation.md",
+          "lines": [
+            86,
+            86
+          ],
+          "quote": "won't be re-asserted if a new event for the"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N22",
@@ -479,7 +591,7 @@
           "quote": "the accumulation threshold shall be set to 0"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N23",
@@ -497,7 +609,7 @@
           "quote": "roughly every 500k cycles"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N24",
@@ -515,7 +627,7 @@
           "quote": "terminal `FsmError` state"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N25",
@@ -539,9 +651,17 @@
             162
           ],
           "quote": "If the checksum matches, the correction was valid"
+        },
+        {
+          "path": "hw/ip/rram_ctrl/doc/programmers_guide.md",
+          "lines": [
+            280,
+            280
+          ],
+          "quote": "On a mismatch, raise a fatal alert instead of rewriting the word."
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N26",
@@ -557,9 +677,25 @@
             112
           ],
           "quote": "Start at a 16-byte aligned address"
+        },
+        {
+          "path": "hw/ip/rram_ctrl/doc/programmers_guide.md",
+          "lines": [
+            86,
+            86
+          ],
+          "quote": "The address must be 16-byte (128-bit) aligned"
+        },
+        {
+          "path": "hw/ip/rram_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            653,
+            653
+          ],
+          "quote": "aligned to an RRAM word boundary (16 bytes)"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N27",
@@ -585,7 +721,7 @@
           "quote": "with the exception of `fault_status.phy_relbl_err`"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N28",
@@ -617,9 +753,17 @@
             154
           ],
           "quote": "takes 12/14/16 cycles"
+        },
+        {
+          "path": "hw/ip/aes/README.md",
+          "lines": [
+            35,
+            35
+          ],
+          "quote": "12/14/16 clock cycles (unmasked implementation)"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N29",
@@ -635,9 +779,17 @@
             23
           ],
           "quote": "there is no such initial delay upon changing the key"
+        },
+        {
+          "path": "hw/ip/aes/doc/theory_of_operation.md",
+          "lines": [
+            254,
+            254
+          ],
+          "quote": "equals the start key for decryption"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N30",
@@ -661,9 +813,17 @@
             198
           ],
           "quote": "The DOM S-Box has a latency of 5 clock cycles."
+        },
+        {
+          "path": "hw/ip/aes/doc/theory_of_operation.md",
+          "lines": [
+            311,
+            311
+          ],
+          "quote": "By default, the AES unit uses domain-oriented masking (DOM)"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N31",
@@ -687,9 +847,17 @@
             79
           ],
           "quote": "no software influence over the clock state is allowed"
+        },
+        {
+          "path": "hw/top_earlgrey/ip_autogen/clkmgr/doc/theory_of_operation.md",
+          "lines": [
+            102,
+            102
+          ],
+          "quote": "only transactional, infrastructural and peripheral groups can be influenced by"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N32",
@@ -713,9 +881,25 @@
             187
           ],
           "quote": "the clock dividers are hardwired and have no software control"
+        },
+        {
+          "path": "hw/top_earlgrey/ip_autogen/clkmgr/doc/theory_of_operation.md",
+          "lines": [
+            231,
+            231
+          ],
+          "quote": "a divide-by-4 clock becomes divide-by-2 clock"
+        },
+        {
+          "path": "hw/top_earlgrey/ip_autogen/clkmgr/doc/theory_of_operation.md",
+          "lines": [
+            210,
+            210
+          ],
+          "quote": "the clock dividers are stepped down by a factor of 2"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N33",
@@ -733,7 +917,7 @@
           "quote": "0 to 99.998%"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N34",
@@ -749,9 +933,17 @@
             24
           ],
           "quote": "number of pulse cycles respectively spent at duty cycle A and duty cycle B"
+        },
+        {
+          "path": "hw/ip_templates/pwm/doc/theory_of_operation.md",
+          "lines": [
+            151,
+            151
+          ],
+          "quote": "In the standard blink mode the duty cycle toggles between two values"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N35",
@@ -769,7 +961,7 @@
           "quote": "256 bytes of data"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N36",
@@ -785,9 +977,25 @@
             42
           ],
           "quote": "then stores the same capability with `csc` to give it its tag"
+        },
+        {
+          "path": "hw/ip/cheriot_mem_sys/doc/theory_of_operation.md",
+          "lines": [
+            107,
+            107
+          ],
+          "quote": "succeeds only if the NVM already holds its data"
+        },
+        {
+          "path": "hw/ip/cheriot_mem_sys/doc/theory_of_operation.md",
+          "lines": [
+            119,
+            119
+          ],
+          "quote": "turns into the capability's tag write"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N37",
@@ -813,7 +1021,7 @@
           "quote": "Number of PRINCE half-rounds"
         }
       ],
-      "checked": false
+      "checked": true
     },
     {
       "id": "N38",
@@ -839,7 +1047,7 @@
           "quote": "lockup protection feature explained above"
         }
       ],
-      "checked": false
+      "checked": true
     }
   ]
 }

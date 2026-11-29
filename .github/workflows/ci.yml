@@ -80,6 +80,10 @@ jobs:
             --queries retrieval/queries.json --queries retrieval/queries_changed.json
           python retrieval/evaluate.py retrieval/results/extended/*.json --strict \
             --queries retrieval/queries.json --queries retrieval/queries_heldout.json
+          python retrieval/evaluate.py retrieval/results/all/bm25.json retrieval/results/all/embedding.json \
+            --strict --queries retrieval/queries.json --queries retrieval/queries_heldout.json \
+            --queries retrieval/queries_heldout2.json --report all-report.md
+          diff -u retrieval/results/all/report.md all-report.md
 
   review:
     runs-on: ubuntu-latest

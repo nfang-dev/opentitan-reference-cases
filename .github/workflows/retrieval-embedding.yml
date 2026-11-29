@@ -65,7 +65,7 @@ jobs:
           python retrieval/evaluate.py retrieval/results/extended/bm25.json \
             out/extended_embedding.json --strict \
             --queries retrieval/queries.json --queries retrieval/queries_heldout.json
-          python retrieval/evaluate.py retrieval/results/all/bm25.json out/all_embedding.json \
+          python retrieval/evaluate.py retrieval/results/all/bm25.json out/all_embedding.json --strict \
             --queries retrieval/queries.json --queries retrieval/queries_heldout.json \
             --queries retrieval/queries_heldout2.json
       - uses: actions/upload-artifact@v4

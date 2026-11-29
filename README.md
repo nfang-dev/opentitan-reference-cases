@@ -115,7 +115,11 @@ It is evaluated against the labeled cases and on every statement in the document
 
 ## Retrieval comparison
 
-[`retrieval/`](retrieval/README.md) compares a keyword method (BM25) with a locally run text-embedding model on finding the passage in OpenTitan's documentation that answers a question about a setting, using the statements from these cases and further questions.
+[`retrieval/`](retrieval/README.md) compares a keyword method (BM25) with a locally run text-embedding model on finding the passage in OpenTitan's documentation that answers a question about a setting, using the statements from these cases and further questions. On 108 questions, 38 of them written for v0.2.0 before either method was run on them, BM25 puts a correct passage first for 77 and the embedding model for 81; neither is shown to be better.
+
+## Comparison report
+
+[`reports/comparison-v0.2.0.md`](reports/comparison-v0.2.0.md) compares the methods in this repository: the two retrieval methods, and the name checks, the reset-value review tool and the AI model with checks on the claims of the reference cases.
 
 ## License
 

@@ -6,7 +6,7 @@ This directory compares two methods on the same questions, the same documents an
 - **BM25**, a standard keyword ranking (implemented in `rank.py` with the Python standard library);
 - a **text-embedding model** run locally on CPU (`BAAI/bge-small-en-v1.5` at model revision `5c38ec7c`, through `sentence-transformers`), ranking passages by cosine similarity.
 
-The results are in [`results/report.md`](results/report.md), [`results/extended/report.md`](results/extended/report.md) and [`results/two_revisions/report.md`](results/two_revisions/report.md).
+The results are in [`results/report.md`](results/report.md), [`results/extended/report.md`](results/extended/report.md), [`results/all/report.md`](results/all/report.md) (all 108 questions) and [`results/two_revisions/report.md`](results/two_revisions/report.md).
 
 ## Results
 
@@ -38,6 +38,36 @@ On all 70 questions at the current revision ([`results/extended/report.md`](resu
 
 On the held-out questions the two methods put a correct passage first equally often, and the embedding model has one more within the first five.
 Both methods do about as well on the held-out questions as on the first 27 (a correct passage first for 77% of held-out questions with each method, against 74% for BM25 and 78% for the embedding model on the first 27). With these numbers, neither method is shown to be better.
+
+## Second held-out set (v0.2.0)
+
+[`queries_heldout2.json`](queries_heldout2.json) adds 38 questions, N01 to N38, written on 2026-11-28 and committed ([`db92a91`](https://github.com/nfang-dev/opentitan-reference-cases/commit/db92a9126783c12477c590c7340b6b0be125418c)) before either method was run on them. Neither method was changed.
+They are about 14 modules, mostly ones with at most two earlier questions (entropy_src, hmac, i3c, lc_ctrl, otp_ctrl, pattgen, rv_plic, alert_handler, rram_ctrl, aes, clkmgr, pwm, cheriot_mem_sys and prim), and each records a kind, chosen to cover the requirement types the development plan names next: 8 whose answer is in a table, 3 about state names, 3 about cycle counts or rates, 3 about defaults, 2 about how an output pin is driven, 3 about procedures, 4 that ask two things answered in different paragraphs, 8 about a single value and 4 about behavior.
+
+The targets were checked in the same way as before (2026-11-29): every target read against the source, and every passage either method ranked in its first three read, with the ones that state part of an answer added. The questions were written with 55 targets; the review added 26, for 81.
+Before the review, with the targets as first written, BM25 had 22/38 at Recall@1 and 34/38 at Recall@5, and the embedding model 26/38 and 35/38.
+
+On all 108 questions ([`results/all/report.md`](results/all/report.md)):
+
+| Method | Questions | Recall@1 | Recall@5 | MRR@10 |
+|---|---|---|---|---|
+| BM25 | 38 second held-out | 24/38 | 37/38 | 0.761 |
+| Embedding model | 38 second held-out | 27/38 | 37/38 | 0.827 |
+| BM25 | all 108 | 77/108 | 102/108 | 0.807 |
+| Embedding model | all 108 | 81/108 | 104/108 | 0.844 |
+
+The first 70 questions are ranked exactly as in v0.1.1, so their numbers are unchanged.
+The second held-out set is harder than the first: a correct passage first for 63% (BM25) and 71% (embedding model) of its questions, against 77% for both on the first held-out set.
+Questions whose answer is in a table are the hardest kind for both methods (4/8 and 5/8 at Recall@1); the report gives every kind.
+
+The two methods put a correct passage first for different questions: on all 108, 10 only with BM25 and 14 only with the embedding model (an exact McNemar test gives p = 0.54; on the second held-out set, 3 and 6, p = 0.51). Neither is shown to be better, and a correct passage is first for at least one of them on 91 of 108 questions.
+
+What ranked above the answer, on the second held-out set:
+
+- A passage in the same section that names the topic but not the answer: a model of the noise source used in verification (N01), the table for the other bus type directly above the one asked about (N07), a module overview (N35), and a parameter table (N38).
+- Prose that uses the question's words, ranked above the table row that answers it (N07, N08, N35).
+- For "how do I" questions, an overview of the feature above the steps (N25, N34).
+- N09, the only question without a correct passage in either method's first five: the I3C target interface document lists ENTDAA among the supported commands, while the implementation status page says the target does not implement it. Both methods rank the first document first, which gives the wrong answer for the current design.
 
 ## Two revisions: outdated passages
 
@@ -158,6 +188,14 @@ python3 retrieval/rank.py --method embedding $H --opentitan otdocs \
   --out retrieval/results/extended/embedding.json
 python3 retrieval/evaluate.py retrieval/results/extended/*.json $H --strict \
   --report retrieval/results/extended/report.md
+
+# All 108 questions, with the second held-out set.
+A="$H --queries retrieval/queries_heldout2.json"
+python3 retrieval/check_queries.py --queries retrieval/queries_heldout2.json --opentitan otdocs
+python3 retrieval/rank.py --method bm25 $A --opentitan otdocs --out retrieval/results/all/bm25.json
+python3 retrieval/rank.py --method embedding $A --opentitan otdocs --out retrieval/results/all/embedding.json
+python3 retrieval/evaluate.py retrieval/results/all/bm25.json retrieval/results/all/embedding.json $A \
+  --strict --report retrieval/results/all/report.md
 ```
 
 Each result file records the method and its parameters (for the embedding model, the resolved model revision and library versions), the OpenTitan revision, a hash of the corpus and a hash of the questions.
@@ -165,12 +203,12 @@ With `--strict`, `evaluate.py` refuses to compare results produced from differen
 
 CI re-checks every target passage, re-runs BM25 and compares it with the committed results on every push.
 The embedding method runs in a separate workflow when files in this directory change.
-A second run with the pinned model revision ([run 41979669877](https://github.com/nfang-dev/opentitan-reference-cases/actions/runs/41979669877)) returned the same ten passages in the same order for every question as the committed results, with scores differing by at most 0.000001.
+A second run with the pinned model revision ([run 41979669877](https://github.com/nfang-dev/opentitan-reference-cases/actions/runs/41979669877)) returned the same ten passages in the same order for every question as the committed results, with scores differing by at most 0.000001. A further run on 2026-11-29 ([run 46206673312](https://github.com/nfang-dev/opentitan-reference-cases/actions/runs/46206673312)) again gave the same rankings for every question of all four committed result sets, with a few scores differing in the sixth decimal place.
 
 ## Limitations
 
-- The set is small (70 questions in all), so differences of one or two questions between methods are not meaningful.
+- The set is small (108 questions in all), so differences of a few questions between methods are not meaningful.
 - The questions were written after reading the documentation, which may make their wording closer to the target passages than a real reviewer's would be. This applies to the held-out questions too; what they hold out is the methods, not the documents.
 - The two-revision experiment uses one earlier revision and 8 questions whose answer changed, so it shows that outdated passages can be ranked first, not how often this happens in general.
 - One embedding model and one keyword method are compared; no reranking or language model is used.
-- A passage that answers a question but is not listed as a target counts as wrong. Pooling covers the first three results of these two methods only; another method could surface further answering passages.
+- A passage that answers a question but is not listed as a target counts as wrong. Pooling covers the first three results of these two methods only; another method could surface further answering passages. Pooling also favors the two methods compared: on the second held-out set it added 26 targets to the 55 written first.
