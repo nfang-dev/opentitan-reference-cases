@@ -44,6 +44,7 @@ jobs:
         run: |
           python retrieval/check_queries.py --opentitan otdocs
           python retrieval/check_queries.py --queries retrieval/queries_heldout.json --opentitan otdocs
+          python retrieval/check_queries.py --queries retrieval/queries_heldout2.json --opentitan otdocs
           python retrieval/check_queries.py --queries retrieval/queries.json \
             --queries retrieval/queries_changed.json --opentitan otdocs --earlier otdocs-earlier
       - name: Re-run BM25 and compare with the committed results
@@ -61,6 +62,10 @@ jobs:
           python retrieval/rank.py --method bm25 --queries retrieval/queries.json \
             --queries retrieval/queries_heldout.json --opentitan otdocs --out bm25-extended-rerun.json
           diff -u retrieval/results/extended/bm25.json bm25-extended-rerun.json
+          python retrieval/rank.py --method bm25 --queries retrieval/queries.json \
+            --queries retrieval/queries_heldout.json --queries retrieval/queries_heldout2.json \
+            --opentitan otdocs --out bm25-all-rerun.json
+          diff -u retrieval/results/all/bm25.json bm25-all-rerun.json
       - name: Score all committed results
         run: |
           python retrieval/evaluate.py retrieval/results/*.json --strict

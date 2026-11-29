@@ -48,6 +48,11 @@ jobs:
           python retrieval/rank.py --method embedding --queries retrieval/queries.json \
             --queries retrieval/queries_heldout.json --opentitan otdocs \
             --out out/extended_embedding.json
+      - name: Rank with the embedding model (all questions, both held-out sets)
+        run: |
+          python retrieval/rank.py --method embedding --queries retrieval/queries.json \
+            --queries retrieval/queries_heldout.json --queries retrieval/queries_heldout2.json \
+            --opentitan otdocs --out out/all_embedding.json
       - name: Score next to the committed BM25 results
         run: |
           python retrieval/evaluate.py retrieval/results/bm25.json out/embedding.json --strict
@@ -60,6 +65,9 @@ jobs:
           python retrieval/evaluate.py retrieval/results/extended/bm25.json \
             out/extended_embedding.json --strict \
             --queries retrieval/queries.json --queries retrieval/queries_heldout.json
+          python retrieval/evaluate.py retrieval/results/all/bm25.json out/all_embedding.json \
+            --queries retrieval/queries.json --queries retrieval/queries_heldout.json \
+            --queries retrieval/queries_heldout2.json
       - uses: actions/upload-artifact@v4
         with:
           name: embedding-results
@@ -74,7 +82,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add embedding.json two_revisions_embedding.json two_revisions_embedding_revision.json \
-            extended_embedding.json RUN.md
+            extended_embedding.json all_embedding.json RUN.md
           git commit -q -m "Embedding results from run ${{ github.run_id }} (${{ github.sha }})"
           # GitHub occasionally rejects a ref update with a transient server error; try three times.
           for attempt in 1 2 3; do
