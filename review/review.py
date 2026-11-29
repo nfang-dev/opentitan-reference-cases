@@ -263,10 +263,13 @@ def cases_comparison(found: list[dict], cases_dir: Path) -> tuple[list[dict], li
     rows, matched = [], set()
     for path in sorted(cases_dir.glob("*/case.json")):
         case = json.loads(path.read_text(encoding="utf-8"))
-        reqs = {r["id"]: r for r in case["requirements"]}
+        # Requirements quoted from an earlier revision are not in the scanned documents.
+        reqs = {r["id"]: r for r in case["requirements"] if r.get("revision") != "earlier"}
         for claim in case["claims"]:
             hits = []
             for rid in claim["requirements"]:
+                if rid not in reqs:
+                    continue
                 key = (reqs[rid]["file"], reqs[rid]["line"])
                 hits += by_line.get(key, [])
                 if key in by_line:

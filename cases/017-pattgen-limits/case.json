@@ -1,0 +1,207 @@
+{
+ "schema": 2,
+ "id": "017",
+ "title": "pattgen: pattern length, repetitions, pre-divider and inactive level",
+ "module": "pattgen",
+ "opentitan_repository": "https://github.com/lowRISC/opentitan",
+ "opentitan_revision": "0ea5236fe749e70ba18f56ba19c4be982ef46da7",
+ "conditions": [
+  "Channel 0 of the pattern generator; channel 1 has the same fields.",
+  "C1 to C3 record a limit (bits, repetitions, divider width); C4 is encoded as 1 if the statement holds and 0 if it does not; C5 records an output level."
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "file": "hw/ip/pattgen/README.md",
+   "line": 24,
+   "text": "The pattern data on a channel can use a pattern of up to 64 bits."
+  },
+  {
+   "id": "R2",
+   "file": "hw/ip/pattgen/README.md",
+   "line": 25,
+   "text": "This pattern can be repeated up to 1024 times."
+  },
+  {
+   "id": "R3",
+   "file": "hw/ip/pattgen/README.md",
+   "line": 26,
+   "text": "Each channel's clock can be divided by a 32-bit pre-divider."
+  },
+  {
+   "id": "R4",
+   "file": "hw/ip/pattgen/doc/programmers_guide.md",
+   "line": 35,
+   "text": "{2(\\textrm{CLK\\_RATIO}+1)}",
+   "note": "Line 34: the clock is slower than the I/O clock by a ratio of 2 x (CLK_RATIO + 1)."
+  },
+  {
+   "id": "R5",
+   "file": "hw/ip/pattgen/doc/programmers_guide.md",
+   "line": 44,
+   "text": "By default, the `pcl` and `pda` outputs are zero when pattgen is inactive"
+  }
+ ],
+ "design": [
+  {
+   "id": "D1",
+   "kind": "line",
+   "file": "hw/ip/pattgen/data/pattgen.hjson",
+   "after": "name: \"SIZE\"",
+   "within": 10,
+   "line": 231,
+   "text": "Length of the seed pattern for Channel 0, minus 1. Valid values: 0..63.",
+   "value": 64,
+   "note": "SIZE.LEN_CH0, bits 5:0, holds the length minus 1: 1 to 64 bits."
+  },
+  {
+   "id": "D2",
+   "kind": "line",
+   "file": "hw/ip/pattgen/rtl/pattgen_chan.sv",
+   "line": 124,
+   "text": "(bit_cnt_q == len_q) ? 6'h0 : // Rollover",
+   "note": "The 6-bit bit counter rolls over after the bit at index LEN."
+  },
+  {
+   "id": "D3",
+   "kind": "line",
+   "file": "hw/ip/pattgen/data/pattgen.hjson",
+   "after": "name: \"SIZE\"",
+   "within": 15,
+   "line": 236,
+   "text": "Number of pattern repetitions for Channel 0, minus 1. Valid values: 0..1023.",
+   "value": 1024,
+   "note": "SIZE.REPS_CH0, bits 15:6, holds the count minus 1: 1 to 1024."
+  },
+  {
+   "id": "D4",
+   "kind": "line",
+   "file": "hw/ip/pattgen/rtl/pattgen_chan.sv",
+   "line": 37,
+   "text": "logic [9:0]  rep_cnt_d;",
+   "note": "The repetition counter is 10 bits wide."
+  },
+  {
+   "id": "D5",
+   "kind": "line",
+   "file": "hw/ip/pattgen/data/pattgen.hjson",
+   "after": "{ name: \"PREDIV_CH0\",",
+   "within": 8,
+   "line": 172,
+   "text": "{ bits: \"31:0\",",
+   "value": 32,
+   "note": "PREDIV_CH0.CLK_RATIO is 32 bits wide."
+  },
+  {
+   "id": "D6",
+   "kind": "line",
+   "file": "hw/ip/pattgen/rtl/pattgen_chan.sv",
+   "line": 20,
+   "text": "logic [31:0] prediv_q;",
+   "note": "The pre-divider value is held in 32 bits."
+  },
+  {
+   "id": "D7",
+   "kind": "line",
+   "file": "hw/ip/pattgen/rtl/pattgen_chan.sv",
+   "line": 88,
+   "text": "assign prediv_clk_rollover = (clk_cnt_q == prediv_q);",
+   "value": 1,
+   "note": "The counter rolls over every CLK_RATIO + 1 cycles."
+  },
+  {
+   "id": "D8",
+   "kind": "line",
+   "file": "hw/ip/pattgen/rtl/pattgen_chan.sv",
+   "line": 107,
+   "text": "prediv_clk_rollover ? ~pcl_int_q : // Rollover",
+   "value": 1,
+   "note": "The internal clock toggles at each rollover, so a full period is 2 x (CLK_RATIO + 1) cycles."
+  },
+  {
+   "id": "D9",
+   "kind": "line",
+   "file": "hw/ip/pattgen/data/pattgen.hjson",
+   "after": "{ bits: \"4\"",
+   "within": 2,
+   "line": 134,
+   "text": "resval: \"0\",",
+   "value": 0,
+   "note": "CTRL.INACTIVE_LEVEL_PCL_CH0 resets to 0: pcl is low when inactive."
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "setting": "longest pattern on a channel, in bits",
+   "requirements": [
+    "R1"
+   ],
+   "stated": 64,
+   "design": [
+    "D1",
+    "D2"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C2",
+   "setting": "largest number of repetitions",
+   "requirements": [
+    "R2"
+   ],
+   "stated": 1024,
+   "design": [
+    "D3",
+    "D4"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C3",
+   "setting": "width of the clock pre-divider, in bits",
+   "requirements": [
+    "R3"
+   ],
+   "stated": 32,
+   "design": [
+    "D5",
+    "D6"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C4",
+   "setting": "the channel clock is slower than the I/O clock by 2 x (CLK_RATIO + 1) (1 yes, 0 no)",
+   "requirements": [
+    "R4"
+   ],
+   "stated": 1,
+   "design": [
+    "D7",
+    "D8"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C5",
+   "setting": "level of pcl while the channel is inactive, after reset",
+   "requirements": [
+    "R5"
+   ],
+   "stated": 0,
+   "design": [
+    "D9"
+   ],
+   "label": "agrees"
+  }
+ ],
+ "generated_from_same_input": "D1, D3, D5 and D9 are in pattgen.hjson, from which reggen generates the register RTL and registers.md; those generated files are not counted as further evidence. D2, D4 and D6 to D8 are in the hand-written pattgen_chan.sv. R1 to R5 are hand-written.",
+ "finding": "All five statements agree with the design. The limits in the README follow from the field widths and the minus-one encoding in the register description, and the hand-written channel logic uses counters of the same widths.",
+ "missing_information": "This case reads the register description and the RTL; it does not simulate a pattern. C5 checks pcl only; pda's reset value (CTRL.INACTIVE_LEVEL_PDA_CH0) is also 0.",
+ "ambiguities": [],
+ "out_of_scope": [
+  "The state machine described in the theory of operation (IDLE, ACTIVE and END).",
+  "Channel 1, whose fields have the same widths."
+ ]
+}

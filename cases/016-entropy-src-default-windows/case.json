@@ -1,0 +1,240 @@
+{
+ "schema": 2,
+ "id": "016",
+ "title": "entropy_src: default health-test windows, alert threshold, seed reads and FIFO depth",
+ "module": "entropy_src",
+ "opentitan_repository": "https://github.com/lowRISC/opentitan",
+ "opentitan_revision": "0ea5236fe749e70ba18f56ba19c4be982ef46da7",
+ "conditions": [
+  "After reset, with the default parameters (RngBusWidth = 4, as in Earl Grey).",
+  "Each setting records a number in the unit named in the claim."
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "file": "hw/ip/entropy_src/doc/theory_of_operation.md",
+   "line": 23,
+   "text": "the window of checking is, by default, 384 bits instead of 2048 bits.",
+   "note": "Section Boot-Time / Bypass Mode."
+  },
+  {
+   "id": "R2",
+   "file": "hw/ip/entropy_src/doc/theory_of_operation.md",
+   "line": 31,
+   "text": "By default, 512 tested symbols are used.",
+   "note": "Section FIPS/CC Compliant Mode: the window compressed into one 384-bit seed."
+  },
+  {
+   "id": "R3",
+   "file": "hw/ip/entropy_src/doc/theory_of_operation.md",
+   "line": 44,
+   "text": "By default, 1024 tested symbols of RngBusWidth bits (1024 1-bit symbols when running in single-channel mode) are used for producing the startup seed.",
+   "note": "Section Startup Health Testing."
+  },
+  {
+   "id": "R4",
+   "file": "hw/ip/entropy_src/doc/theory_of_operation.md",
+   "line": 97,
+   "text": "By default, the threshold is set to two",
+   "note": "Section Health Test Failure Alert."
+  },
+  {
+   "id": "R5",
+   "file": "hw/ip/entropy_src/doc/theory_of_operation.md",
+   "line": 115,
+   "text": "register twelve times in order to cleanly evacuate the 384-bit seed from the hardware path (12 * 32 bits = 384 bits in total).",
+   "note": "Section Routing Entropy to Firmware."
+  },
+  {
+   "id": "R6",
+   "file": "hw/ip/entropy_src/doc/theory_of_operation.md",
+   "line": 171,
+   "text": "As a result, a depth of three is chosen for the Distribution FIFO by default",
+   "note": "Section Entropy Dropping and Conditioner Back Pressure."
+  }
+ ],
+ "design": [
+  {
+   "id": "D1",
+   "kind": "line",
+   "file": "hw/ip/entropy_src/data/entropy_src.hjson",
+   "after": "name: \"BYPASS_WINDOW\"",
+   "within": 12,
+   "line": 571,
+   "text": "resval: \"384\"",
+   "value": 384,
+   "note": "HEALTH_TEST_WINDOWS.BYPASS_WINDOW, in bits."
+  },
+  {
+   "id": "D2",
+   "kind": "line",
+   "file": "hw/ip/entropy_src/data/entropy_src.hjson",
+   "after": "name: \"FIPS_WINDOW\"",
+   "within": 16,
+   "line": 559,
+   "text": "resval: \"512\"",
+   "value": 512,
+   "note": "HEALTH_TEST_WINDOWS.FIPS_WINDOW, in samples (symbols)."
+  },
+  {
+   "id": "D3",
+   "kind": "line",
+   "file": "hw/ip/entropy_src/data/entropy_src.hjson",
+   "after": "{ name:    \"RngBusWidth\"",
+   "within": 3,
+   "line": 146,
+   "text": "default: \"4\",",
+   "note": "Each symbol is 4 bits wide."
+  },
+  {
+   "id": "D4",
+   "kind": "line",
+   "file": "hw/ip/entropy_src/data/entropy_src.hjson",
+   "after": "{ name:    \"RngBusWidth\"",
+   "within": 3,
+   "line": 146,
+   "text": "default: \"4\",",
+   "value": 2048,
+   "note": "With D2, the FIPS window is 512 x 4 = 2048 bits."
+  },
+  {
+   "id": "D5",
+   "kind": "line",
+   "file": "hw/ip/entropy_src/data/entropy_src.hjson",
+   "after": "name: \"FIPS_WINDOW\"",
+   "within": 10,
+   "line": 553,
+   "text": "The only exception is the startup seed which is produced using the bits of two subsequent windows, i.e., 2 x window size x symbol tested bits.",
+   "value": 1024,
+   "note": "With D2, the startup seed uses 2 x 512 = 1024 symbols."
+  },
+  {
+   "id": "D6",
+   "kind": "line",
+   "file": "hw/ip/entropy_src/data/entropy_src.hjson",
+   "after": "{ name: \"ALERT_THRESHOLD\",",
+   "within": 30,
+   "line": 1060,
+   "text": "resval: \"0x0002\"",
+   "value": 2,
+   "note": "ALERT_THRESHOLD.ALERT_THRESHOLD."
+  },
+  {
+   "id": "D7",
+   "kind": "line",
+   "file": "hw/ip/entropy_src/rtl/entropy_src_core.sv",
+   "line": 82,
+   "text": "localparam int unsigned NumSwReadsSeed = SeedLen / FullRegWidth;",
+   "value": 12,
+   "note": "SeedLen = 384 (line 69) and FullRegWidth = 32 (line 67): 12 reads."
+  },
+  {
+   "id": "D8",
+   "kind": "line",
+   "file": "hw/ip/entropy_src/data/entropy_src.hjson",
+   "after": "{ name:    \"DistrFifoDepth\"",
+   "within": 3,
+   "line": 178,
+   "text": "default: \"3\",",
+   "value": 3,
+   "note": "Number of 32-bit entries in the distribution FIFO."
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "setting": "health-test window in boot-time (bypass) mode after reset, in bits",
+   "requirements": [
+    "R1"
+   ],
+   "stated": 384,
+   "design": [
+    "D1"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C2",
+   "setting": "health-test window in FIPS mode after reset, in symbols",
+   "requirements": [
+    "R2"
+   ],
+   "stated": 512,
+   "design": [
+    "D2"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C3",
+   "setting": "health-test window in FIPS mode after reset, in bits",
+   "requirements": [
+    "R1"
+   ],
+   "stated": 2048,
+   "design": [
+    "D3",
+    "D4"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C4",
+   "setting": "number of symbols used for the startup seed",
+   "requirements": [
+    "R3"
+   ],
+   "stated": 1024,
+   "design": [
+    "D5"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C5",
+   "setting": "alert threshold after reset, in failing windows",
+   "requirements": [
+    "R4"
+   ],
+   "stated": 2,
+   "design": [
+    "D6"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C6",
+   "setting": "number of 32-bit ENTROPY_DATA reads per seed",
+   "requirements": [
+    "R5"
+   ],
+   "stated": 12,
+   "design": [
+    "D7"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C7",
+   "setting": "default depth of the distribution FIFO, in 32-bit entries",
+   "requirements": [
+    "R6"
+   ],
+   "stated": 3,
+   "design": [
+    "D8"
+   ],
+   "label": "agrees"
+  }
+ ],
+ "generated_from_same_input": "D1 to D6 and D8 are in entropy_src.hjson, from which reggen generates the register RTL and registers.md; those generated files are not counted as further evidence. D7 is in the hand-written entropy_src_core.sv. R1 to R6 are hand-written.",
+ "finding": "All seven numbers agree with the design. Three of them need a unit conversion or a calculation: the FIPS window is given in symbols in one section (512) and in bits in another (2048, with 4-bit symbols); the startup seed uses two windows (1024 symbols); and twelve reads follow from a 384-bit seed and 32-bit reads.",
+ "missing_information": "This case reads the register description and the RTL; it does not simulate the block. C3 and C4 are calculated from the register description, as noted on D4 and D5.",
+ "ambiguities": [
+  "R1 calls the normal window 2048 bits; the register description gives FIPS_WINDOW in samples. They agree only with 4-bit symbols (multi-channel mode); in single-channel mode the same register value means 512 bits."
+ ],
+ "out_of_scope": [
+  "The maximum noise-source rate of one symbol every two clock cycles (line 229).",
+  "Whether the health tests are enabled by default (line 80)."
+ ]
+}

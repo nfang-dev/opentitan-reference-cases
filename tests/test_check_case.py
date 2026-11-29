@@ -246,6 +246,60 @@ class LoadCaseTest(unittest.TestCase):
             self.load(case)
 
 
+class EarlierRevisionTest(unittest.TestCase):
+    """Requirements quoted from an earlier revision are located in a second checkout."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.current = Path(tmp.name) / "current"
+        self.earlier = Path(tmp.name) / "earlier"
+        for root, unit in ((self.current, "bytes"), (self.earlier, "32bit words")):
+            (root / "doc").mkdir(parents=True)
+            (root / "doc/interfaces.md").write_text(f"Title\n`Size` | Number of {unit}\n",
+                                                    encoding="utf-8")
+        (self.current / "rtl").mkdir()
+        (self.current / "rtl/mem.sv").write_text("localparam int Depth = Size >> 2;\n",
+                                                 encoding="utf-8")
+        self.case = {
+            "schema": 2, "id": "E", "title": "earlier", "opentitan_revision": "r1",
+            "earlier_revision": "r0",
+            "requirements": [
+                {"id": "R1", "file": "doc/interfaces.md", "line": 2, "text": "Number of 32bit words",
+                 "revision": "earlier"},
+                {"id": "R2", "file": "doc/interfaces.md", "line": 2, "text": "Number of bytes"},
+            ],
+            "design": [{"id": "D1", "kind": "line", "file": "rtl/mem.sv", "line": 1,
+                        "text": "Depth = Size >> 2;", "value": 1}],
+            "claims": [
+                {"id": "C1", "setting": "unit is bytes", "requirements": ["R1"], "stated": 0,
+                 "design": ["D1"], "label": "disagrees"},
+                {"id": "C2", "setting": "unit is bytes", "requirements": ["R2"], "stated": 1,
+                 "design": ["D1"], "label": "agrees"},
+            ],
+        }
+
+    def test_earlier_requirement_is_found_in_the_earlier_checkout(self):
+        report = check_case.check(self.case, self.current, self.earlier)
+        self.assertTrue(report.evidence_ok, check_case.format_report(report))
+        self.assertTrue(report.labels_ok)
+        self.assertIn("(earlier revision)", report.evidence[0].detail)
+        self.assertIn("Earlier revision:", check_case.format_report(report))
+
+    def test_missing_earlier_checkout_needs_review(self):
+        report = check_case.check(self.case, self.current)
+        self.assertFalse(report.evidence_ok)
+        self.assertIn("--earlier", report.evidence[0].detail)
+
+    def test_earlier_requirement_needs_an_earlier_revision(self):
+        del self.case["earlier_revision"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "case.json"
+            path.write_text(json.dumps(self.case), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                check_case.load_case(path)
+
+
 class CaseFilesTest(unittest.TestCase):
 
     def test_every_case_file_loads(self):
@@ -260,9 +314,11 @@ class RealCheckoutTest(unittest.TestCase):
 
     def test_all_cases_at_recorded_revision(self):
         checkout = Path(os.environ["OPENTITAN_DIR"])
+        earlier = os.environ.get("OPENTITAN_EARLIER_DIR")
+        earlier = Path(earlier) if earlier else None
         for path in sorted((ROOT / "cases").glob("*/case.json")):
             with self.subTest(case=path.parent.name):
-                report = check_case.check(check_case.load_case(path), checkout)
+                report = check_case.check(check_case.load_case(path), checkout, earlier)
                 self.assertTrue(report.evidence_ok, check_case.format_report(report))
                 self.assertTrue(report.labels_ok, check_case.format_report(report))
 

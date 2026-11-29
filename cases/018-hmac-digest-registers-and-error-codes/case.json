@@ -1,0 +1,197 @@
+{
+ "schema": 2,
+ "id": "018",
+ "title": "hmac: digest registers per digest size, and error codes",
+ "module": "hmac",
+ "opentitan_repository": "https://github.com/lowRISC/opentitan",
+ "opentitan_revision": "0ea5236fe749e70ba18f56ba19c4be982ef46da7",
+ "conditions": [
+  "Reading the digest after a SHA-2 or HMAC operation, and reading ERR_CODE after an hmac_err interrupt.",
+  "C1 to C3 record the index of the last DIGEST register that holds the digest; C4 and C5 record an error code; C6 is encoded as 1 if the statement holds and 0 if it does not."
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "file": "hw/ip/hmac/README.md",
+   "line": 42,
+   "text": "[`DIGEST_0-DIGEST_7`](doc/registers.md#digest) for SHA-2 256",
+   "note": "Section Description."
+  },
+  {
+   "id": "R2",
+   "file": "hw/ip/hmac/README.md",
+   "line": 42,
+   "text": "[`DIGEST_0-DIGEST_12`](doc/registers.md#digest) for SHA-2 384"
+  },
+  {
+   "id": "R3",
+   "file": "hw/ip/hmac/README.md",
+   "line": 42,
+   "text": "DIGEST_15"
+  },
+  {
+   "id": "R4",
+   "file": "hw/ip/hmac/doc/programmers_guide.md",
+   "line": 183,
+   "text": "`SwPushMsgWhenDisallowed`    | `0x5` |",
+   "note": "Error table; the same code is listed again on line 185 with another description."
+  },
+  {
+   "id": "R5",
+   "file": "hw/ip/hmac/doc/programmers_guide.md",
+   "line": 184,
+   "text": "`SwInvalidConfig`            | `0x6` |",
+   "note": "Listed again on line 186."
+  },
+  {
+   "id": "R6",
+   "file": "hw/ip/hmac/doc/programmers_guide.md",
+   "line": 179,
+   "text": "This error code is not used in the current version of the IP.",
+   "note": "Row of SwPushMsgWhenShaDisabled (0x1)."
+  }
+ ],
+ "design": [
+  {
+   "id": "D1",
+   "kind": "line",
+   "file": "hw/ip/hmac/data/hmac.hjson",
+   "after": "name: \"DIGEST\",",
+   "within": 8,
+   "line": 503,
+   "text": "For SHA-2 256 order of the 256-bit digest[255:0] = {DIGEST0, DIGEST1, DIGEST2, DIGEST3, DIGEST4, DIGEST5, DIGEST6, DIGEST7}",
+   "value": 7,
+   "note": "SHA-2 256: DIGEST0 to DIGEST7."
+  },
+  {
+   "id": "D2",
+   "kind": "line",
+   "file": "hw/ip/hmac/data/hmac.hjson",
+   "after": "name: \"DIGEST\",",
+   "within": 8,
+   "line": 504,
+   "text": "For SHA-2 384, {DIGEST12-DIGEST15} are truncated; they are irrelevant and should not be read out.",
+   "value": 11,
+   "note": "SHA-2 384: DIGEST12 to DIGEST15 are truncated, so the digest is DIGEST0 to DIGEST11 (384 / 32 = 12 registers)."
+  },
+  {
+   "id": "D3",
+   "kind": "line",
+   "file": "hw/ip/hmac/data/hmac.hjson",
+   "after": "name: \"DIGEST\",",
+   "within": 8,
+   "line": 502,
+   "text": "Order of the 512-bit digest[511:0] = {DIGEST0, DIGEST1, DIGEST2, ... , DIGEST15}.",
+   "value": 15,
+   "note": "SHA-2 512: DIGEST0 to DIGEST15."
+  },
+  {
+   "id": "D4",
+   "kind": "line",
+   "file": "hw/ip/prim/rtl/prim_sha2_pkg.sv",
+   "line": 248,
+   "text": "SwPushMsgWhenDisallowed    = 32'h 0000_0005,",
+   "value": 5
+  },
+  {
+   "id": "D5",
+   "kind": "line",
+   "file": "hw/ip/prim/rtl/prim_sha2_pkg.sv",
+   "line": 249,
+   "text": "SwInvalidConfig            = 32'h 0000_0006",
+   "value": 6
+  },
+  {
+   "id": "D6",
+   "kind": "absent",
+   "file": "hw/ip/hmac/rtl/hmac.sv",
+   "pattern": "err_code = SwPushMsgWhenShaDisabled",
+   "value": 1,
+   "description": "hmac.sv never assigns SwPushMsgWhenShaDisabled to err_code (prim_sha2_pkg.sv lines 238 to 244 keep the code only to preserve the numbering)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "setting": "last DIGEST register holding a SHA-2 256 digest",
+   "requirements": [
+    "R1"
+   ],
+   "stated": 7,
+   "design": [
+    "D1"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C2",
+   "setting": "last DIGEST register holding a SHA-2 384 digest",
+   "requirements": [
+    "R2"
+   ],
+   "stated": 12,
+   "design": [
+    "D2"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C3",
+   "setting": "last DIGEST register holding a SHA-2 512 digest",
+   "requirements": [
+    "R3"
+   ],
+   "stated": 15,
+   "design": [
+    "D3"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C4",
+   "setting": "ERR_CODE value of SwPushMsgWhenDisallowed",
+   "requirements": [
+    "R4"
+   ],
+   "stated": 5,
+   "design": [
+    "D4"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C5",
+   "setting": "ERR_CODE value of SwInvalidConfig",
+   "requirements": [
+    "R5"
+   ],
+   "stated": 6,
+   "design": [
+    "D5"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C6",
+   "setting": "SwPushMsgWhenShaDisabled is never reported (1 yes, 0 no)",
+   "requirements": [
+    "R6"
+   ],
+   "stated": 1,
+   "design": [
+    "D6"
+   ],
+   "label": "agrees"
+  }
+ ],
+ "generated_from_same_input": "D1 to D3 are in hmac.hjson, from which reggen generates the register RTL and registers.md; those generated files are not counted as further evidence. D4 and D5 are in the hand-written prim_sha2_pkg.sv, and D6 is about the hand-written hmac.sv. R1 to R6 are hand-written.",
+ "finding": "The digest registers for SHA-2 256 and SHA-2 512 and the three error codes agree with the design. The README's range for SHA-2 384 does not: a 384-bit digest fills twelve 32-bit registers, DIGEST_0 to DIGEST_11, and the register description says DIGEST12 to DIGEST15 are truncated. The README says DIGEST_0 to DIGEST_12, one register too many.",
+ "missing_information": "This case reads the register description and the RTL; it does not simulate a hash. hmac.sv (lines 331 to 335) fills all sixteen registers for both SHA-2 384 and SHA-2 512; which of them hold the 384-bit digest is taken from the register description.",
+ "ambiguities": [
+  "The programmer's guide lists SwPushMsgWhenDisallowed and SwInvalidConfig twice each, with different descriptions (lines 183 to 186); the codes are the same, so this does not change C4 or C5."
+ ],
+ "out_of_scope": [
+  "The other three error codes (0x2 to 0x4).",
+  "Which conditions raise each error."
+ ]
+}

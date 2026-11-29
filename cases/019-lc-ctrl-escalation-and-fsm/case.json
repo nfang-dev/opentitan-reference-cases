@@ -1,0 +1,245 @@
+{
+ "schema": 2,
+ "id": "019",
+ "title": "lc_ctrl: escalation channels, FSM states and the transition limit",
+ "module": "lc_ctrl",
+ "opentitan_repository": "https://github.com/lowRISC/opentitan",
+ "opentitan_revision": "0ea5236fe749e70ba18f56ba19c4be982ef46da7",
+ "conditions": [
+  "The life cycle controller when the alert handler escalates to it, and when its FSM or state encoding is corrupted.",
+  "C6 records a count and C7 a Hamming distance; the other settings are encoded as 1 if the statement holds and 0 if it does not."
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "file": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+   "line": 80,
+   "text": "The life cycle controller contains two escalation paths that are connected to escalation severities 1 and 2 of the alert handler.",
+   "note": "Section Security Escalation."
+  },
+  {
+   "id": "R2",
+   "file": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+   "line": 82,
+   "text": "The two escalation paths are redundant, and both trigger the same mechanism."
+  },
+  {
+   "id": "R3",
+   "file": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+   "line": 437,
+   "text": "When the first channel `esc_wipe_secrets` is asserted, the life cycle controller permanently asserts the `lc_escalate_en` life cycle signal.",
+   "note": "Section Design Details > Escalation Handling."
+  },
+  {
+   "id": "R4",
+   "file": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+   "line": 439,
+   "text": "Note that this first escalation action does not affect the life cycle state."
+  },
+  {
+   "id": "R5",
+   "file": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+   "line": 441,
+   "text": "When the second channel `esc_scrap_state` is asserted, the life cycle controller moves the life cycle state into `EscalateSt`"
+  },
+  {
+   "id": "R6",
+   "file": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+   "line": 54,
+   "text": "For OpenTitan, the total amount of state transitions and transition attempts is limited to 24."
+  },
+  {
+   "id": "R7",
+   "file": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+   "line": 448,
+   "text": "each state is encoded as a 16bit word with a minimum Hamming distance of 5 w.r.t. any other state."
+  },
+  {
+   "id": "R8",
+   "file": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+   "line": 449,
+   "text": "if an erroneous encoding is detected, the life cycle FSM is immediately moved into the terminal `InvalidSt`"
+  }
+ ],
+ "design": [
+  {
+   "id": "D1",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl.sv",
+   "line": 62,
+   "text": "esc_scrap_state0_tx_i,",
+   "note": "First escalation input."
+  },
+  {
+   "id": "D2",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl.sv",
+   "line": 64,
+   "text": "esc_scrap_state1_tx_i,",
+   "note": "Second escalation input."
+  },
+  {
+   "id": "D3",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl_fsm.sv",
+   "line": 573,
+   "text": "if (esc_scrap_state0_i || esc_scrap_state1_i) begin",
+   "value": 1,
+   "note": "Either input alone moves the FSM (line 574) ..."
+  },
+  {
+   "id": "D4",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl_fsm.sv",
+   "line": 574,
+   "text": "fsm_state_d = EscalateSt;",
+   "value": 1,
+   "note": "... into EscalateSt."
+  },
+  {
+   "id": "D5",
+   "kind": "absent",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl.sv",
+   "pattern": "esc_wipe_secrets",
+   "value": 0,
+   "description": "lc_ctrl has no escalation input named esc_wipe_secrets"
+  },
+  {
+   "id": "D6",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl_fsm.sv",
+   "line": 573,
+   "text": "if (esc_scrap_state0_i || esc_scrap_state1_i) begin",
+   "value": 0,
+   "note": "Both escalation inputs move the FSM into EscalateSt, so neither leaves the state unchanged."
+  },
+  {
+   "id": "D7",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl_state_pkg.sv",
+   "line": 37,
+   "text": "parameter int NumLcCountStates = 25;",
+   "value": 24,
+   "note": "The transition counter has 25 states, 0 to 24 (LcCnt24 is the last, line 335)."
+  },
+  {
+   "id": "D8",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl_pkg.sv",
+   "line": 290,
+   "text": "// Minimum Hamming distance: 5",
+   "value": 5,
+   "note": "Comment above the 16-bit fsm_state_e encodings (lines 296 to 312)."
+  },
+  {
+   "id": "D9",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl_fsm.sv",
+   "line": 581,
+   "text": "fsm_state_d = InvalidSt;",
+   "value": 1,
+   "note": "On a state or token interface error (line 580), unless already escalated."
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "setting": "lc_ctrl has two escalation inputs, and either one alone triggers the same response (1 yes, 0 no)",
+   "requirements": [
+    "R1",
+    "R2"
+   ],
+   "stated": 1,
+   "design": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C2",
+   "setting": "lc_ctrl has an escalation input named esc_wipe_secrets (1 yes, 0 no)",
+   "requirements": [
+    "R3"
+   ],
+   "stated": 1,
+   "design": [
+    "D5"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C3",
+   "setting": "one of the two escalation inputs leaves the life cycle state unchanged (1 yes, 0 no)",
+   "requirements": [
+    "R4"
+   ],
+   "stated": 1,
+   "design": [
+    "D6"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C4",
+   "setting": "an escalation input moves the FSM into EscalateSt (1 yes, 0 no)",
+   "requirements": [
+    "R5"
+   ],
+   "stated": 1,
+   "design": [
+    "D3",
+    "D4"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C5",
+   "setting": "on an erroneous state encoding the FSM moves into InvalidSt (1 yes, 0 no)",
+   "requirements": [
+    "R8"
+   ],
+   "stated": 1,
+   "design": [
+    "D9"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C6",
+   "setting": "maximum number of transitions and transition attempts",
+   "requirements": [
+    "R6"
+   ],
+   "stated": 24,
+   "design": [
+    "D7"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C7",
+   "setting": "minimum Hamming distance between FSM state encodings",
+   "requirements": [
+    "R7"
+   ],
+   "stated": 5,
+   "design": [
+    "D8"
+   ],
+   "label": "agrees"
+  }
+ ],
+ "generated_from_same_input": "D1 to D6, D8 and D9 are in hand-written RTL. D7 is in lc_ctrl_state_pkg.sv, which is generated from lc_ctrl_state_pkg.sv.tpl. R1 to R8 are hand-written. No register description is involved.",
+ "finding": "The transition limit, the FSM encoding, the move into InvalidSt and the escalation into EscalateSt agree with the design. The section Escalation Handling does not: it describes a first channel, esc_wipe_secrets, that only asserts lc_escalate_en and leaves the life cycle state unchanged, but the design has two redundant esc_scrap_state inputs, and either one moves the FSM into EscalateSt. The earlier section Security Escalation describes the design correctly, so the document disagrees with itself.",
+ "missing_information": "This case reads the RTL; it does not simulate an escalation. It does not check whether lc_escalate_en is asserted in EscalateSt (lines 873 to 888 hold the related assertions).",
+ "ambiguities": [
+  "R3 and R4 may describe an earlier version of the design in which the first channel only wiped secrets; the current design and R1 and R2 agree with each other."
+ ],
+ "out_of_scope": [
+  "Which alert handler severities the two inputs are connected to (R1), which is a top-level connection.",
+  "That EscalateSt clears at the next power cycle (line 442)."
+ ]
+}

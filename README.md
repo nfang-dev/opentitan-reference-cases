@@ -13,6 +13,8 @@ Each case records, for one statement in a hand-written document:
 Every case is pinned to an OpenTitan revision and comes with a script that anyone can run to confirm each piece of evidence and recompute each claim's outcome.
 The cases are meant to serve as labeled examples for evaluating later automated checks and requirement search.
 
+[`REPRODUCE.md`](REPRODUCE.md) lists the command that regenerates every published result. If you re-run any of them, please report it with the [re-run report](https://github.com/nfang-dev/opentitan-reference-cases/issues/new?template=rerun-report.md), whether it matched or not.
+
 ## Cases
 
 | Case | Module | Statement | Claims |
@@ -29,20 +31,32 @@ The cases are meant to serve as labeled examples for evaluating later automated 
 | [010](cases/010-spi-host-error-status/README.md) | spi_host | The error status bits for programming violations | 3 agree, 1 disagrees |
 | [011](cases/011-i2c-format-fifo-and-timing-fields/README.md) | i2c | Format FIFO fields, the stop setup time and the format FIFO threshold | 4 agree, 2 disagree |
 | [012](cases/012-aon-timer-register-facts/README.md) | aon_timer | Wake-up timer and watchdog register facts (control case) | 5 agree, 1 disagrees |
+| [013](cases/013-alert-handler-ping-timer-lfsr/README.md) | alert_handler | How the ping timer uses its LFSR in Earl Grey | 3 agree, 2 disagree |
+| [014](cases/014-prim-ram-scr-prince-rounds/README.md) | prim | PRINCE half rounds for Earl Grey's scrambled memories | 3 agree, 1 disagrees |
+| [015](cases/015-rv-plic-priority-and-claims/README.md) | rv_plic | Priority threshold, tie-breaking, claims and edge handling (control case) | 6 agree |
+| [016](cases/016-entropy-src-default-windows/README.md) | entropy_src | Default health-test windows, alert threshold, seed reads and FIFO depth (control case) | 7 agree |
+| [017](cases/017-pattgen-limits/README.md) | pattgen | Pattern length, repetitions, pre-divider and inactive level (control case) | 5 agree |
+| [018](cases/018-hmac-digest-registers-and-error-codes/README.md) | hmac | Digest registers per digest size, and error codes | 5 agree, 1 disagrees |
+| [019](cases/019-lc-ctrl-escalation-and-fsm/README.md) | lc_ctrl | Escalation channels, FSM states and the transition limit | 5 agree, 2 disagree |
+| [020](cases/020-sram-ctrl-memsizeram-unit/README.md) | sram_ctrl | The unit of MemSizeRam, before and after a documentation fix | 2 agree, 1 disagrees (resolved) |
 
-12 cases in 11 modules, 56 claims: 33 agree, 22 disagree, 1 unresolved. Cases 001 to 004 came from reading the documentation; cases 005 to 012 were chosen from the findings of the name checks in [`claims/`](claims/README.md), so most of their disagreements are wrong names. Each case also records the statements around the finding that agree with the design.
+20 cases in 18 modules, 99 claims: 69 agree, 29 disagree, 1 unresolved. Cases 001 to 004 came from reading the documentation; cases 005 to 012 were chosen from the findings of the name checks in [`claims/`](claims/README.md), so most of their disagreements are wrong names. Each case also records the statements around the finding that agree with the design.
 
-All cases use OpenTitan revision [`0ea5236fe749`](https://github.com/lowRISC/opentitan/tree/0ea5236fe749e70ba18f56ba19c4be982ef46da7) (2026-11-03).
+Cases 013 to 020 were added for v0.2.0 to cover other kinds of statement: values that depend on the top-level configuration (013, 014), behavior decided by a comparison operator or a handshake (015, 019), numbers in prose with different units (016), limits that follow from field widths (017), table entries (014, 018), state names (019), and a statement that changed between two revisions of the documentation (020). Four of them were found while writing or reviewing the retrieval questions; four are control cases or mostly control cases, kept to show what agreeing statements look like.
+
+All cases use OpenTitan revision [`0ea5236fe749`](https://github.com/lowRISC/opentitan/tree/0ea5236fe749e70ba18f56ba19c4be982ef46da7) (2026-11-03). Case 020 also quotes the documentation at the earlier revision [`63c8a5025a0b`](https://github.com/lowRISC/opentitan/tree/63c8a5025a0b02f50c3502e8ae0653cfd4a36ff9) (2026-05-01).
 
 ## Method
 
-1. **Choose a statement** in a hand-written (not generated) document about a setting's value after reset, or about what the design allows until the next reset.
+1. **Choose a statement** in a hand-written (not generated) document about something the design implements: a setting's value after reset, a field or register, a limit, or a rule the logic follows.
 2. **Freeze the revision** of OpenTitan used for the case.
 3. **Identify the settings** the statement covers and translate the statement into a value for each, recording any parameter the translation depends on.
 4. **Locate the design evidence**: the register definition, every generated register flop, and the logic that gives the value its meaning. If a setting the statement names does not exist, record that as evidence too.
 5. **Record what is generated from the same input.** In OpenTitan, `reggen` produces both the register RTL and `registers.md` from one `.hjson` file, so their agreement is expected and is not treated as independent evidence.
 6. **Label each claim** as agrees, disagrees or unresolved, and record the conditions, ambiguities, missing information and what is out of scope. Check the history of the documents before labeling a mismatch, since documentation can describe work that is not merged yet.
 7. **Write `case.json`** and confirm it with `tools/check_case.py`.
+
+A statement that changed between two revisions of the documentation can be quoted at the earlier revision (`"revision": "earlier"` in `case.json`); `check_case.py` locates it in a checkout of that revision and compares it with the design at the case's own revision (case 020).
 
 [`docs/method-notes.md`](docs/method-notes.md) records what had to change in the method when it was applied to a second and a third module.
 
@@ -51,11 +65,12 @@ All cases use OpenTitan revision [`0ea5236fe749`](https://github.com/lowRISC/ope
 Requires Python 3.10 or newer and git; no other dependencies.
 
 ```sh
-# Fetch only the OpenTitan files the cases refer to, at the recorded revision (a few MB).
+# Fetch only the OpenTitan files the cases refer to, at the recorded revisions (a few MB).
 ./tools/fetch_opentitan.sh opentitan
+./tools/fetch_opentitan.sh --earlier opentitan-earlier
 
 # Confirm every piece of evidence and recompute every claim.
-python3 tools/check_case.py cases/*/case.json --opentitan opentitan
+python3 tools/check_case.py cases/*/case.json --opentitan opentitan --earlier opentitan-earlier
 ```
 
 `check_case.py` exits with 0 when all evidence is confirmed and every outcome matches its recorded label, and with 2 when a case needs review: evidence cannot be found at the given checkout, or an outcome no longer matches its label (for example, after the documentation is fixed upstream).
@@ -67,17 +82,19 @@ If the checkout is at a different revision, the script searches for each quoted 
 ```sh
 python3 -m unittest discover -s tests -v
 # Also check the cases against a real checkout:
-OPENTITAN_DIR=opentitan python3 -m unittest discover -s tests -v
+OPENTITAN_DIR=opentitan OPENTITAN_EARLIER_DIR=opentitan-earlier python3 -m unittest discover -s tests -v
 ```
 
 CI runs both on every push.
 
 ## Upstream
 
-- Case 001: documentation fix proposed in [lowRISC/opentitan#32161](https://github.com/lowRISC/opentitan/pull/32161).
+- Case 001: documentation fix proposed in [lowRISC/opentitan#32161](https://github.com/lowRISC/opentitan/pull/32161). On 2026-11-19, OpenTitan's master branch corrected the same table entry in commit [`0a235665`](https://github.com/lowRISC/opentitan/commit/0a235665e9dc22691f0d3bd7b68237cb6077eabf) ("[pinmux,doc] Fix the MIO_OUTSEL default and the MIO_PERIPH_INSEL link"), which does not refer to the pull request. On master the case's evidence is no longer found, so `check_case.py` reports it as needing review, as intended.
 - Case 002: no change proposed; the documentation may describe work in progress. On OpenTitan's master branch of 2026-11-16, the design has the `INT_STATE_WRITE_ENABLE` register the documentation describes, with reset value 0x7 (enabled for all instances).
 - Case 004: documentation fix proposed in [lowRISC/opentitan#32203](https://github.com/lowRISC/opentitan/pull/32203).
 - Cases 005 to 012: found by the name checks in [`claims/`](claims/README.md); the statements that disagree are still present on master as of 2026-11-16; not reported upstream.
+- Cases 013, 014, 018 and 019: the statements that disagree are still present on master as of 2026-11-28; not reported upstream.
+- Case 020: already corrected at the recorded revision.
 
 ## Behavior check
 

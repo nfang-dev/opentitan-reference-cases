@@ -12,6 +12,11 @@ A case file (case.json) records:
 - claims: what a requirement states about a setting, which design evidence decides
   it, and the recorded label (agrees, disagrees or unresolved).
 
+A requirement marked "revision": "earlier" is quoted from the documentation at the
+case's "earlier_revision" and is located in a second checkout given with --earlier.
+Design evidence is always located at the case's own revision, so such a requirement
+compares an earlier statement with the current design.
+
 This script confirms that every piece of evidence is still where the case says it is,
 recomputes the outcome of every claim, and compares it with the recorded label.
 It uses only the Python standard library.
@@ -71,6 +76,8 @@ class Report:
     revision: str
     revision_matches: bool
     recorded_revision: str
+    earlier_revision: str | None = None
+    earlier_recorded: str | None = None
     evidence: list[Located] = field(default_factory=list)
     claims: list[ClaimResult] = field(default_factory=list)
 
@@ -103,6 +110,13 @@ def load_case(path: Path) -> dict:
     duplicates = sorted({i for i in ids if ids.count(i) > 1})
     if duplicates:
         raise ValueError(f"{path}: duplicate ids {duplicates}")
+    for req in case["requirements"]:
+        if req.get("revision", "current") not in ("current", "earlier"):
+            raise ValueError(f"{path}: requirement {req['id']} has unknown revision "
+                             f"{req['revision']!r}")
+        if req.get("revision") == "earlier" and not case.get("earlier_revision"):
+            raise ValueError(f"{path}: requirement {req['id']} is from the earlier revision, "
+                             "but the case records no earlier_revision")
     known = {i["id"] for i in case["requirements"] + case["design"]}
     for claim in case["claims"]:
         if claim["label"] not in LABELS:
@@ -250,13 +264,26 @@ def evaluate_claim(claim: dict, located: dict[str, Located]) -> ClaimResult:
                        claim["label"], evidence_ok)
 
 
-def check(case: dict, checkout: Path) -> Report:
+def check(case: dict, checkout: Path, earlier: Path | None = None) -> Report:
     revision = current_revision(checkout)
     report = Report(case["id"], case["title"], revision,
                     revision == case["opentitan_revision"], case["opentitan_revision"])
+    uses_earlier = any(r.get("revision") == "earlier" for r in case["requirements"])
+    if uses_earlier:
+        report.earlier_recorded = case["earlier_revision"]
+        report.earlier_revision = current_revision(earlier) if earlier else None
     located: dict[str, Located] = {}
     for item in case["requirements"]:
-        located[item["id"]] = locate_line(checkout, item)
+        if item.get("revision") != "earlier":
+            located[item["id"]] = locate_line(checkout, item)
+        elif earlier is None:
+            located[item["id"]] = Located(item["id"], False,
+                                          "quoted from the earlier revision; give its checkout "
+                                          "with --earlier")
+        else:
+            found = locate_line(earlier, item)
+            found.detail += " (earlier revision)"
+            located[item["id"]] = found
     for item in case["design"]:
         located[item["id"]] = LOCATORS[item.get("kind", "line")](checkout, item)
     report.evidence = list(located.values())
@@ -271,6 +298,14 @@ def format_report(report: Report) -> str:
     else:
         out.append(f"OpenTitan revision: {report.revision} "
                    f"(case recorded {report.recorded_revision}; lines were searched)")
+    if report.earlier_recorded:
+        if report.earlier_revision is None:
+            out.append(f"Earlier revision: not given (case recorded {report.earlier_recorded})")
+        elif report.earlier_revision == report.earlier_recorded:
+            out.append(f"Earlier revision: {report.earlier_revision} (matches the case)")
+        else:
+            out.append(f"Earlier revision: {report.earlier_revision} "
+                       f"(case recorded {report.earlier_recorded}; lines were searched)")
     out += ["", "Evidence:"]
     for e in report.evidence:
         out.append(f"  [{'ok' if e.ok else 'MISSING'}] {e.item_id}: {e.detail}")
@@ -300,6 +335,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("cases", type=Path, nargs="+", help="paths to case.json files")
     parser.add_argument("--opentitan", type=Path, required=True,
                         help="path to an OpenTitan checkout")
+    parser.add_argument("--earlier", type=Path,
+                        help="checkout of the earlier revision, for requirements quoted from it")
     parser.add_argument("--fail-on-inconsistency", action="store_true",
                         help="exit 1 if any claim does not agree with the design")
     args = parser.parse_args(argv)
@@ -308,7 +345,7 @@ def main(argv: list[str] | None = None) -> int:
     for i, path in enumerate(args.cases):
         if i:
             print("\n" + "=" * 72 + "\n")
-        report = check(load_case(path), args.opentitan)
+        report = check(load_case(path), args.opentitan, args.earlier)
         print(format_report(report))
         if report.needs_review:
             status = 2

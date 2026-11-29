@@ -1,0 +1,128 @@
+{
+ "schema": 2,
+ "id": "020",
+ "title": "sram_ctrl: the unit of MemSizeRam, before and after a documentation fix",
+ "module": "sram_ctrl",
+ "opentitan_repository": "https://github.com/lowRISC/opentitan",
+ "opentitan_revision": "0ea5236fe749e70ba18f56ba19c4be982ef46da7",
+ "earlier_revision": "63c8a5025a0b02f50c3502e8ae0653cfd4a36ff9",
+ "conditions": [
+  "An integrator choosing the sram_ctrl parameter MemSizeRam.",
+  "R1 is quoted from the documentation at the earlier revision 63c8a5025a0b (2026-05-01), the one used in the retrieval comparison's two-revision experiment; R2 and R3 and all design evidence are at the case's revision.",
+  "Each setting is encoded as 1 if the statement about the design holds and 0 if it does not."
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "revision": "earlier",
+   "file": "hw/ip/sram_ctrl/doc/interfaces.md",
+   "line": 11,
+   "text": "Number of 32bit words in the SRAM",
+   "note": "Parameter table, at the earlier revision."
+  },
+  {
+   "id": "R2",
+   "file": "hw/ip/sram_ctrl/doc/interfaces.md",
+   "line": 11,
+   "text": "Number of bytes in the SRAM",
+   "note": "The same row at the case's revision."
+  },
+  {
+   "id": "R3",
+   "file": "hw/ip/sram_ctrl/doc/interfaces.md",
+   "line": 12,
+   "text": "Size of a single RAM tile in bytes."
+  }
+ ],
+ "design": [
+  {
+   "id": "D1",
+   "kind": "line",
+   "file": "hw/ip/sram_ctrl/data/sram_ctrl.hjson",
+   "after": "{ name:      \"MemSizeRam\",",
+   "within": 4,
+   "line": 91,
+   "text": "Memory size of the RAM (in bytes).",
+   "value": 1,
+   "note": "The parameter description in the register description file."
+  },
+  {
+   "id": "D2",
+   "kind": "line",
+   "file": "hw/ip/sram_ctrl/rtl/sram_ctrl.sv",
+   "line": 103,
+   "text": "localparam int unsigned Depth = MemSizeRam >> 2;",
+   "value": 1,
+   "note": "The number of 32-bit words is MemSizeRam / 4, so MemSizeRam counts bytes."
+  },
+  {
+   "id": "D3",
+   "kind": "line",
+   "file": "hw/ip/sram_ctrl/rtl/sram_ctrl.sv",
+   "line": 100,
+   "text": "`ASSERT_INIT(MemSizeRamDivisibleBy4_A, MemSizeRam % 4 == 0)",
+   "note": "MemSizeRam must be a multiple of 4, as a byte count of 32-bit words is."
+  },
+  {
+   "id": "D4",
+   "kind": "line",
+   "file": "hw/ip/sram_ctrl/rtl/sram_ctrl.sv",
+   "line": 104,
+   "text": "localparam int unsigned InstDepth = InstSize >> 2;",
+   "value": 1,
+   "note": "InstSize is converted to 32-bit words in the same way."
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "setting": "MemSizeRam counts bytes (1 yes, 0 no), as stated at the earlier revision",
+   "requirements": [
+    "R1"
+   ],
+   "stated": 0,
+   "design": [
+    "D1",
+    "D2",
+    "D3"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C2",
+   "setting": "MemSizeRam counts bytes (1 yes, 0 no), as stated at the case's revision",
+   "requirements": [
+    "R2"
+   ],
+   "stated": 1,
+   "design": [
+    "D1",
+    "D2",
+    "D3"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C3",
+   "setting": "InstSize counts bytes (1 yes, 0 no)",
+   "requirements": [
+    "R3"
+   ],
+   "stated": 1,
+   "design": [
+    "D4"
+   ],
+   "label": "agrees"
+  }
+ ],
+ "generated_from_same_input": "D1 is in sram_ctrl.hjson; D2 to D4 are in the hand-written sram_ctrl.sv. R1 to R3 are hand-written. D2 is the same at the earlier revision (sram_ctrl.sv line 95 there), so the earlier statement was already wrong at that revision and was later corrected; the assertion D3 was added after it.",
+ "finding": "At the case's revision, the parameter table says MemSizeRam is a number of bytes, and the design agrees: it divides MemSizeRam by 4 to get the number of 32-bit words. At the earlier revision, the same row said 32-bit words. The design already used bytes then, so this was a documentation error that has since been fixed. A reviewer reading the earlier documentation, or a search index that still holds it, would size the SRAM four times too large.",
+ "missing_information": "This case checks the design at the case's revision only; the earlier revision's design was read separately (sram_ctrl.sv line 95, Depth = MemSizeRam >> 2) and is not part of the recorded evidence.",
+ "ambiguities": [
+  "None found."
+ ],
+ "out_of_scope": [
+  "The other parameters in the table.",
+  "Earl Grey's MemSizeRam values, which topgen sets per instance."
+ ]
+}

@@ -1,11 +1,11 @@
 # The review tool against the labeled reference cases
 
-Each labeled claim of cases 001 to 012 is compared with what `review.py scan` reports for the requirement lines the claim comes from.
+Each labeled claim of cases 001 to 020 is compared with what `review.py scan` reports for the requirement lines the claim comes from.
 
 - Same outcome as the label: 4
 - Different outcome: 1
-- Requirement not found by the tool: 5
-- Outside the tool's scope (not a reset value): 46
+- Requirement not found by the tool: 10
+- Outside the tool's scope (not a reset value): 84
 
 | Claim | Setting | Label | Tool | Result |
 |---|---|---|---|---|
@@ -65,6 +65,49 @@ Each labeled claim of cases 001 to 012 is compared with what `review.py scan` re
 | 012-C4 | WKUP_THOLD_HI holds bits 63:32 of the threshold (1 yes, 0 no) | agrees | - | outside scope |
 | 012-C5 | WKUP_THOLD_HI holds bits 31:0 of the threshold (1 yes, 0 no) | disagrees | - | outside scope |
 | 012-C6 | writing 0 to WDOG_REGWEN locks the watchdog configuration (1 yes, 0 no) | agrees | - | outside scope |
+| 013-C1 | width of the ping timer LFSR in bits | agrees | - | outside scope |
+| 013-C2 | number of LFSR state bits used for the wait count and the alert ID | disagrees | - | outside scope |
+| 013-C3 | highest LFSR state bit used to select the alert to ping | disagrees | - | outside scope |
+| 013-C4 | the LFSR is reseeded about every 500k cycles, about every 16th ping (1 yes, 0 no) | agrees | - | outside scope |
+| 013-C5 | the wait count is state bits [15:0] OR 3'b100 (1 yes, 0 no) | agrees | - | outside scope |
+| 014-C1 | default NumPrinceRoundsHalf of prim_ram_1p_scr | agrees | - | outside scope |
+| 014-C2 | NumPrinceRoundsHalf of Earl Grey's main SRAM | agrees | - | outside scope |
+| 014-C3 | NumPrinceRoundsHalf of the Ibex instruction cache in Earl Grey | agrees | - | outside scope |
+| 014-C4 | every scrambled SRAM in Earl Grey uses NumPrinceRoundsHalf = 3 (1 yes, 0 no) | disagrees | - | outside scope |
+| 015-C1 | source 0 never raises an interrupt (1 yes, 0 no) | agrees | - | outside scope |
+| 015-C2 | a target is notified only if the priority is strictly greater than its threshold (1 yes, 0 no) | agrees | - | outside scope |
+| 015-C3 | an interrupt with priority 0 never notifies a target (1 yes, 0 no) | agrees | - | outside scope |
+| 015-C4 | among pending interrupts of equal priority, the lowest ID is chosen (1 yes, 0 no) | agrees | - | outside scope |
+| 015-C5 | a new request between assertion and completion of an interrupt is ignored (1 yes, 0 no) | agrees | - | outside scope |
+| 015-C6 | a claim returns ID 0 when no enabled interrupt is pending (1 yes, 0 no) | agrees | - | outside scope |
+| 016-C1 | health-test window in boot-time (bypass) mode after reset, in bits | agrees | - | not found |
+| 016-C2 | health-test window in FIPS mode after reset, in symbols | agrees | - | not found |
+| 016-C3 | health-test window in FIPS mode after reset, in bits | agrees | - | not found |
+| 016-C4 | number of symbols used for the startup seed | agrees | - | outside scope |
+| 016-C5 | alert threshold after reset, in failing windows | agrees | - | not found |
+| 016-C6 | number of 32-bit ENTROPY_DATA reads per seed | agrees | - | outside scope |
+| 016-C7 | default depth of the distribution FIFO, in 32-bit entries | agrees | - | outside scope |
+| 017-C1 | longest pattern on a channel, in bits | agrees | - | outside scope |
+| 017-C2 | largest number of repetitions | agrees | - | outside scope |
+| 017-C3 | width of the clock pre-divider, in bits | agrees | - | outside scope |
+| 017-C4 | the channel clock is slower than the I/O clock by 2 x (CLK_RATIO + 1) (1 yes, 0 no) | agrees | - | outside scope |
+| 017-C5 | level of pcl while the channel is inactive, after reset | agrees | - | not found |
+| 018-C1 | last DIGEST register holding a SHA-2 256 digest | agrees | - | outside scope |
+| 018-C2 | last DIGEST register holding a SHA-2 384 digest | disagrees | - | outside scope |
+| 018-C3 | last DIGEST register holding a SHA-2 512 digest | agrees | - | outside scope |
+| 018-C4 | ERR_CODE value of SwPushMsgWhenDisallowed | agrees | - | outside scope |
+| 018-C5 | ERR_CODE value of SwInvalidConfig | agrees | - | outside scope |
+| 018-C6 | SwPushMsgWhenShaDisabled is never reported (1 yes, 0 no) | agrees | - | outside scope |
+| 019-C1 | lc_ctrl has two escalation inputs, and either one alone triggers the same response (1 yes, 0 no) | agrees | - | outside scope |
+| 019-C2 | lc_ctrl has an escalation input named esc_wipe_secrets (1 yes, 0 no) | disagrees | - | outside scope |
+| 019-C3 | one of the two escalation inputs leaves the life cycle state unchanged (1 yes, 0 no) | disagrees | - | outside scope |
+| 019-C4 | an escalation input moves the FSM into EscalateSt (1 yes, 0 no) | agrees | - | outside scope |
+| 019-C5 | on an erroneous state encoding the FSM moves into InvalidSt (1 yes, 0 no) | agrees | - | outside scope |
+| 019-C6 | maximum number of transitions and transition attempts | agrees | - | outside scope |
+| 019-C7 | minimum Hamming distance between FSM state encodings | agrees | - | outside scope |
+| 020-C1 | MemSizeRam counts bytes (1 yes, 0 no), as stated at the earlier revision | disagrees | - | outside scope |
+| 020-C2 | MemSizeRam counts bytes (1 yes, 0 no), as stated at the case's revision | agrees | - | outside scope |
+| 020-C3 | InstSize counts bytes (1 yes, 0 no) | agrees | - | outside scope |
 
 ## Statements the tool found outside the reference cases (7)
 

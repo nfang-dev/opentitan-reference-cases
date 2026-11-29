@@ -1,0 +1,206 @@
+{
+ "schema": 2,
+ "id": "015",
+ "title": "rv_plic: priority threshold, tie-breaking, claims and edge handling",
+ "module": "rv_plic",
+ "opentitan_repository": "https://github.com/lowRISC/opentitan",
+ "opentitan_revision": "0ea5236fe749e70ba18f56ba19c4be982ef46da7",
+ "conditions": [
+  "Earl Grey's interrupt controller, generated from the rv_plic templates.",
+  "Each setting is encoded as 1 if the statement about the design holds and 0 if it does not."
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "file": "hw/ip_templates/rv_plic/doc/theory_of_operation.md",
+   "line": 17,
+   "text": "ID 0 is reserved and represents no interrupt."
+  },
+  {
+   "id": "R2",
+   "file": "hw/ip_templates/rv_plic/doc/theory_of_operation.md",
+   "line": 28,
+   "text": "strictly greater than the target's threshold.",
+   "note": "Lines 27 and 28: RV_PLIC notifies a target of an interrupt only if its priority is strictly greater than the target's threshold."
+  },
+  {
+   "id": "R3",
+   "file": "hw/ip_templates/rv_plic/doc/theory_of_operation.md",
+   "line": 29,
+   "text": "a priority is 0 is effectively prevented from causing an interrupt at any target",
+   "note": "Lines 28 to 31."
+  },
+  {
+   "id": "R4",
+   "file": "hw/ip_templates/rv_plic/doc/theory_of_operation.md",
+   "line": 75,
+   "text": "RV_PLIC chooses the one with lowest ID.",
+   "note": "Lines 74 and 75: when two or more pending interrupts have the same priority."
+  },
+  {
+   "id": "R5",
+   "file": "hw/ip_templates/rv_plic/doc/theory_of_operation.md",
+   "line": 49,
+   "text": "asserting and completing that interrupt is ignored.",
+   "note": "Lines 47 to 49: an IP bit is not reasserted until the target signals completion."
+  },
+  {
+   "id": "R6",
+   "file": "hw/ip_templates/rv_plic/doc/theory_of_operation.md",
+   "line": 80,
+   "text": "returns an ID of 0.",
+   "note": "Lines 78 to 80: a claim when no enabled interrupt is pending."
+  }
+ ],
+ "design": [
+  {
+   "id": "D1",
+   "kind": "line",
+   "file": "hw/top_earlgrey/ip_autogen/rv_plic/rtl/rv_plic.sv",
+   "line": 466,
+   "text": "`ASSUME(Irq0Tied_A, intr_src_i[0] == 1'b0)",
+   "value": 1,
+   "note": "Source 0 is assumed to be tied to 0."
+  },
+  {
+   "id": "D2",
+   "kind": "line",
+   "file": "hw/top_earlgrey/ip_autogen/rv_plic/rtl/rv_plic_target.sv",
+   "line": 58,
+   "text": "assign irq_d    = (max_value > threshold_i) ? max_valid : 1'b0;",
+   "value": 1,
+   "note": "Strict comparison with the threshold."
+  },
+  {
+   "id": "D3",
+   "kind": "line",
+   "file": "hw/ip/prim/rtl/prim_max_tree.sv",
+   "line": 86,
+   "text": "(vld_tree[C0] & vld_tree[C1] & logic'(max_tree[C1] > max_tree[C0]));",
+   "value": 1,
+   "note": "The higher-index child wins only if its priority is strictly greater, so a tie keeps the lower index."
+  },
+  {
+   "id": "D4",
+   "kind": "line",
+   "file": "hw/ip/prim/rtl/prim_max_tree.sv",
+   "line": 128,
+   "text": "if (valid_i[k] && values_i[k] >= value) begin",
+   "value": 1,
+   "note": "The reference model behind the assertion MaxIndexComputation_A scans from the highest index down with >=, so the lowest index wins a tie."
+  },
+  {
+   "id": "D5",
+   "kind": "line",
+   "file": "hw/top_earlgrey/ip_autogen/rv_plic/rtl/rv_plic_gateway.sv",
+   "line": 91,
+   "text": "ip_o <= (ip_o & ~claim_i) | (set & ~ia);",
+   "value": 1,
+   "note": "A new request sets IP only when the interrupt is not active."
+  },
+  {
+   "id": "D6",
+   "kind": "line",
+   "file": "hw/top_earlgrey/ip_autogen/rv_plic/rtl/rv_plic_gateway.sv",
+   "line": 104,
+   "text": "ia <= (~ia & set) | (ia & ~(complete_i & ~ip_o));",
+   "value": 1,
+   "note": "An interrupt stays active until completion."
+  },
+  {
+   "id": "D7",
+   "kind": "line",
+   "file": "hw/top_earlgrey/ip_autogen/rv_plic/rtl/rv_plic_target.sv",
+   "line": 59,
+   "text": "assign irq_id_d = (max_valid) ? max_idx : '0;",
+   "value": 1,
+   "note": "The claimed ID is 0 when no enabled interrupt is pending."
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "setting": "source 0 never raises an interrupt (1 yes, 0 no)",
+   "requirements": [
+    "R1"
+   ],
+   "stated": 1,
+   "design": [
+    "D1"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C2",
+   "setting": "a target is notified only if the priority is strictly greater than its threshold (1 yes, 0 no)",
+   "requirements": [
+    "R2"
+   ],
+   "stated": 1,
+   "design": [
+    "D2"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C3",
+   "setting": "an interrupt with priority 0 never notifies a target (1 yes, 0 no)",
+   "requirements": [
+    "R3"
+   ],
+   "stated": 1,
+   "design": [
+    "D2"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C4",
+   "setting": "among pending interrupts of equal priority, the lowest ID is chosen (1 yes, 0 no)",
+   "requirements": [
+    "R4"
+   ],
+   "stated": 1,
+   "design": [
+    "D3",
+    "D4"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C5",
+   "setting": "a new request between assertion and completion of an interrupt is ignored (1 yes, 0 no)",
+   "requirements": [
+    "R5"
+   ],
+   "stated": 1,
+   "design": [
+    "D5",
+    "D6"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C6",
+   "setting": "a claim returns ID 0 when no enabled interrupt is pending (1 yes, 0 no)",
+   "requirements": [
+    "R6"
+   ],
+   "stated": 1,
+   "design": [
+    "D7"
+   ],
+   "label": "agrees"
+  }
+ ],
+ "generated_from_same_input": "D1, D2 and D5 to D7 are in RTL that topgen renders for Earl Grey from hand-written templates under hw/ip_templates/rv_plic/rtl/; D3 and D4 are in the hand-written prim_max_tree. R1 to R6 are hand-written. No register description is involved.",
+ "finding": "All six statements about how interrupts are selected, signalled and claimed agree with the design. This is a control case for statements about behavior rather than register values.",
+ "missing_information": "This case reads the RTL; it does not simulate the interrupt controller. C3 follows from C2 because the threshold is unsigned.",
+ "ambiguities": [
+  "D1 is an assumption on the input, not logic that ignores source 0: the design relies on the integration tying it to 0, as R1's next sentence asks."
+ ],
+ "out_of_scope": [
+  "That a target can suppress all interrupts by setting its threshold to the maximum priority (lines 30 and 31), which follows from C2.",
+  "The choice between level and edge triggering (LevelEdgeTrig), which is an integration parameter."
+ ]
+}

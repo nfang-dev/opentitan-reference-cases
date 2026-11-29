@@ -94,3 +94,5 @@ Claims C1 to C3 correspond to statements R1 to R3. Their labels are recorded in 
 ## Status
 
 A documentation fix has been proposed upstream: [lowRISC/opentitan#32161](https://github.com/lowRISC/opentitan/pull/32161).
+
+On 2026-11-19, OpenTitan's `master` branch corrected the same table entry in commit [`0a235665`](https://github.com/lowRISC/opentitan/commit/0a235665e9dc22691f0d3bd7b68237cb6077eabf) ("[pinmux,doc] Fix the MIO_OUTSEL default and the MIO_PERIPH_INSEL link"); the commit does not refer to the pull request. On `master` as of 2026-11-28 the table marks `2` (high-Z) as the default, so R2 no longer disagrees there, and `check_case.py` reports the case as needing review against that checkout. The case stays pinned to the recorded revision, where the finding holds.

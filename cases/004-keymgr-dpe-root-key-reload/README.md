@@ -89,3 +89,5 @@ RESULT: 2 agree, 1 disagree, 0 unresolved; all outcomes match the recorded label
 ## Status
 
 A documentation fix has been proposed upstream: [lowRISC/opentitan#32203](https://github.com/lowRISC/opentitan/pull/32203).
+
+On OpenTitan's `master` branch as of 2026-11-28, the sentence of R1 is still present (`theory_of_operation.md` line 102). The lock register is now multibit-encoded (`kMultiBitBool4True` disables the operation), so D2 and D4 have changed and `check_case.py` reports the case as needing review against that checkout; the operation can still be repeated unless locked, so the outcomes are the same.
