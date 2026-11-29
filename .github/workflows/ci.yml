@@ -84,6 +84,10 @@ jobs:
             --strict --queries retrieval/queries.json --queries retrieval/queries_heldout.json \
             --queries retrieval/queries_heldout2.json --report all-report.md
           diff -u retrieval/results/all/report.md all-report.md
+          python reports/retrieval_pairs.py retrieval/results/all/bm25.json retrieval/results/all/embedding.json \
+            --queries retrieval/queries.json --queries retrieval/queries_heldout.json \
+            --queries retrieval/queries_heldout2.json --out pairs.md
+          diff -u reports/retrieval_pairs.md pairs.md
 
   review:
     runs-on: ubuntu-latest

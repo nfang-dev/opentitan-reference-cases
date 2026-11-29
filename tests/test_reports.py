@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "reports"))
 
 import methods  # noqa: E402
+import retrieval_pairs  # noqa: E402
 
 
 class MethodsTest(unittest.TestCase):
@@ -34,6 +35,15 @@ class MethodsTest(unittest.TestCase):
         self.assertEqual(methods.name_hits(by_place, "uart", findings),
                          ["CTRL.X (not in description)"])
         self.assertEqual(methods.name_hits(by_name, "pinmux", findings[2:]), [])
+
+
+class RetrievalPairsTest(unittest.TestCase):
+
+    def test_exact_mcnemar(self):
+        self.assertEqual(retrieval_pairs.mcnemar_exact(0, 0), 1.0)
+        self.assertAlmostEqual(retrieval_pairs.mcnemar_exact(0, 5), 0.0625)
+        self.assertAlmostEqual(retrieval_pairs.mcnemar_exact(10, 14), 0.5413, places=4)
+        self.assertEqual(retrieval_pairs.mcnemar_exact(3, 6), retrieval_pairs.mcnemar_exact(6, 3))
 
 
 if __name__ == "__main__":

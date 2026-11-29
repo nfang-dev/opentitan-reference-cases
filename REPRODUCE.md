@@ -10,13 +10,14 @@ The fetch scripts download only the files each step needs.
 | Result | Needs | Time on a laptop | Workflow |
 |---|---|---|---|
 | [Reference cases](#reference-cases) (20 cases, 99 claims) | Python 3.10+, git | under a minute | [CI](.github/workflows/ci.yml), job `recheck-cases` |
-| [Unit tests](#unit-tests) (67) | Python 3.10+ | seconds | [CI](.github/workflows/ci.yml), job `unit-tests` |
+| [Unit tests](#unit-tests) (70) | Python 3.10+ | seconds | [CI](.github/workflows/ci.yml), job `unit-tests` |
 | [Behavior check](#behavior-check) (case 001 in simulation) | Verilator 5.006+, cocotb, FuseSoC | a few minutes | [Behavior check](.github/workflows/behavior-check.yml) |
 | [Register tests](#register-tests) (5 IPs, 16 inserted faults) | Verilator 5.006+, cocotb, FuseSoC | about 10 minutes | [Register tests](.github/workflows/csr-check.yml) |
 | [Retrieval, BM25](#retrieval) (108 questions) | Python 3.10+ | about a minute | [CI](.github/workflows/ci.yml), job `retrieval-bm25` |
 | [Retrieval, embedding model](#retrieval) | PyTorch (CPU), sentence-transformers, a 130 MB model | about 20 minutes | [Retrieval (embedding model)](.github/workflows/retrieval-embedding.yml) |
 | [Reset-value review](#reset-value-review) | Python 3.10+ | under a minute | [CI](.github/workflows/ci.yml), job `review` |
 | [Documentation claims, checks](#documentation-claims) | Python 3.11, reggen's dependencies | under a minute | [CI](.github/workflows/ci.yml), job `claims` |
+| [Comparison report](#comparison-report) | Python 3.10+ | seconds | [CI](.github/workflows/ci.yml), jobs `unit-tests` and `retrieval-bm25` |
 | [Documentation claims, model](#documentation-claims) | llama-cpp-python, a 5 GB model, a CPU | 25 to 40 minutes | [Documentation claims (AI model)](.github/workflows/claims.yml) |
 
 A re-run succeeds when every command below exits with 0: each one either compares its output with the committed results (`--expect`, `--strict` or `diff`) or re-checks recorded evidence.
@@ -75,7 +76,10 @@ diff -u retrieval/results/all/bm25.json bm25.json
 pip install --index-url https://download.pytorch.org/whl/cpu torch==2.3.1
 pip install -r retrieval/requirements-embed.txt
 python3 retrieval/rank.py --method embedding $Q --opentitan otdocs --out embedding.json
-python3 retrieval/evaluate.py bm25.json embedding.json $Q --strict
+python3 retrieval/evaluate.py bm25.json embedding.json $Q --strict --report report.md
+diff -u retrieval/results/all/report.md report.md
+python3 reports/retrieval_pairs.py bm25.json embedding.json $Q --out pairs.md
+diff -u reports/retrieval_pairs.md pairs.md
 ```
 
 The embedding scores may differ in the last decimal places on other CPUs; the ranks should not. The [retrieval README](retrieval/README.md) has the commands for the earlier question sets and the two-revision experiment.
@@ -110,6 +114,15 @@ done
 ```
 
 Re-running the model itself is described in the [claims README](claims/README.md#running); `claims/compare.py` compares the new answers with the committed ones. A second run on a fresh runner has given the same answers for all 202 sentences, byte for byte.
+
+## Comparison report
+
+The tables in [`reports/comparison-v0.2.0.md`](reports/comparison-v0.2.0.md) come from the retrieval report above, from `retrieval_pairs.py`, and from:
+
+```sh
+python3 reports/methods.py --out methods.md --json methods.json
+diff -u reports/methods.md methods.md
+```
 
 ## Reporting a re-run
 
