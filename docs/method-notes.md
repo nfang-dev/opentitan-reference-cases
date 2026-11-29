@@ -33,10 +33,24 @@ Cases 001 to 003 were written while the method was being developed. Case 004 app
 | Independent evidence | Generated register flops, plus the logic that gives a value its meaning. | The deciding evidence is hand-written control logic (`keymgr_dpe_ctrl.sv`), independent of the documentation. | Recorded which evidence is generated (the register description) and which is hand-written. |
 | Conflicting statements | The guide disagreed with the design in one place. | One document makes four statements about the same behavior, and one disagrees with the other three. | Compared the document with an earlier revision to find which statement was updated and which was left behind, and recorded the narrow reading under which the outdated statement could still be read as true. |
 
-## Current set
+## Set after case 004
 
 | Outcome | Claims |
 |---|---|
 | agrees | 001-C1, 001-C3, 002-C1, 002-C2, 003-C1, 003-C2, 004-C2, 004-C3 |
 | disagrees | 001-C2, 004-C1 |
 | unresolved | 002-C3 |
+
+## Cases 013 to 020 (v0.2.0)
+
+Cases 005 to 012 used the method unchanged. Cases 013 to 020 were chosen to cover other kinds of statement, and needed these changes:
+
+| Area | Before | What cases 013 to 020 needed | Change made |
+|---|---|---|---|
+| Documents rendered per top level | Hand-written documents describe one module. | The alert handler document (013) is rendered for each top level from a template whose text does not change with the configuration, and the prim parameter table (014) gives one value for a top level with several instances. | Compare with the RTL generated for Earl Grey, and record which values are generated from the top-level configuration (`NAlerts`, `NumPrinceRoundsHalf`). |
+| Values that need a calculation | The design value is read from one line. | A window given in symbols in one place and in bits in another (016), limits that follow from a field width and a minus-one encoding (017), and a reseed interval derived from a reload value (013). | As for case 004, the value attached to a design line is the case's reading of that line, with the calculation in its note; the checker confirms the lines, not the arithmetic. |
+| Supporting lines | Every design line of a claim carries the same value. | A claim's value is decided by one line, and other lines (a parameter, a width) explain it. | Only the deciding line carries a value; the supporting lines carry none, so the checker does not treat them as conflicting. |
+| Behavior | Values, names and one repeated operation (004). | A comparison operator and a tie-breaking rule (015), and which escalation input moves the FSM (019). | Encoded as 1 or 0 like case 004, with the deciding line of RTL as evidence. |
+| Revisions | Every requirement is quoted at the case's revision. | A statement that was corrected between two revisions (020). | A requirement can be quoted at an earlier revision (`"revision": "earlier"`); `check_case.py --earlier` locates it in a checkout of that revision, and `fetch_opentitan.sh --earlier` fetches it. The design is always read at the case's revision. |
+| Where cases come from | Reading the documentation, then the name checks. | Four cases (013, 014, 018, 019) were found while writing or reviewing the v0.2.0 retrieval questions, and case 020 comes from the two-revision retrieval experiment. | Each case's finding says where it came from. |
+

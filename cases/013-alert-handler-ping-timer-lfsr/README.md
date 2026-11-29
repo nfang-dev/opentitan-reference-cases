@@ -59,6 +59,8 @@ The number of state bits used and the bits that select the alert do not. With 69
 
 The statements fit a top level with 129 to 256 alerts. The document is rendered for Earl Grey, but this part of its text does not change with the number of alerts. This kind of discrepancy is not a name that is spelled wrongly: it comes from a template whose text was not made to follow the configuration.
 
+This case was found while writing retrieval question N23.
+
 ## Ambiguities
 
 - R2 and R3 hold for a top level with 129 to 256 alerts (an 8-bit alert ID), so they may describe a larger configuration rather than Earl Grey.

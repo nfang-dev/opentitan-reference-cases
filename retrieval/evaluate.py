@@ -102,9 +102,15 @@ def score(queries: dict, result: dict) -> dict:
     for g in queries["groups"]:
         ids = [q["id"] for q in queries["queries"] if q["group"] == g]
         by_group[g] = metrics([ranks[i] for i in ids])
+    by_kind = {}
+    for k in queries.get("kinds", {}):
+        ids = [q["id"] for q in queries["queries"] if q.get("kind") == k]
+        if ids:
+            by_kind[k] = metrics([ranks[i] for i in ids])
     outdated_above = [i for i, o in outdated_ranks.items()
                       if o is not None and (ranks[i] is None or o < ranks[i])]
-    return {"overall": metrics(list(ranks.values())), "by_group": by_group, "ranks": ranks,
+    return {"overall": metrics(list(ranks.values())), "by_group": by_group, "by_kind": by_kind,
+            "ranks": ranks,
             "outdated_ranks": outdated_ranks, "outdated_above": outdated_above,
             "earlier_first": earlier_first}
 
@@ -159,6 +165,16 @@ def report(queries: dict, results: list[dict], scores: list[dict]) -> str:
     lines += ["", "Group meanings:", ""]
     for g, desc in queries["groups"].items():
         lines.append(f"- **{g}**: {desc}")
+    if any(s["by_kind"] for s in scores):
+        lines += ["", "## By kind of question", "",
+                  "Only questions that record a kind are counted.", "",
+                  "| Method | Kind | Recall@1 | Recall@5 | MRR@10 |", "|---|---|---|---|---|"]
+        for r, s in zip(results, scores):
+            for k, m in s["by_kind"].items():
+                lines.append(f"| {r['method']} | {k} | {_fmt(m)} |")
+        lines += ["", "Kind meanings:", ""]
+        for k, desc in queries["kinds"].items():
+            lines.append(f"- **{k}**: {desc}")
     if earlier:
         n_changed = sum(1 for q in queries["queries"] if q.get("outdated"))
         lines += ["", "## Outdated passages", "",

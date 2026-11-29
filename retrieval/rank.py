@@ -96,8 +96,8 @@ def top_k(passages: list[dict], scores: list[float], k: int = TOP_K,
 
 def load_queries(paths: list[Path]) -> dict:
     """Merge query files that share one OpenTitan revision into a single query set."""
-    merged = {"opentitan_revision": None, "earlier_revision": None, "groups": {}, "queries": [],
-              "reviews": []}
+    merged = {"opentitan_revision": None, "earlier_revision": None, "groups": {}, "kinds": {},
+              "queries": [], "reviews": []}
     for path in paths:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         if merged["opentitan_revision"] not in (None, data["opentitan_revision"]):
@@ -108,6 +108,7 @@ def load_queries(paths: list[Path]) -> dict:
                 raise ValueError(f"{path}: earlier revision differs from the other query files")
             merged["earlier_revision"] = data["earlier_revision"]
         merged["groups"].update(data["groups"])
+        merged["kinds"].update(data.get("kinds", {}))
         merged["queries"].extend(data["queries"])
         if data.get("review"):
             merged["reviews"].append(dict(data["review"], file=Path(path).name))
