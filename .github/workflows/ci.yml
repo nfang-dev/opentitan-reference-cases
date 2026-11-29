@@ -14,6 +14,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover -s tests -v
+      - name: Re-generate the method comparison and compare with the committed report
+        run: |
+          python reports/methods.py --out methods.md --json methods.json
+          diff -u reports/methods.md methods.md
+          diff -u reports/methods.json methods.json
 
   recheck-cases:
     runs-on: ubuntu-latest

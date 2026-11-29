@@ -1,0 +1,793 @@
+[
+ {
+  "claim": "001-C1",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "001-C2",
+  "label": "disagrees",
+  "names": [],
+  "review": [
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "001-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "002-C1",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "002-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "002-C3",
+  "label": "unresolved",
+  "names": [
+   "CTRL.WRITE_INT_STATE (not in description)",
+   "INT_STATE_WRITE_ENABLE (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "003-C1",
+  "label": "agrees",
+  "names": [],
+  "review": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "003-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "004-C1",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "004-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "004-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "005-C1",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "005-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "005-C3",
+  "label": "disagrees",
+  "names": [
+   "INTR_STATE.BREAK (not in description)",
+   "STATUS.BREAK (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "005-C4",
+  "label": "disagrees",
+  "names": [
+   "INTR_STATE.BREAK (not in description)",
+   "STATUS.BREAK (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "006-C1",
+  "label": "disagrees",
+  "names": [
+   "CMD.start (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "006-C2",
+  "label": "disagrees",
+  "names": [
+   "CMD.start (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "006-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "006-C4",
+  "label": "disagrees",
+  "names": [
+   "CMD.start (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "007-C1",
+  "label": "disagrees",
+  "names": [
+   "CMD.mode (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "007-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "007-C3",
+  "label": "disagrees",
+  "names": [
+   "STATUS.squeeze (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "007-C4",
+  "label": "agrees",
+  "names": [
+   "STATUS.squeeze (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "008-C1",
+  "label": "agrees",
+  "names": [
+   "ERR_CODE.PROG_INTG_ERR (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "008-C2",
+  "label": "disagrees",
+  "names": [
+   "ERR_CODE.PROG_INTG_ERR (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "008-C3",
+  "label": "agrees",
+  "names": [
+   "FAULT_STATUS.PROG_INTG_ERR (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "008-C4",
+  "label": "disagrees",
+  "names": [
+   "FAULT_STATUS.LCMGR_INTG_ERR (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "008-C5",
+  "label": "agrees",
+  "names": [
+   "FAULT_STATUS.LCMGR_INTG_ERR (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "008-C6",
+  "label": "agrees",
+  "names": [
+   "FAULT_STATUS.PROG_INTG_ERR (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "008-C7",
+  "label": "disagrees",
+  "names": [
+   "FAULT_STATUS.PROG_INTG_ERR (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "009-C1",
+  "label": "disagrees",
+  "names": [
+   "CLASSA_ACCUM_THRESH (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "009-C2",
+  "label": "disagrees",
+  "names": [
+   "CLASSA_PHASE0_CYC (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "009-C3",
+  "label": "agrees",
+  "names": [
+   "CLASSA_CTRL_SHADOWED.E0_EN (not in description)"
+  ],
+  "review": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "009-C4",
+  "label": "disagrees",
+  "names": [
+   "CLASSA_CTRL_SHADOWED.E0_EN (not in description)"
+  ],
+  "review": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "009-C5",
+  "label": "agrees",
+  "names": [
+   "CLASSA_CTRL_SHADOWED.E0_MAP (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "009-C6",
+  "label": "disagrees",
+  "names": [
+   "CLASSA_CTRL_SHADOWED.E0_MAP (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "009-C7",
+  "label": "disagrees",
+  "names": [
+   "CLASSA_CTRL_SHADOWED.REGWEN (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "009-C8",
+  "label": "agrees",
+  "names": [
+   "CLASSA_CTRL_SHADOWED.REGWEN (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "009-C9",
+  "label": "disagrees",
+  "names": [
+   "PING_TIMER_EN (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "009-C10",
+  "label": "agrees",
+  "names": [
+   "PING_TIMER_EN (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "010-C1",
+  "label": "agrees",
+  "names": [
+   "ERROR_STATUS.CMDERR (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "010-C2",
+  "label": "disagrees",
+  "names": [
+   "ERROR_STATUS.CMDERR (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "010-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "010-C4",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "011-C1",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": [
+   "agrees"
+  ]
+ },
+ {
+  "claim": "011-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": [
+   "agrees"
+  ]
+ },
+ {
+  "claim": "011-C3",
+  "label": "disagrees",
+  "names": [
+   "TIMING4.T_STO (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "011-C4",
+  "label": "agrees",
+  "names": [
+   "TIMING4.T_STO (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "011-C5",
+  "label": "disagrees",
+  "names": [
+   "FIFO_CTRL.FMTILVL (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "011-C6",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": [
+   "agrees",
+   "disagrees"
+  ]
+ },
+ {
+  "claim": "012-C1",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": [
+   "agrees"
+  ]
+ },
+ {
+  "claim": "012-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "012-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": [
+   "agrees"
+  ]
+ },
+ {
+  "claim": "012-C4",
+  "label": "agrees",
+  "names": [
+   "WKUP_THOLD_HI (wrong register)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "012-C5",
+  "label": "disagrees",
+  "names": [
+   "WKUP_THOLD_HI (wrong register)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "012-C6",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": [
+   "disagrees"
+  ]
+ },
+ {
+  "claim": "013-C1",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "013-C2",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "013-C3",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "013-C4",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "013-C5",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "014-C1",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "014-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "014-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "014-C4",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "015-C1",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "015-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "015-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "015-C4",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "015-C5",
+  "label": "agrees",
+  "names": [
+   "IP (link format)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "015-C6",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "016-C1",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "016-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "016-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "016-C4",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "016-C5",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "016-C6",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "016-C7",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "017-C1",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "017-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "017-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "017-C4",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "017-C5",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "018-C1",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "018-C2",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "018-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "018-C4",
+  "label": "agrees",
+  "names": [
+   "CMD.process (not in description)"
+  ],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "018-C5",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "018-C6",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "019-C1",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "019-C2",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "019-C3",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "019-C4",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "019-C5",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "019-C6",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "019-C7",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "020-C1",
+  "label": "disagrees",
+  "names": null,
+  "review": null,
+  "ai": null
+ },
+ {
+  "claim": "020-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ },
+ {
+  "claim": "020-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "ai": []
+ }
+]
