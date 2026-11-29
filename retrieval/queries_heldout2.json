@@ -1,0 +1,845 @@
+{
+  "schema": 1,
+  "opentitan_revision": "0ea5236fe749e70ba18f56ba19c4be982ef46da7",
+  "description": "Second set of held-out questions, written on 2026-11-28 before either method was run on them, mostly about modules that have at most two earlier questions. Each question has a kind (see kinds). Neither method was changed.",
+  "groups": {
+    "heldout2": "Second held-out set, written before either method was run on it."
+  },
+  "kinds": {
+    "table": "The answer is in a table row.",
+    "state": "The answer names states of a state machine.",
+    "timing": "The answer is a number of clock cycles or a rate.",
+    "default": "The answer is a default or reset behavior.",
+    "pad": "The answer is how an output pin is driven.",
+    "procedure": "The answer is a sequence of steps for software.",
+    "multi": "The question asks two things, answered in different paragraphs.",
+    "value": "The answer is a single documented value or rule.",
+    "behavior": "The answer describes how the design reacts to a condition."
+  },
+  "review": {
+    "date": null,
+    "method": "Every target passage was read against the source text at the recorded revision and confirmed to answer its question. Every passage that either method ranked in its first three for a question, but that was not a target, was read; the ones that state at least part of the answer were added as targets."
+  },
+  "queries": [
+    {
+      "id": "N01",
+      "group": "heldout2",
+      "kind": "timing",
+      "source": "entropy_src",
+      "question": "What is the fastest rate at which ENTROPY_SRC can accept symbols from the noise source?",
+      "targets": [
+        {
+          "path": "hw/ip/entropy_src/doc/theory_of_operation.md",
+          "lines": [
+            229,
+            229
+          ],
+          "quote": "one `rng_b` value (i.e. a symbol) every two clock cycles"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N02",
+      "group": "heldout2",
+      "kind": "default",
+      "source": "entropy_src",
+      "question": "After reset, how large is the ENTROPY_SRC health-test window in boot-time mode, compared with the normal window?",
+      "targets": [
+        {
+          "path": "hw/ip/entropy_src/doc/theory_of_operation.md",
+          "lines": [
+            21,
+            23
+          ],
+          "quote": "384 bits instead of 2048 bits"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N03",
+      "group": "heldout2",
+      "kind": "value",
+      "source": "entropy_src",
+      "question": "How many reads of ENTROPY_DATA does firmware need to collect one complete seed?",
+      "targets": [
+        {
+          "path": "hw/ip/entropy_src/doc/theory_of_operation.md",
+          "lines": [
+            115,
+            115
+          ],
+          "quote": "register twelve times"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N04",
+      "group": "heldout2",
+      "kind": "table",
+      "source": "hmac",
+      "question": "Which HMAC error code is reported when software keeps writing to MSG_FIFO after issuing the process command?",
+      "targets": [
+        {
+          "path": "hw/ip/hmac/doc/programmers_guide.md",
+          "lines": [
+            183,
+            183
+          ],
+          "quote": "After CMD.process is received, the MSG_FIFO should not by updated by SW"
+        },
+        {
+          "path": "hw/ip/hmac/doc/programmers_guide.md",
+          "lines": [
+            185,
+            185
+          ],
+          "quote": "already triggered to finalize computation"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N05",
+      "group": "heldout2",
+      "kind": "multi",
+      "source": "hmac",
+      "question": "What happens if software writes to the HMAC message FIFO while it is full?",
+      "targets": [
+        {
+          "path": "hw/ip/hmac/doc/theory_of_operation.md",
+          "lines": [
+            34,
+            34
+          ],
+          "quote": "the HMAC block will block any writes leading to back-pressure on the interconnect"
+        },
+        {
+          "path": "hw/ip/hmac/doc/programmers_guide.md",
+          "lines": [
+            207,
+            207
+          ],
+          "quote": "Whilst the FIFO is full, the HMAC will block writes"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N06",
+      "group": "heldout2",
+      "kind": "value",
+      "source": "hmac",
+      "question": "What is the longest secret key HMAC accepts when it is configured for SHA-2 256?",
+      "targets": [
+        {
+          "path": "hw/ip/hmac/doc/theory_of_operation.md",
+          "lines": [
+            122,
+            122
+          ],
+          "quote": "for SHA-2 256 a maximum length of 512-bit key is supported"
+        },
+        {
+          "path": "hw/ip/hmac/doc/theory_of_operation.md",
+          "lines": [
+            127,
+            127
+          ],
+          "quote": "up to 512-bit for SHA-2 256"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N07",
+      "group": "heldout2",
+      "kind": "table",
+      "source": "i3c",
+      "question": "On a mixed fast bus that also has I2C devices, what minimum and maximum SCL high period must the I3C controller keep?",
+      "targets": [
+        {
+          "path": "hw/ip/i3c/doc/integration_notes.md",
+          "lines": [
+            28,
+            30
+          ],
+          "quote": "41 ns"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N08",
+      "group": "heldout2",
+      "kind": "table",
+      "source": "i3c",
+      "question": "Which combinations of controller and target roles can the I3C IP be configured for in this version?",
+      "targets": [
+        {
+          "path": "hw/ip/i3c/doc/design_parameters.md",
+          "lines": [
+            18,
+            26
+          ],
+          "quote": "does not support the Secondary Controller role"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N09",
+      "group": "heldout2",
+      "kind": "table",
+      "source": "i3c",
+      "question": "Does the I3C target respond to the ENTDAA common command code?",
+      "targets": [
+        {
+          "path": "hw/ip/i3c/doc/implementation_status.md",
+          "lines": [
+            47,
+            47
+          ],
+          "quote": "Not implemented"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N10",
+      "group": "heldout2",
+      "kind": "pad",
+      "source": "i3c",
+      "question": "Does the I3C controller drive SCL in push-pull or open-drain mode?",
+      "targets": [
+        {
+          "path": "hw/ip/i3c/doc/integration_notes.md",
+          "lines": [
+            61,
+            61
+          ],
+          "quote": "always drives the SCL Clock signal in push-pull mode"
+        },
+        {
+          "path": "hw/ip/i3c/doc/integration_notes.md",
+          "lines": [
+            63,
+            63
+          ],
+          "quote": "the SCL signal is still being driven in push-pull mode"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N11",
+      "group": "heldout2",
+      "kind": "value",
+      "source": "lc_ctrl",
+      "question": "How many life cycle transition attempts are allowed before lc_ctrl refuses further requests?",
+      "targets": [
+        {
+          "path": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            54,
+            55
+          ],
+          "quote": "limited to 24"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N12",
+      "group": "heldout2",
+      "kind": "state",
+      "source": "lc_ctrl",
+      "question": "Which life cycle state does lc_ctrl enter when the alert handler escalates to it, and is that state kept after a power cycle?",
+      "targets": [
+        {
+          "path": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            82,
+            84
+          ],
+          "quote": "the life cycle state is transitioned into \"ESCALATE\""
+        },
+        {
+          "path": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            441,
+            442
+          ],
+          "quote": "This transition is not permanent"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N13",
+      "group": "heldout2",
+      "kind": "value",
+      "source": "lc_ctrl",
+      "question": "How do peripheral register interfaces report errors when HW_DEBUG_EN is off?",
+      "targets": [
+        {
+          "path": "hw/ip/lc_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            144,
+            146
+          ],
+          "quote": "errors should return silently"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N14",
+      "group": "heldout2",
+      "kind": "table",
+      "source": "otp_ctrl",
+      "question": "Which Earl Grey OTP partition holds the SRAM and NVM scrambling keys, and can it be read-locked?",
+      "targets": [
+        {
+          "path": "hw/top_earlgrey/ip_autogen/otp_ctrl/doc/otp_ctrl_partitions.md",
+          "lines": [
+            16,
+            16
+          ],
+          "quote": "This contains SRAM and NVM scrambling keys"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N15",
+      "group": "heldout2",
+      "kind": "multi",
+      "source": "otp_ctrl",
+      "question": "Which OTP partitions does otp_ctrl cover with its background integrity check, and which with its storage consistency check?",
+      "targets": [
+        {
+          "path": "hw/ip_templates/otp_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            177,
+            177
+          ],
+          "quote": "This check applies to only the HW_CFG* and SECRET* partitions."
+        },
+        {
+          "path": "hw/ip_templates/otp_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            188,
+            188
+          ],
+          "quote": "This check applies to LIFE_CYCLE, HW_CFG* and SECRET* partitions."
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N16",
+      "group": "heldout2",
+      "kind": "behavior",
+      "source": "otp_ctrl",
+      "question": "Why could otp_ctrl's background checks fail on the life cycle partition, and how is that prevented?",
+      "targets": [
+        {
+          "path": "hw/ip_templates/otp_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            191,
+            192
+          ],
+          "quote": "pauses background checks on this partition"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N17",
+      "group": "heldout2",
+      "kind": "state",
+      "source": "pattgen",
+      "question": "What are the states of a pattgen channel's state machine, and which state follows the final repetition?",
+      "targets": [
+        {
+          "path": "hw/ip/pattgen/doc/theory_of_operation.md",
+          "lines": [
+            26,
+            26
+          ],
+          "quote": "three states `IDLE`, `ACTIVE`, and `END`"
+        },
+        {
+          "path": "hw/ip/pattgen/doc/theory_of_operation.md",
+          "lines": [
+            49,
+            52
+          ],
+          "quote": "the FSM transitions to the `END` state"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N18",
+      "group": "heldout2",
+      "kind": "value",
+      "source": "pattgen",
+      "question": "How long can the seed pattern of a pattgen channel be?",
+      "targets": [
+        {
+          "path": "hw/ip/pattgen/doc/programmers_guide.md",
+          "lines": [
+            31,
+            31
+          ],
+          "quote": "between 1 and 64 bits in length"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N19",
+      "group": "heldout2",
+      "kind": "pad",
+      "source": "pattgen",
+      "question": "What level do pattgen's clock and data outputs have while the channel is inactive, and can it be changed?",
+      "targets": [
+        {
+          "path": "hw/ip/pattgen/doc/programmers_guide.md",
+          "lines": [
+            44,
+            45
+          ],
+          "quote": "By default, the `pcl` and `pda` outputs are zero when pattgen is inactive"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N20",
+      "group": "heldout2",
+      "kind": "multi",
+      "source": "rv_plic",
+      "question": "If an interrupt's priority equals the target's threshold, does RV_PLIC notify the target?",
+      "targets": [
+        {
+          "path": "hw/ip_templates/rv_plic/doc/theory_of_operation.md",
+          "lines": [
+            26,
+            31
+          ],
+          "quote": "strictly greater than the target's threshold"
+        },
+        {
+          "path": "hw/ip_templates/rv_plic/doc/programmers_guide.md",
+          "lines": [
+            93,
+            94
+          ],
+          "quote": "Only priority of the interrupt greater than"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N21",
+      "group": "heldout2",
+      "kind": "behavior",
+      "source": "rv_plic",
+      "question": "What happens to a new edge on an edge-triggered interrupt that arrives before software has completed the previous one?",
+      "targets": [
+        {
+          "path": "hw/ip_templates/rv_plic/doc/theory_of_operation.md",
+          "lines": [
+            45,
+            52
+          ],
+          "quote": "that edge will be ignored"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N22",
+      "group": "heldout2",
+      "kind": "value",
+      "source": "alert_handler",
+      "question": "What accumulation threshold makes an alert class escalate on its very first alert?",
+      "targets": [
+        {
+          "path": "hw/top_earlgrey/ip_autogen/alert_handler/doc/theory_of_operation.md",
+          "lines": [
+            464,
+            466
+          ],
+          "quote": "the accumulation threshold shall be set to 0"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N23",
+      "group": "heldout2",
+      "kind": "timing",
+      "source": "alert_handler",
+      "question": "How often does the alert handler reseed its ping timer with fresh entropy?",
+      "targets": [
+        {
+          "path": "hw/top_earlgrey/ip_autogen/alert_handler/doc/theory_of_operation.md",
+          "lines": [
+            305,
+            305
+          ],
+          "quote": "roughly every 500k cycles"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N24",
+      "group": "heldout2",
+      "kind": "state",
+      "source": "alert_handler",
+      "question": "What happens to an alert handler escalation timer state machine if a glitch moves it into an invalid state?",
+      "targets": [
+        {
+          "path": "hw/top_earlgrey/ip_autogen/alert_handler/doc/theory_of_operation.md",
+          "lines": [
+            778,
+            778
+          ],
+          "quote": "terminal `FsmError` state"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N25",
+      "group": "heldout2",
+      "kind": "procedure",
+      "source": "rram_ctrl",
+      "question": "After rram_ctrl reports a corrected double-bit ECC error, should software rewrite the affected word right away?",
+      "targets": [
+        {
+          "path": "hw/ip/rram_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            151,
+            153
+          ],
+          "quote": "Software must therefore not rewrite the word straight away"
+        },
+        {
+          "path": "hw/ip/rram_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            155,
+            162
+          ],
+          "quote": "If the checksum matches, the correction was valid"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N26",
+      "group": "heldout2",
+      "kind": "value",
+      "source": "rram_ctrl",
+      "question": "What is the smallest write rram_ctrl accepts, and how must a write be aligned?",
+      "targets": [
+        {
+          "path": "hw/ip/rram_ctrl/doc/programmers_guide.md",
+          "lines": [
+            109,
+            112
+          ],
+          "quote": "Start at a 16-byte aligned address"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N27",
+      "group": "heldout2",
+      "kind": "default",
+      "source": "rram_ctrl",
+      "question": "With rram_ctrl's reset configuration, does an uncorrectable multi-bit ECC error block further RRAM access?",
+      "targets": [
+        {
+          "path": "hw/ip/rram_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            166,
+            168
+          ],
+          "quote": "its reset default"
+        },
+        {
+          "path": "hw/ip/rram_ctrl/doc/theory_of_operation.md",
+          "lines": [
+            543,
+            544
+          ],
+          "quote": "with the exception of `fault_status.phy_relbl_err`"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N28",
+      "group": "heldout2",
+      "kind": "timing",
+      "source": "aes",
+      "question": "How many clock cycles does the unmasked AES unit take to process one 16-byte block with a 256-bit key?",
+      "targets": [
+        {
+          "path": "hw/ip/aes/doc/theory_of_operation.md",
+          "lines": [
+            56,
+            56
+          ],
+          "quote": "12/14/16 clock cycles per 16B data block"
+        },
+        {
+          "path": "hw/ip/aes/doc/theory_of_operation.md",
+          "lines": [
+            19,
+            19
+          ],
+          "quote": "12/14/16 cycles for AES-128/192/256"
+        },
+        {
+          "path": "hw/ip/aes/doc/theory_of_operation.md",
+          "lines": [
+            154,
+            154
+          ],
+          "quote": "takes 12/14/16 cycles"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N29",
+      "group": "heldout2",
+      "kind": "behavior",
+      "source": "aes",
+      "question": "Is there an extra delay after software loads a new AES key, and for which operations?",
+      "targets": [
+        {
+          "path": "hw/ip/aes/doc/theory_of_operation.md",
+          "lines": [
+            17,
+            23
+          ],
+          "quote": "there is no such initial delay upon changing the key"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N30",
+      "group": "heldout2",
+      "kind": "default",
+      "source": "aes",
+      "question": "Which S-Box implementation does the AES unit use by default, and what is its latency?",
+      "targets": [
+        {
+          "path": "hw/ip/aes/doc/theory_of_operation.md",
+          "lines": [
+            193,
+            193
+          ],
+          "quote": "Domain-oriented masking (DOM) S-Box: default"
+        },
+        {
+          "path": "hw/ip/aes/doc/theory_of_operation.md",
+          "lines": [
+            198,
+            198
+          ],
+          "quote": "The DOM S-Box has a latency of 5 clock cycles."
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N31",
+      "group": "heldout2",
+      "kind": "table",
+      "source": "clkmgr",
+      "question": "Can software or wait-for-interrupt gate the clocks of the security clock group, such as those of the alert handler and the life cycle controller?",
+      "targets": [
+        {
+          "path": "hw/top_earlgrey/ip_autogen/clkmgr/doc/theory_of_operation.md",
+          "lines": [
+            24,
+            24
+          ],
+          "quote": "Alert handler, Entropy, Life cycle, Plic, Sensors"
+        },
+        {
+          "path": "hw/top_earlgrey/ip_autogen/clkmgr/doc/theory_of_operation.md",
+          "lines": [
+            78,
+            79
+          ],
+          "quote": "no software influence over the clock state is allowed"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N32",
+      "group": "heldout2",
+      "kind": "multi",
+      "source": "clkmgr",
+      "question": "By what factors does clkmgr divide the IO clock, and can software change the divide ratio?",
+      "targets": [
+        {
+          "path": "hw/top_earlgrey/ip_autogen/clkmgr/doc/theory_of_operation.md",
+          "lines": [
+            182,
+            183
+          ],
+          "quote": "divided down by 2x and 4x"
+        },
+        {
+          "path": "hw/top_earlgrey/ip_autogen/clkmgr/doc/theory_of_operation.md",
+          "lines": [
+            187,
+            187
+          ],
+          "quote": "the clock dividers are hardwired and have no software control"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N33",
+      "group": "heldout2",
+      "kind": "value",
+      "source": "pwm",
+      "question": "What is the largest duty cycle the PWM can produce with full 16-bit resolution?",
+      "targets": [
+        {
+          "path": "hw/ip_templates/pwm/doc/theory_of_operation.md",
+          "lines": [
+            40,
+            40
+          ],
+          "quote": "0 to 99.998%"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N34",
+      "group": "heldout2",
+      "kind": "procedure",
+      "source": "pwm",
+      "question": "How do I make a PWM channel alternate between two duty cycles, and what sets how long it stays at each?",
+      "targets": [
+        {
+          "path": "hw/ip_templates/pwm/doc/programmers_guide.md",
+          "lines": [
+            18,
+            24
+          ],
+          "quote": "number of pulse cycles respectively spent at duty cycle A and duty cycle B"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N35",
+      "group": "heldout2",
+      "kind": "table",
+      "source": "cheriot_mem_sys",
+      "question": "In the CHERIoT memory subsystem, how much data does one 32-bit word of capability tags cover?",
+      "targets": [
+        {
+          "path": "hw/ip/cheriot_mem_sys/doc/theory_of_operation.md",
+          "lines": [
+            24,
+            27
+          ],
+          "quote": "256 bytes of data"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N36",
+      "group": "heldout2",
+      "kind": "procedure",
+      "source": "cheriot_mem_sys",
+      "question": "How does software give a capability stored in the NVM a valid tag?",
+      "targets": [
+        {
+          "path": "hw/ip/cheriot_mem_sys/doc/programmers_guide.md",
+          "lines": [
+            41,
+            42
+          ],
+          "quote": "then stores the same capability with `csc` to give it its tag"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N37",
+      "group": "heldout2",
+      "kind": "table",
+      "source": "prim",
+      "question": "By default, how many PRINCE rounds does the scrambled RAM primitive use?",
+      "targets": [
+        {
+          "path": "hw/ip/prim/doc/prim_ram_1p_scr.md",
+          "lines": [
+            7,
+            7
+          ],
+          "quote": "the number of rounds is reduced to 7"
+        },
+        {
+          "path": "hw/ip/prim/doc/prim_ram_1p_scr.md",
+          "lines": [
+            39,
+            39
+          ],
+          "quote": "Number of PRINCE half-rounds"
+        }
+      ],
+      "checked": false
+    },
+    {
+      "id": "N38",
+      "group": "heldout2",
+      "kind": "behavior",
+      "source": "prim",
+      "question": "What does prim_lfsr do if its state becomes all zeros (all ones for the XNOR form)?",
+      "targets": [
+        {
+          "path": "hw/ip/prim/doc/prim_lfsr.md",
+          "lines": [
+            58,
+            62
+          ],
+          "quote": "re-seeds the state with `DefaultSeed`"
+        },
+        {
+          "path": "hw/ip/prim/doc/prim_lfsr.md",
+          "lines": [
+            65,
+            68
+          ],
+          "quote": "lockup protection feature explained above"
+        }
+      ],
+      "checked": false
+    }
+  ]
+}
