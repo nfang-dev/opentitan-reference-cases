@@ -1,0 +1,46 @@
+{
+ "reviewed": "2026-12-21",
+ "about": "Every statement that review.py scan --context finds and the v0.2.0 rules do not, read against its sentence: is the register and the value right?",
+ "statements": {
+  "hw/ip/csrng/doc/programmers_guide.md:155:INT_STATE_READ_ENABLE.INT_STATE_READ_ENABLE": {
+   "correct": true,
+   "note": "\"reading ... enabled for all instances\": the read enable, every instance bit set (case 002-C1)."
+  },
+  "hw/ip/csrng/doc/programmers_guide.md:155:INT_STATE_HALT_ENABLE.INT_STATE_HALT_ENABLE": {
+   "correct": true,
+   "note": "\"halting ... enabled for all instances\" (case 002-C2). Writing is not attributed: the design has no write enable at this revision (case 002-C3)."
+  },
+  "hw/ip/entropy_src/doc/theory_of_operation.md:23:health_test_windows.bypass_window": {
+   "correct": true,
+   "note": "The boot-time (bypass) window, 384 bits (case 016-C1)."
+  },
+  "hw/ip/entropy_src/doc/theory_of_operation.md:31:HEALTH_TEST_WINDOWS.FIPS_WINDOW": {
+   "correct": true,
+   "note": "The FIPS window, 512 symbols (case 016-C2)."
+  },
+  "hw/ip/entropy_src/doc/theory_of_operation.md:44:HEALTH_TEST_WINDOWS.FIPS_WINDOW": {
+   "correct": false,
+   "note": "Wrong: 1024 symbols is the startup test, two windows of FIPS_WINDOW each; the sentence gives a quantity derived from the register, not its value. A false disagreement."
+  },
+  "hw/ip/entropy_src/doc/theory_of_operation.md:97:ALERT_THRESHOLD.ALERT_THRESHOLD": {
+   "correct": true,
+   "note": "\"set to two\" (case 016-C5)."
+  },
+  "hw/ip/pattgen/doc/programmers_guide.md:44:CTRL.INACTIVE_LEVEL_PCL": {
+   "correct": true,
+   "note": "pcl is zero when inactive by default (case 017-C5)."
+  },
+  "hw/ip/pattgen/doc/programmers_guide.md:44:CTRL.INACTIVE_LEVEL_PDA": {
+   "correct": true,
+   "note": "pda is zero when inactive by default."
+  },
+  "hw/ip/rram_ctrl/doc/programmers_guide.md:39:EXEC.EXEC": {
+   "correct": true,
+   "note": "Instruction fetches are disabled by default; EXEC resets to 0, and fetches need a non-zero enable value."
+  },
+  "hw/ip/spi_host/doc/theory_of_operation.md:629:CONTROL.SPIEN": {
+   "correct": true,
+   "note": "The state machine is disabled on reset; CONTROL.SPIEN resets to 0."
+  }
+ }
+}

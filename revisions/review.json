@@ -1,0 +1,130 @@
+{
+ "reviewed": "2026-12-21",
+ "later_revision": "f4e6986405601a74d1a2f009a4209996733fd74b",
+ "reviews": {
+  "cases:001-C2": {
+   "status": "resolved",
+   "note": "The value table's default is corrected on master of 2026-12-21 (commit 0a235665 of 2026-11-19); the case's design lines moved when the template changed."
+  },
+  "cases:004-C1": {
+   "status": "persistent",
+   "note": "The statement is unchanged on master of 2026-12-21 (theory_of_operation.md line 102); the design lines it was compared with were reworded when the lock became a multi-bit value, and the root key can still be loaded again before reset."
+  },
+  "cases:013-C2": {
+   "status": "persistent",
+   "note": "The documentation text is unchanged on master of 2026-12-21; Earl Grey now has 70 alerts, so 7 bits select the alert to ping, not the 8 bits [23:16] the text gives."
+  },
+  "cases:013-C3": {
+   "status": "persistent",
+   "note": "As 013-C2: 16 + 7 = 23 bits of the LFSR state are used on master of 2026-12-21, not 24."
+  },
+  "cases:019-C2": {
+   "status": "resolved",
+   "note": "The escalation section is rewritten on master of 2026-12-21: it names the two channels `esc_scrap_state0` and `esc_scrap_state1` and no `esc_wipe_secrets`."
+  },
+  "cases:019-C3": {
+   "status": "resolved",
+   "note": "As 019-C2: the rewritten section says that either channel moves the FSM into `EscalateSt`."
+  },
+  "names:clkmgr:target:IO_MEASURE_CTRL": {
+   "status": "resolved",
+   "note": "The link now names `IO_MEAS_CTRL_EN` on master of 2026-12-21. lowRISC/opentitan#32162 proposed the same correction and is not merged."
+  },
+  "names:csrng:field:CTRL.WRITE_INT_STATE": {
+   "status": "resolved",
+   "note": "Resolved by a design change: the register description has `CTRL.WRITE_INT_STATE` on master of 2026-12-21; the documentation was ahead of the design."
+  },
+  "names:csrng:field:RECOV_ALERT_STS.INT_STATE_OVERWRITE_ALERT": {
+   "status": "resolved",
+   "note": "Resolved by a design change: the field exists on master of 2026-12-21."
+  },
+  "names:csrng:target:INT_STATE_WRITE_ENABLE": {
+   "status": "resolved",
+   "note": "Resolved by a design change: the register exists on master of 2026-12-21."
+  },
+  "names:csrng:target:INT_STATE_WRITE_ENABLE_REGWEN": {
+   "status": "resolved",
+   "note": "Resolved by a design change: the register exists on master of 2026-12-21."
+  },
+  "names:hmac:field:CMD.process": {
+   "status": "resolved",
+   "note": "The programmer's guide writes `CMD.hash_process` on master of 2026-12-21."
+  },
+  "names:pinmux:target:PERIPH_INSEL_0": {
+   "status": "resolved",
+   "note": "The link now names `MIO_PERIPH_INSEL_0` on master of 2026-12-21. lowRISC/opentitan#32162 proposed the same correction and is not merged."
+  },
+  "tables:hw/ip/aes/doc/interfaces.md:keymgr_key_i:type": {
+   "status": "resolved",
+   "note": "The row gives `keymgr_dpe_pkg::hw_key_req_t` on master of 2026-12-21."
+  },
+  "tables:hw/ip/lc_ctrl/doc/interfaces.md:AlertAsyncOn:default": {
+   "status": "resolved",
+   "note": "The parameter table moved to lc_ctrl's README on master of 2026-12-21 and gives `{NumAlerts{1'b1}}`."
+  },
+  "tables:hw/ip/lc_ctrl/doc/interfaces.md:AlertAsyncOn:top earlgrey": {
+   "status": "resolved",
+   "note": "The moved table says the Earl Grey value is set by topgen on master of 2026-12-21."
+  },
+  "tables:hw/ip/lc_ctrl/doc/interfaces.md:IdcodeValue:top earlgrey": {
+   "status": "resolved",
+   "note": "The moved table gives `jtag_id_pkg::LC_CTRL_JTAG_IDCODE` for Earl Grey on master of 2026-12-21."
+  },
+  "tables:hw/ip/lc_ctrl/doc/interfaces.md:lc_otp_vendor_test_o:type": {
+   "status": "resolved",
+   "note": "The rewritten signal table gives `otp_macro_pkg::otp_test_req_t` on master of 2026-12-21."
+  },
+  "tables:hw/ip/lc_ctrl/doc/interfaces.md:lc_otp_vendor_test_i:type": {
+   "status": "resolved",
+   "note": "The rewritten signal table gives `otp_macro_pkg::otp_test_rsp_t` on master of 2026-12-21."
+  },
+  "tables:hw/ip/lc_ctrl/doc/interfaces.md:lc_clk_byp_ack_i:direction": {
+   "status": "resolved",
+   "note": "The rewritten signal table lists it as an input on master of 2026-12-21."
+  },
+  "tables:hw/ip/lc_ctrl/doc/interfaces.md:lc_nvm_rma_ack_i:direction": {
+   "status": "resolved",
+   "note": "The rewritten signal table lists it as an input on master of 2026-12-21."
+  },
+  "tables:hw/ip/prim/doc/prim_ram_1p_scr.md:Depth:default": {
+   "status": "resolved",
+   "note": "The table gives 16384 on master of 2026-12-21."
+  },
+  "tables:hw/ip/sram_ctrl/doc/interfaces.md:InstrExec:top earlgrey": {
+   "status": "resolved",
+   "note": "The table says \"(multiple values)\" on master of 2026-12-21."
+  },
+  "tables:hw/ip/sram_ctrl/doc/interfaces.md:otp_en_sram_ifetch_i:type": {
+   "status": "resolved",
+   "note": "The row gives `prim_mubi_pkg::mubi8_t` on master of 2026-12-21."
+  },
+  "tables:hw/ip_templates/otp_ctrl/doc/theory_of_operation.md:CmdWidth:default": {
+   "status": "resolved",
+   "note": "The table names the package constants `OtpCmdWidth` and so on on master of 2026-12-21."
+  },
+  "tables:hw/ip_templates/otp_ctrl/doc/theory_of_operation.md:ErrWidth:default": {
+   "status": "resolved",
+   "note": "The table writes `OtpErrWidth` on master of 2026-12-21."
+  },
+  "tables:hw/ip_templates/otp_ctrl/doc/theory_of_operation.md:PwrSeqWidth:default": {
+   "status": "resolved",
+   "note": "The table no longer lists this width on master of 2026-12-21."
+  },
+  "tables:hw/ip_templates/otp_ctrl/doc/theory_of_operation.md:IfWidth:default": {
+   "status": "resolved",
+   "note": "The table writes `OtpIfWidth` on master of 2026-12-21."
+  },
+  "tables:hw/top_earlgrey/ip_autogen/otp_ctrl/doc/interfaces.md:AlertAsyncOn:default": {
+   "status": "resolved",
+   "note": "The parameter table moved to otp_ctrl's README on master of 2026-12-21 and gives `{NumAlerts{1'b1}}`."
+  },
+  "tables:hw/top_earlgrey/ip_autogen/otp_ctrl/doc/interfaces.md:AlertAsyncOn:top earlgrey": {
+   "status": "resolved",
+   "note": "The moved table says the Earl Grey value is set by topgen on master of 2026-12-21."
+  },
+  "review:hw/ip_templates/pinmux/doc/programmers_guide.md:mio_outsel:disagrees": {
+   "status": "resolved",
+   "note": "Case 001's table default, corrected on master of 2026-12-21 (commit 0a235665)."
+  }
+ }
+}

@@ -139,5 +139,40 @@ class CasesComparisonTest(unittest.TestCase):
         self.assertEqual(len(extra), 1)
 
 
+class ContextTest(unittest.TestCase):
+    """The v0.3.0 context attribution (statements_in(..., context=True))."""
+
+    def ctx(self, doc: str):
+        return statements.statements_in("hw/ip/foo/doc/guide.md", doc, index(), context=True)
+
+    def test_number_right_after_the_cue_and_register_in_the_paragraph(self):
+        doc = ("## Modes\n\nThe mode is selected by `CTRL.MODE`.\n"
+               "By default, 2 modes are available.\n")
+        self.assertEqual(found(doc), [])          # the v0.2.0 rules do not read this
+        out = self.ctx(doc)
+        self.assertEqual([(s["name"], s["stated"], s["outcome"]) for s in out],
+                         [("CTRL.MODE", 2, "agrees")])
+        self.assertIn("only register named in the paragraph", out[0]["attribution"])
+
+    def test_number_word_and_register_named_after_the_sentence(self):
+        doc = "## Mode\n\nBy default, the mode is set to two.\nSee `CTRL.MODE`.\n"
+        out = self.ctx(doc)
+        self.assertEqual([(s["name"], s["stated"]) for s in out], [("CTRL.MODE", 2)])
+
+    def test_words_pick_one_register_each(self):
+        doc = ("## Enables\n\nThe block uses `CTRL.EN` and `CLASS_CTRL.EN_E0`.\n"
+               "After reset, the class enable is enabled.\n")
+        out = self.ctx(doc)
+        self.assertEqual([s["name"] for s in out], ["CLASS_CTRL.EN_E0"])
+
+    def test_no_attribution_without_evidence(self):
+        doc = "## Other\n\nBy default, 3 cycles are used.\n"
+        self.assertEqual(self.ctx(doc), [])
+
+    def test_baseline_unchanged(self):
+        doc = "The `CTRL.MODE` field resets to `0x2`.\n"
+        self.assertEqual(found(doc), self.ctx(doc))
+
+
 if __name__ == "__main__":
     unittest.main()

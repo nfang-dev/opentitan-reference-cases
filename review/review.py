@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -234,11 +235,13 @@ def statement_markdown(s: dict) -> list[str]:
 
 # ---------------------------------------------------------------------------- scan
 
-def scan_markdown(found: list[dict], rev: str) -> str:
+def scan_markdown(found: list[dict], rev: str, context: bool = False) -> str:
     counts = {o: sum(1 for s in found if s["outcome"] == o) for o in OUTCOME_ORDER}
+    mode = (" Statements are also attributed from their paragraph and heading "
+            "(`--context`, v0.3.0)." if context else "")
     L = ["# Scan: reset and default values stated in the documentation", "",
          f"OpenTitan revision `{rev}`. Every hand-written document in the retrieval corpus was "
-         f"read; {len(found)} statements give a value the tool can compare.", "",
+         f"read; {len(found)} statements give a value the tool can compare.{mode}", "",
          "| Outcome | Statements |", "|---|---|"]
     L += [f"| {o} | {n} |" for o, n in counts.items() if n]
     L.append("")
@@ -274,6 +277,7 @@ def cases_comparison(found: list[dict], cases_dir: Path) -> tuple[list[dict], li
                 hits += by_line.get(key, [])
                 if key in by_line:
                     matched.add(key)
+            hits = _same_claim(hits, claim)
             reset_claim = "after reset" in claim["setting"]
             if not reset_claim:
                 result = "outside scope"
@@ -287,6 +291,22 @@ def cases_comparison(found: list[dict], cases_dir: Path) -> tuple[list[dict], li
                          "result": result})
     extra = [s for s in found if (s["file"], s["line"]) not in matched]
     return rows, extra
+
+
+def _same_claim(hits: list[dict], claim: dict) -> list[dict]:
+    """The statements on a claim's lines that can be about the claim: a statement that gives
+    a number other than the claim's stated value is about something else, and when a line has
+    statements about several registers, only those whose name has a word the others do not
+    and that the claim's setting contains count."""
+    stated = claim.get("stated")
+    if isinstance(stated, int):
+        hits = [h for h in hits if not isinstance(h.get("stated"), int) or h["stated"] == stated]
+    if len({h.get("name", "").lower() for h in hits}) > 1:
+        setting = set(re.findall(r"[a-z0-9]+", claim["setting"].lower()))
+        words = [set(re.split(r"[._]", h.get("name", "").lower())) for h in hits]
+        common = set.intersection(*words)
+        hits = [h for h, w in zip(hits, words) if (w - common) & setting]
+    return hits
 
 
 def cases_markdown(rows: list[dict], extra: list[dict]) -> str:
@@ -327,6 +347,8 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--opentitan", required=True, type=Path)
     s.add_argument("--out", required=True, type=Path)
     s.add_argument("--json", type=Path)
+    s.add_argument("--context", action="store_true",
+                   help="also attribute statements from their paragraph and heading (v0.3.0)")
     c = sub.add_parser("cases")
     c.add_argument("--scan", required=True, type=Path, help="JSON written by review.py scan")
     c.add_argument("--out", required=True, type=Path)
@@ -339,9 +361,9 @@ def main(argv: list[str] | None = None) -> int:
             args.json.write_text(json.dumps(r, indent=1) + "\n", encoding="utf-8")
         print(f"{r['conclusion']['outcome']}: {len(r['statements'])} statements -> {args.out}")
     elif args.cmd == "scan":
-        found = st_mod.scan(args.opentitan)
+        found = st_mod.scan(args.opentitan, context=args.context)
         rev = checkout_revision(args.opentitan)
-        args.out.write_text(scan_markdown(found, rev), encoding="utf-8")
+        args.out.write_text(scan_markdown(found, rev, args.context), encoding="utf-8")
         if args.json:
             args.json.write_text(json.dumps({"opentitan_revision": rev, "statements": found},
                                             indent=1) + "\n", encoding="utf-8")

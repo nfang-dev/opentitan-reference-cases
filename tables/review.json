@@ -1,0 +1,178 @@
+{
+ "reviewed": "2026-12-21",
+ "classes": [
+  "documentation disagrees with design",
+  "design declaration is inconsistent",
+  "not a disagreement"
+ ],
+ "reviews": {
+  "hw/ip/aes/doc/interfaces.md:keymgr_key_i:type": {
+   "class": "documentation disagrees with design",
+   "note": "The package is written `keymgr_pgk` (a typo) and is the old key manager's: the port's type is `keymgr_dpe_pkg::hw_key_req_t`. At the earlier revision (2026-05-01) the design used `keymgr_pkg::hw_key_req_t`; the row's link was changed to the keymgr_dpe document when the design changed, but its type was not."
+  },
+  "hw/ip/bkdr_loader/doc/interfaces.md:NumBkdrTgts:default": {
+   "class": "documentation disagrees with design",
+   "note": "The register description (`bkdr_loader.hjson`) and the generated package give 7, and `bkdr_loader_pkg.sv` lists exactly 7 targets (`BkdrValidTgts`). The table gives 13."
+  },
+  "hw/ip/lc_ctrl/doc/interfaces.md:AlertAsyncOn:default": {
+   "class": "documentation disagrees with design",
+   "note": "lc_ctrl has three alerts (`NumAlerts = 3`), so the default `{NumAlerts{1'b1}}` is 3'b111; the table gives the two-bit value 2'b11. Same at the earlier revision."
+  },
+  "hw/ip/lc_ctrl/doc/interfaces.md:AlertAsyncOn:top earlgrey": {
+   "class": "documentation disagrees with design",
+   "note": "Earl Grey passes bits 20:18 of the alert handler's `AsyncOn`, which are 3'b111; the table gives 2'b11."
+  },
+  "hw/ip/lc_ctrl/doc/interfaces.md:IdcodeValue:top earlgrey": {
+   "class": "documentation disagrees with design",
+   "note": "Earl Grey passes `jtag_id_pkg::LC_CTRL_JTAG_IDCODE` (0x10022cdf), not the module default 32'h00000001 the table repeats in its Earl Grey column. The ASIC chip top does not override it."
+  },
+  "hw/ip/lc_ctrl/doc/interfaces.md:esc_scrap_state0_tx_i:type": {
+   "class": "design declaration is inconsistent",
+   "note": "The table's type is the one the escalation sender drives (`esc_tx_t`); the port is declared with the response type `esc_rx_t`, and its partner `_rx_o` with `esc_tx_t`. Both structs are two bits wide, so the connection works; the table describes the intended types."
+  },
+  "hw/ip/lc_ctrl/doc/interfaces.md:esc_scrap_state0_rx_o:type": {
+   "class": "design declaration is inconsistent",
+   "note": "See `esc_scrap_state0_tx_i`: the port is declared with the swapped type of the same width."
+  },
+  "hw/ip/lc_ctrl/doc/interfaces.md:esc_scrap_state1_tx_i:type": {
+   "class": "design declaration is inconsistent",
+   "note": "See `esc_scrap_state0_tx_i`."
+  },
+  "hw/ip/lc_ctrl/doc/interfaces.md:esc_scrap_state1_rx_o:type": {
+   "class": "design declaration is inconsistent",
+   "note": "See `esc_scrap_state0_tx_i`."
+  },
+  "hw/ip/lc_ctrl/doc/interfaces.md:otp_manuf_state_i:type": {
+   "class": "design declaration is inconsistent",
+   "note": "The table's type `otp_manuf_state_t` exists in `otp_ctrl_pkg` and is what the top level connects; the port is declared as `otp_device_id_t`. Both are 256 bits wide."
+  },
+  "hw/ip/lc_ctrl/doc/interfaces.md:lc_otp_vendor_test_o:type": {
+   "class": "documentation disagrees with design",
+   "note": "The port's type is `otp_macro_pkg::otp_test_req_t`; `otp_ctrl_pkg` has no `lc_otp_vendor_test_req_t`. Same at the earlier revision."
+  },
+  "hw/ip/lc_ctrl/doc/interfaces.md:lc_otp_vendor_test_i:type": {
+   "class": "documentation disagrees with design",
+   "note": "The port's type is `otp_macro_pkg::otp_test_rsp_t`; `otp_ctrl_pkg` has no `lc_otp_vendor_test_rsp_t`."
+  },
+  "hw/ip/lc_ctrl/doc/interfaces.md:lc_clk_byp_ack_i:direction": {
+   "class": "documentation disagrees with design",
+   "note": "The acknowledgement from the clock manager is an input (`input lc_tx_t lc_clk_byp_ack_i`); the table lists it as an output, although its name ends in `_i`."
+  },
+  "hw/ip/lc_ctrl/doc/interfaces.md:lc_nvm_rma_ack_i:direction": {
+   "class": "documentation disagrees with design",
+   "note": "The acknowledgement from the non-volatile memory controller is an input (`input lc_tx_t [NumRmaAckSigs-1:0] lc_nvm_rma_ack_i`); the table lists it as an output."
+  },
+  "hw/ip/prim/doc/prim_flash.md:flash_test_mode_a_i:signal": {
+   "class": "documentation disagrees with design",
+   "note": "The port is `flash_test_mode_a_io`, an inout; the table names it `flash_test_mode_a_i` and calls it an input."
+  },
+  "hw/ip/prim/doc/prim_flash.md:flash_test_voltage_h_i:signal": {
+   "class": "documentation disagrees with design",
+   "note": "The port is `flash_test_voltage_h_io`, an inout."
+  },
+  "hw/ip/prim/doc/prim_flash.md:flash_alert_po:signal": {
+   "class": "documentation disagrees with design",
+   "note": "The flash wrapper has no `flash_alert_po`; its alert outputs are `fatal_alert_o` and `recov_alert_o`."
+  },
+  "hw/ip/prim/doc/prim_flash.md:flash_alert_no:signal": {
+   "class": "documentation disagrees with design",
+   "note": "No such port; see `flash_alert_po`."
+  },
+  "hw/ip/prim/doc/prim_flash.md:flash_alert_ack:signal": {
+   "class": "documentation disagrees with design",
+   "note": "No such port; see `flash_alert_po`."
+  },
+  "hw/ip/prim/doc/prim_flash.md:flash_alert_trig:signal": {
+   "class": "documentation disagrees with design",
+   "note": "No such port; see `flash_alert_po`."
+  },
+  "hw/ip/prim/doc/prim_ram_1p_scr.md:Depth:default": {
+   "class": "documentation disagrees with design",
+   "note": "The parameter's default is `16*1024` (16384 words); the table gives 512. The same table's PRINCE row is case 014."
+  },
+  "hw/ip/rom_ctrl/doc/interfaces.md:RndCnstRomNonce:default": {
+   "class": "documentation disagrees with design",
+   "note": "rom_ctrl has no `RndCnstRomNonce`; its scrambling nonce parameter is `RndCnstScrNonce`."
+  },
+  "hw/ip/rom_ctrl/doc/interfaces.md:RndCnstRomKey:default": {
+   "class": "documentation disagrees with design",
+   "note": "rom_ctrl has no `RndCnstRomKey`; its scrambling key parameter is `RndCnstScrKey`."
+  },
+  "hw/ip/sram_ctrl/doc/interfaces.md:InstrExec:top earlgrey": {
+   "class": "documentation disagrees with design",
+   "note": "Earl Grey's four sram_ctrl instances do not all pass 1: main and sec pass 1, meta and ret pass 0. Other rows of the same table say \"(multiple values)\" in this case. At the earlier revision the retention SRAM already passed 0."
+  },
+  "hw/ip/sram_ctrl/doc/interfaces.md:otp_en_sram_ifetch_i:type": {
+   "class": "documentation disagrees with design",
+   "note": "`mubi8_t` is defined in `prim_mubi_pkg`, which is the port's type; `otp_ctrl_pkg` does not define it."
+  },
+  "hw/ip/tlul/README.md:dev_sel:signal": {
+   "class": "documentation disagrees with design",
+   "note": "tlul_socket_1n's device select input is `dev_select_i`; there is no `dev_sel`."
+  },
+  "hw/ip_templates/otp_ctrl/doc/theory_of_operation.md:CmdWidth:default": {
+   "class": "documentation disagrees with design",
+   "note": "The macro interface widths are package constants with an `Otp` prefix (`otp_ctrl_macro_pkg::OtpCmdWidth = 7`), not parameters named `CmdWidth`; the value 7 agrees."
+  },
+  "hw/ip_templates/otp_ctrl/doc/theory_of_operation.md:ErrWidth:default": {
+   "class": "documentation disagrees with design",
+   "note": "The constant is `OtpErrWidth`; see `CmdWidth`."
+  },
+  "hw/ip_templates/otp_ctrl/doc/theory_of_operation.md:PwrSeqWidth:default": {
+   "class": "documentation disagrees with design",
+   "note": "The constant is `OtpPwrSeqWidth` (2, agrees); see `CmdWidth`."
+  },
+  "hw/ip_templates/otp_ctrl/doc/theory_of_operation.md:IfWidth:default": {
+   "class": "documentation disagrees with design",
+   "note": "The constant is `OtpIfWidth`; see `CmdWidth`."
+  },
+  "hw/top_earlgrey/ip_autogen/alert_handler/doc/theory_of_operation.md:EscCntWidth:default": {
+   "class": "documentation disagrees with design",
+   "note": "The localparam is `EscCntDw`; there is no `EscCntWidth`."
+  },
+  "hw/top_earlgrey/ip_autogen/alert_handler/doc/theory_of_operation.md:AccuCntWidth:default": {
+   "class": "documentation disagrees with design",
+   "note": "The localparam is `AccuCntDw`; there is no `AccuCntWidth`."
+  },
+  "hw/top_earlgrey/ip_autogen/alert_handler/doc/theory_of_operation.md:AsyncOn:default": {
+   "class": "documentation disagrees with design",
+   "note": "The table gives one default, 1'b0, for `AsyncOn` in both `prim_alert_sender` and `prim_alert_receiver`. The receiver's default is 1'b0, but the sender's is 1'b1."
+  },
+  "hw/top_earlgrey/ip_autogen/alert_handler/doc/theory_of_operation.md:edn_o:type": {
+   "class": "documentation disagrees with design",
+   "note": "The port's type is `edn_pkg::edn_req_t`; `otp_edn_req_t` is the type of otp_ctrl's EDN port, apparently copied from that document."
+  },
+  "hw/top_earlgrey/ip_autogen/alert_handler/doc/theory_of_operation.md:edn_i:type": {
+   "class": "documentation disagrees with design",
+   "note": "The port's type is `edn_pkg::edn_rsp_t`; see `edn_o`."
+  },
+  "hw/top_earlgrey/ip_autogen/alert_handler/doc/theory_of_operation.md:crashdump_o:type": {
+   "class": "not a disagreement",
+   "note": "The Type column says \"packed struct\", a description rather than a type name; the port is a packed struct (`alert_crashdump_t`)."
+  },
+  "hw/top_earlgrey/ip_autogen/otp_ctrl/doc/interfaces.md:AlertAsyncOn:default": {
+   "class": "documentation disagrees with design",
+   "note": "otp_ctrl has five alerts at this revision (`NumAlerts = 5`), so the default `{NumAlerts{1'b1}}` is 5'b11111; the table gives 2'b11."
+  },
+  "hw/top_earlgrey/ip_autogen/otp_ctrl/doc/interfaces.md:AlertAsyncOn:top earlgrey": {
+   "class": "documentation disagrees with design",
+   "note": "Earl Grey passes bits 17:13 of the alert handler's `AsyncOn`, five ones; the table gives 2'b11."
+  },
+  "hw/top_earlgrey/ip_autogen/otp_ctrl/doc/interfaces.md:RndCnstRawUnlockToken:default": {
+   "class": "not a disagreement",
+   "note": "Not a parameter of otp_ctrl itself, but of its submodule `otp_ctrl_token_const`, where it exists; the table does not say so. Not counted as a disagreement."
+  },
+  "hw/top_earlgrey/ip_autogen/rv_core_ibex/doc/interfaces.md:cfg_tl_d_i:direction": {
+   "class": "documentation disagrees with design",
+   "note": "`cfg_tl_d_i` is the request into the core wrapper's register interface, an input (`input tlul_pkg::tl_h2d_t`); the table lists it as an output and describes it as an outgoing request."
+  },
+  "hw/top_earlgrey/ip_autogen/rv_core_ibex/doc/interfaces.md:cfg_tl_d_o:direction": {
+   "class": "documentation disagrees with design",
+   "note": "`cfg_tl_d_o` is the response, an output; the table lists it as an input."
+  },
+  "hw/top_earlgrey/ip_autogen/rv_core_ibex/doc/interfaces.md:crash_dump_o:type": {
+   "class": "documentation disagrees with design",
+   "note": "The port's type is `rv_core_ibex`'s own `cpu_crash_dump_t`, not `ibex_pkg::crash_dump_t`."
+  }
+ }
+}

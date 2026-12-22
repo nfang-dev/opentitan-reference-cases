@@ -23,6 +23,20 @@ Each statement is then compared with the design's reset value (design_index.py):
   no single value;
 - design values differ: the name matches several registers whose reset values differ.
 
+With context=True (v0.3.0), two things are added for statements whose sentence names no
+register, which are common in descriptions that run over several sentences or paragraphs:
+
+- more value forms: a number right after the cue ("By default, 512 tested symbols"), a
+  number written as a word ("set to two"), and "for all instances" (every bit set);
+- attribution from context: a register named anywhere in the same paragraph (before or
+  after the sentence) or, failing that, in the section above; if several are named, the one
+  whose name shares most words with the sentence and its heading ("reading, writing and
+  halting" picks the READ, WRITE and HALT registers, one statement each); if none is named,
+  a field of the module whose name shares at least two words with the sentence and heading,
+  if exactly one does ("Bypass Mode ... the window" picks BYPASS_WINDOW).
+
+The default (context=False) gives the v0.2.0 results unchanged.
+
 Uses only the Python standard library.
 """
 
@@ -52,6 +66,17 @@ ALL_SET_RE = re.compile(r"\ball (?:fields|bits)\b[^.;]{0,40}?\bare set\b", re.I)
 BEFORE_DEFAULT_RE = re.compile(rf"`?{NUM}`?\s*\(default\)", re.I)
 WORD_DISTANCE = 40
 LOOKBACK = 8
+
+NUMBER_WORDS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+                "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+                "sixteen": 16}
+RIGHT_AFTER_CUE_RE = re.compile(rf"^[\s,]*`?{NUM}`?\s+(?!%|percent)[a-z]")
+WORD_NUMBER_AFTER_CUE_RE = re.compile(
+    r"^[^.;]{0,40}?\b(?:is|to|of|=|are)\s+(" + "|".join(NUMBER_WORDS) + r")\b", re.I)
+ALL_INSTANCES_RE = re.compile(r"\b(?:enabled|set)\b[^.;]{0,20}\bfor all instances\b", re.I)
+STOP_WORDS = {"the", "a", "an", "of", "to", "is", "are", "in", "for", "and", "or", "by", "be",
+              "default", "reset", "after", "value", "values", "this", "that", "it", "on", "at",
+              "with", "as", "en", "reg", "register", "field", "bit", "bits", "set", "all"}
 
 
 def parse_number(text: str) -> int | None:
@@ -130,13 +155,14 @@ def compare(stated: int | None, words: str | None, entries: list, near: list[str
 
 
 def statements_in(doc_rel: str, text: str, index: DesignIndex,
-                  lines_wanted: set[int] | None = None) -> list[dict]:
+                  lines_wanted: set[int] | None = None, context: bool = False) -> list[dict]:
     lines = corpus.strip_generated(text.splitlines())
     resolver = Resolver(index)
     out: list[dict] = []
     in_fence = False
     header: dict | None = None        # current table: header columns and their names
     recent: list[tuple[int, list]] = []  # (line, resolved names) of recent lines in this section
+    ctx = _Context(lines, resolver, index) if context else None
     for no, line in enumerate(lines, start=1):
         if corpus.FENCE_RE.match(line):
             in_fence = not in_fence
@@ -171,7 +197,10 @@ def statements_in(doc_rel: str, text: str, index: DesignIndex,
         names_here = resolver.resolve(written_names(plain))
         if wanted:
             for sentence in SENTENCE_RE.split(plain):
-                out.extend(_prose(doc_rel, no, sentence, resolver, recent, index))
+                found = _prose(doc_rel, no, sentence, resolver, recent, index)
+                if ctx is not None and not found:
+                    found = _prose_in_context(doc_rel, no, sentence, resolver, index, ctx)
+                out.extend(found)
         if names_here:
             recent.append((no, names_here))
         recent = [(n, r) for n, r in recent if no - n <= LOOKBACK]
@@ -220,6 +249,189 @@ def _prose(doc_rel, no, sentence, resolver, recent, index) -> list[dict]:
     return [_statement(doc_rel, no, sentence, "prose", name, how, stated, words, entries, index)]
 
 
+def _stem(word: str) -> str:
+    w = word.lower()
+    for suffix in ("ing", "es", "ed", "s"):
+        if w.endswith(suffix) and len(w) - len(suffix) >= 3:
+            w = w[: -len(suffix)]
+            break
+    return w
+
+
+def _words(text: str) -> set[str]:
+    return {_stem(w) for w in re.findall(r"[A-Za-z][a-z]+|[A-Z]+(?![a-z])", text)
+            if w.lower() not in STOP_WORDS and len(w) > 2}
+
+
+def _name_words(name: str) -> set[str]:
+    return {_stem(w) for w in re.split(r"[._]", name.lower()) if w and w not in STOP_WORDS
+            and not w.isdigit() and len(w) > 2}
+
+
+def _match(a: set[str], b: set[str]) -> set[str]:
+    """Words of a that match a word of b (equal, or one a prefix of the other, 4+ letters)."""
+    return {x for x in a for y in b
+            if x == y or (min(len(x), len(y)) >= 4 and (x.startswith(y) or y.startswith(x)))}
+
+
+class _Context:
+    """Paragraphs, headings and the register names on each line of one document."""
+
+    def __init__(self, lines: list[str], resolver: "Resolver", index: DesignIndex):
+        self.heading: dict[int, str] = {}
+        self.paragraph: dict[int, tuple[int, int]] = {}
+        self.section_start: dict[int, int] = {}
+        self.names: dict[int, list] = {}
+        self.index = index
+        heading, start, sec = "", None, 1
+        in_fence = False
+        for no, line in enumerate(lines, start=1):
+            if corpus.FENCE_RE.match(line):
+                in_fence = not in_fence
+            hm = corpus.HEADING_RE.match(line) if not in_fence else None
+            if hm:
+                heading, sec = hm.group(2), no + 1
+            if hm or not line.strip() or in_fence:
+                if start is not None:
+                    for k in range(start, no):
+                        self.paragraph[k] = (start, no - 1)
+                start = None
+            elif start is None:
+                start = no
+            self.heading[no] = heading
+            self.section_start[no] = sec
+            if not in_fence and not hm:
+                plain = corpus.LINK_RE.sub(r"\1", line)
+                self.names[no] = [self._per_channel(n) for n in resolver.resolve(written_names(plain))]
+                self.names[no] = [n for n in self.names[no] if n[2]]
+        if start is not None:
+            for k in range(start, len(lines) + 1):
+                self.paragraph[k] = (start, len(lines))
+
+    def _per_channel(self, n):
+        """A field written without its channel suffix (CTRL.INACTIVE_LEVEL_PCL for
+        INACTIVE_LEVEL_PCL_CH0 and _CH1), a shorthand some documents use."""
+        pos, name, entries = n
+        if entries or "." not in name:
+            return n
+        key = normalize(name)
+        pat = re.compile(rf"^{re.escape(key)}_ch\d+$")
+        found = [e for k, e in self.index.entries.items() if pat.match(k)]
+        return (pos, name, found)
+
+    def candidates(self, no: int) -> tuple[list, str]:
+        first, last = self.paragraph.get(no, (no, no))
+        para = [(k, n) for k in range(first, last + 1) for n in self.names.get(k, [])]
+        if para:
+            return para, "paragraph"
+        lo = max(self.section_start.get(no, 1), no - LOOKBACK)
+        above = [(k, n) for k in range(lo, first) for n in self.names.get(k, [])]
+        return above, "section above"
+
+
+def _context_value(sentence: str, cue) -> tuple[int | None, str | None]:
+    rest = sentence[cue.end():]
+    m = RIGHT_AFTER_CUE_RE.match(rest)
+    if m:
+        return parse_number(m.group(1)), None
+    m = WORD_NUMBER_AFTER_CUE_RE.match(rest)
+    if m:
+        return NUMBER_WORDS[m.group(1).lower()], None
+    if ALL_INSTANCES_RE.search(sentence):
+        return None, "all set"
+    return None, None
+
+
+def _same_name_field(name: str, entries: list, index: DesignIndex) -> tuple[str, list]:
+    """A register with a field of its own name (ALERT_THRESHOLD.ALERT_THRESHOLD next to its
+    inverse): a value stated for the register is the value of that field."""
+    if "." in name:
+        return name, entries
+    base = name.split(".")[0]
+    field = index.lookup(f"{base}.{base}")
+    return (f"{base}.{base}", field) if field else (name, entries)
+
+
+def _prose_in_context(doc_rel, no, sentence, resolver, index, ctx: _Context) -> list[dict]:
+    """A statement the v0.2.0 rules do not find: a value form they do not read, or a
+    sentence that names no register. See the module docstring."""
+    def make(name, how, entries):
+        name, entries = _same_name_field(name, entries, index)
+        return _statement(doc_rel, no, sentence, "prose", name, how, stated, words, entries, index)
+
+    cue = CUE_RE.search(sentence)
+    if not cue:
+        return []
+    named = [n for n in resolver.resolve(written_names(sentence)) if parse_number(n[1]) is None]
+    stated, words = _context_value(sentence, cue)
+    if stated is None and words is None:
+        if not named:
+            near = [w for w in WORD_RE.finditer(sentence)
+                    if min(abs(w.start() - cue.end()), abs(cue.start() - w.end())) <= WORD_DISTANCE]
+            if near:
+                words = near[0].group(1).lower()
+        if stated is None and words is None:
+            return []
+    if named:
+        # The v0.2.0 attribution, with a value form it did not read.
+        pos, name, entries = named[-1] if len(named) > 1 else named[0]
+        how = "named in the sentence" if len(named) == 1 else "nearest name before the value"
+        return [make(name, how, entries)]
+    sent_words = _words(sentence) | _words(ctx.heading.get(no, ""))
+    cands, where = ctx.candidates(no)
+    distinct = {}
+    for k, (pos, name, entries) in cands:
+        distinct.setdefault(name.lower(), (k, name, entries))
+    if len(distinct) == 1:
+        k, name, entries = next(iter(distinct.values()))
+        return [make(name, f"the only register named in the {where} (line {k})", entries)]
+    if distinct:
+        scored = {}
+        for key, (k, name, entries) in distinct.items():
+            nw = _name_words(name)
+            common = _match(nw, sent_words)
+            # More shared words first; then fewer words of the name left unmatched.
+            scored[key] = ((len(common), -len(nw - common)), name, k, entries, common)
+        # Each word of the sentence that some but not all candidates share goes to the
+        # candidate with the most shared words among those that have it, if that is unique.
+        winners = {}
+        all_common = set.intersection(*(v[4] for v in scored.values()))
+        for w in set().union(*(v[4] for v in scored.values())) - all_common:
+            having = sorted((v for v in scored.values() if w in v[4]), key=lambda v: v[0],
+                            reverse=True)
+            if len(having) == 1 or having[0][0] > having[1][0]:
+                winners[having[0][1].lower()] = having[0]
+        if not winners:
+            best = sorted(scored.values(), key=lambda v: v[0], reverse=True)
+            if best[0][0][0] >= 1 and (len(best) == 1 or best[0][0] > best[1][0]):
+                winners[best[0][1].lower()] = best[0]
+        return [make(name, f"named in the {where} (line {k}); shares "
+                           f"{', '.join(sorted(common))} with the sentence and heading", entries)
+                for _, name, k, entries, common in sorted(winners.values(), key=lambda v: v[2])]
+    # No register named nearby: a field of the module whose name matches the sentence.
+    fields = {}
+    for key in index.entries:
+        if "." in key:
+            fields.setdefault(re.sub(r"_\d+", "", key), key)
+    scored = []
+    head_words, own_words = _words(ctx.heading.get(no, "")), _words(sentence)
+    for base, key in fields.items():
+        fwords = _name_words(base.split(".")[1])
+        common = _match(fwords, sent_words)
+        # Every word of the field's name must be matched, at least one by the heading and
+        # one by the sentence.
+        if (len(common) >= 2 and common == fwords and _match(fwords, head_words)
+                and _match(fwords, own_words)):
+            scored.append((len(common), base, common))
+    scored.sort(key=lambda x: -x[0])
+    if scored and (len(scored) == 1 or scored[0][0] > scored[1][0]):
+        n_common, base, common = scored[0]
+        return [make(base, f"no register named nearby; every word of the field's name "
+                           f"({', '.join(sorted(common))}) is in the sentence or heading",
+                     index.lookup(base))]
+    return []
+
+
 def _statement(doc_rel, no, text, kind, name, how, stated, words, entries, index) -> dict:
     st = {"file": doc_rel, "line": no, "text": text.strip(), "kind": kind, "name": name,
           "attribution": how, "stated": stated, "stated_words": words}
@@ -249,11 +461,12 @@ def cue_sentences(text: str, lines_wanted: set[int]) -> list[tuple[int, str]]:
     return out
 
 
-def scan(root: Path, files: list[str] | None = None) -> list[dict]:
+def scan(root: Path, files: list[str] | None = None, context: bool = False) -> list[dict]:
     out = []
     for rel in files or corpus.select_files(root):
         index = DesignIndex.for_document(root, rel)
         if not index.entries:
             continue
-        out.extend(statements_in(rel, (root / rel).read_text(encoding="utf-8"), index))
+        out.extend(statements_in(rel, (root / rel).read_text(encoding="utf-8"), index,
+                                 context=context))
     return out

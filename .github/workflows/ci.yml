@@ -107,10 +107,41 @@ jobs:
           diff -u review/results/scan.json scan.json
           python review/review.py cases --scan scan.json --out cases.md
           diff -u review/results/cases.md cases.md
+      - name: Re-run the scan with context attribution (v0.3.0) and compare
+        run: |
+          python review/review.py scan --context --opentitan opentitan-hw --out scan_context.md --json scan_context.json
+          diff -u review/results/scan_context.md scan_context.md
+          diff -u review/results/scan_context.json scan_context.json
+          python review/review.py cases --scan scan_context.json --out cases_context.md
+          diff -u review/results/cases_context.md cases_context.md
+      - name: Re-run the table checks and compare with the committed report
+        run: |
+          python tables/check.py --opentitan opentitan-hw --out tables.md --json tables.json
+          diff -u tables/results/report.md tables.md
+          diff -u tables/results/report.json tables.json
       - name: Re-run the example questions and compare with the committed reports
         run: |
           ./review/run_examples.sh opentitan-hw otdocs-earlier examples-rerun
           for f in review/examples/*.md; do diff -u "$f" "examples-rerun/$(basename "$f")"; done
+
+  revisions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install reggen's dependencies
+        run: pip install hjson==3.1.0 mako==1.3.10 semantic_version==2.10.0 tabulate==0.10.0
+      - name: Fetch OpenTitan at the earlier and the later revision
+        run: |
+          ./revisions/fetch.sh ot-earlier earlier
+          ./revisions/fetch.sh ot-later later
+      - name: Re-run the status of every finding and compare with the committed report
+        run: |
+          python revisions/status.py --earlier ot-earlier --later ot-later --out status.md --json status.json
+          diff -u revisions/results/status.md status.md
+          diff -u revisions/results/status.json status.json
 
   claims:
     runs-on: ubuntu-latest

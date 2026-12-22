@@ -80,10 +80,35 @@ Reading them, 8 do state a reset or default value that the tool cannot translate
 The other 7 describe internal counters or status, not a register's reset value.
 The 176 sentences that name no register in code style were not read one by one; cases 001 and 002 show that some of them do state reset values.
 
+### With context attribution (v0.3.0)
+
+The tool misses statements whose sentence names no register, which is common when a description runs over several sentences or paragraphs: "By default, 512 tested symbols are used." follows a sentence that names `HEALTH_TEST_WINDOWS.FIPS_WINDOW`. With `--context`, [`statements.py`](statements.py) also:
+
+- reads a number right after the cue ("By default, 512 ..."), a number written as a word ("set to two"), and "enabled for all instances";
+- attributes a sentence that names no register to a register named anywhere in the same paragraph, before or after it, or failing that in the section above; if several are named, each word of the sentence and its heading that only some of them share goes to the one that shares most words ("reading, writing and halting are enabled" gives one statement for the read enable and one for the halt enable);
+- if no register is named nearby, uses a field of the module only if every word of its name is in the sentence or heading, at least one in each, and no other field matches as well ("Boot-Time / Bypass Mode ... the window of checking" gives `BYPASS_WINDOW`);
+- for a register with a field of its own name (`ALERT_THRESHOLD.ALERT_THRESHOLD` next to its inverse), compares with that field.
+
+Without `--context` the results are those of v0.2.0, unchanged ([`results/scan.md`](results/scan.md), [`results/cases.md`](results/cases.md)).
+
+| | v0.2.0 rules | With `--context` |
+|---|---:|---:|
+| Statements found in the whole documentation | 12 | 22 |
+| ... of which the register and value are taken correctly | 12 | 21 |
+| Labeled reset-value claims (15): same outcome as the label | 4 | 10 |
+| ... different outcome | 1 | 1 |
+| ... not found | 10 | 4 |
+
+[`results/scan_context.md`](results/scan_context.md) and [`results/cases_context.md`](results/cases_context.md) have the details; every statement the new rules add was read against its sentence ([`context_review.json`](context_review.json)). Nine are right. One is wrong: "By default, 1024 tested symbols ... are used for producing the startup seed" is attributed to `FIPS_WINDOW`, the only register its paragraph names, but the startup test uses two windows, so the sentence gives a quantity derived from the register, and the tool reports a disagreement that is not one.
+
+The new rules were written while looking at the sentences of cases 002, 016 and 017, so the labeled cases are not an unseen test of them. Eight of the ten new statements come from those sentences; the two that do not (rram_ctrl's instruction fetch enable and spi_host's enable) are both right, which is encouraging but far too few to measure precision on unseen text. Still not found: case 001-C1 ("high-Z" is not a number), 002-C3 (the design has no write enable at this revision), 009-C5 (a mapping, not a value) and 016-C3 (2048 bits is the FIPS window in bits, which needs a unit conversion).
+
+To compare the matching of statements to claims more strictly, `review.py cases` now counts a statement for a claim only if it gives the claim's stated value (when both are numbers) and, when a line has statements about several registers, only if its name has a word the claim's setting contains. This changes nothing for the v0.2.0 results.
+
 ## Limitations
 
 - One kind of question: a register's value after reset. Other requirements, such as case 004's, are out of scope.
-- Values written in words other than enabled/disabled/cleared/all set are not translated, so such statements are listed for a person rather than checked.
+- Values written in words other than enabled/disabled/cleared/all set (and, with `--context`, numbers written as words) are not translated, so such statements are listed for a person rather than checked.
 - The design value comes from the register RTL generated from the same register description as `registers.md`; it is what the hardware resets to, but not what the logic then does with it (for that, see [`behavior/`](../behavior/README.md)).
-- The tool reads code-style names only; a statement that names its register in plain words is not attributed.
+- The tool reads code-style names only; a statement that names its register in plain words is attributed only with `--context`, and only when the field's name matches the sentence and heading closely.
 - The statements were checked against a single OpenTitan revision; the earlier revision is used only for retrieval.
