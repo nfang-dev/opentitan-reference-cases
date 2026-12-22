@@ -14,12 +14,12 @@ Status at the later revision, by the check that found each finding at the record
 
 | Source | Findings | Persistent | Not yet reverified | ... read: resolved | ... read: still there | Already there at the earlier revision |
 |---|---:|---:|---:|---:|---:|---:|
-| cases | 29 | 22 | 6 | 3 | 3 | 20 |
+| cases | 55 | 36 | 18 | 14 | 4 | 37 |
 | names | 38 | 31 | 7 | 7 | 0 | 34 |
 | tables | 40 | 23 | 17 | 17 | 0 | 39 |
 | review | 4 | 3 | 1 | 1 | 0 | 4 |
 
-111 findings in all; the sources overlap (for example, several case claims are also name-check findings).
+137 findings in all; the sources overlap (for example, several case claims are also name-check findings).
 
 ## cases
 
@@ -54,6 +54,32 @@ Status at the later revision, by the check that found each finding at the record
 | 019-C2 | lc_ctrl has an escalation input named esc_wipe_secrets (1 yes, 0 no) | present | absent: R3 text not found in hw/ip/lc_ctrl/doc/theory_of_operation.md | not yet reverified; read: **resolved**. The escalation section is rewritten on master of 2026-12-21: it names the two channels `esc_scrap_state0` and `esc_scrap_state1` and no `esc_wipe_secrets`. |
 | 019-C3 | one of the two escalation inputs leaves the life cycle state unchanged (1 yes, 0 no) | present | absent: R4 text not found in hw/ip/lc_ctrl/doc/theory_of_operation.md | not yet reverified; read: **resolved**. As 019-C2: the rewritten section says that either channel moves the FSM into `EscalateSt`. |
 | 020-C1 | MemSizeRam counts bytes (1 yes, 0 no), as stated at the earlier revision | quoted from the earlier revision | quoted from the earlier revision | resolved before the recorded revision |
+| 021-C1 | the type of keymgr_key_i is in keymgr_dpe's package (1 yes, 0 no) | absent: R1 text not found in hw/ip/aes/doc/interfaces.md; D1 text not found in hw/ip/aes/rtl/aes.sv | absent: R1 text not found in hw/ip/aes/doc/interfaces.md | not yet reverified; read: **resolved**. The row gives `keymgr_dpe_pkg::hw_key_req_t` on master of 2026-12-21. |
+| 022-C1 | lc_clk_byp_ack_i is an output (1 yes, 0 no) | present | absent: R1 text not found in hw/ip/lc_ctrl/doc/interfaces.md | not yet reverified; read: **resolved**. The rewritten signal table lists `lc_clk_byp_ack_i` as an input on master of 2026-12-21. |
+| 022-C2 | lc_nvm_rma_ack_i is an output (1 yes, 0 no) | present | absent: R2 text not found in hw/ip/lc_ctrl/doc/interfaces.md | not yet reverified; read: **resolved**. The rewritten signal table lists `lc_nvm_rma_ack_i` as an input on master of 2026-12-21. |
+| 022-C3 | the type of lc_otp_vendor_test_o, otp_ctrl_pkg::lc_otp_vendor_test_req_t, exists (1 yes, 0 no) | present | absent: R3 text not found in hw/ip/lc_ctrl/doc/interfaces.md | not yet reverified; read: **resolved**. The rewritten signal table gives `otp_macro_pkg::otp_test_req_t` on master of 2026-12-21. |
+| 022-C4 | esc_scrap_state0_tx_i is declared as prim_esc_pkg::esc_tx_t (1 yes, 0 no) | present | absent: R4 text not found in hw/ip/lc_ctrl/doc/interfaces.md | not yet reverified; read: **persistent**. Only the row's description changed on master of 2026-12-21: it still gives `prim_esc_pkg::esc_tx_t`, and lc_ctrl.sv still declares the port as `esc_rx_t` (line 62). |
+| 023-C1 | default of AlertAsyncOn | present | absent: R1 text not found in hw/ip/lc_ctrl/doc/interfaces.md | not yet reverified; read: **resolved**. The parameter table moved to lc_ctrl's README on master of 2026-12-21 and gives `{NumAlerts{1'b1}}`. |
+| 023-C2 | Earl Grey's value of AlertAsyncOn | absent: D3 file not found: hw/top_earlgrey/rtl/autogen/earlgrey_pd_main.sv | absent: R1 text not found in hw/ip/lc_ctrl/doc/interfaces.md | not yet reverified; read: **resolved**. The moved table says Earl Grey's value is set by topgen on master of 2026-12-21. |
+| 023-C4 | Earl Grey's value of IdcodeValue | absent: D6 file not found: hw/top_earlgrey/rtl/autogen/earlgrey_pd_main.sv | absent: R2 text not found in hw/ip/lc_ctrl/doc/interfaces.md | not yet reverified; read: **resolved**. The moved table gives `jtag_id_pkg::LC_CTRL_JTAG_IDCODE` for Earl Grey on master of 2026-12-21. |
+| 024-C1 | cfg_tl_d_i is an input (1 yes, 0 no), first row | absent: R1 text not found in hw/top_earlgrey/ip_autogen/rv_core_ibex/doc/interfaces.md | present | persistent |
+| 024-C2 | cfg_tl_d_o is an output (1 yes, 0 no), first row | absent: R2 text not found in hw/top_earlgrey/ip_autogen/rv_core_ibex/doc/interfaces.md | present | persistent |
+| 025-C1 | default of NumBkdrTgts | absent: R1 file not found: hw/ip/bkdr_loader/doc/interfaces.md; D1 file not found: hw/ip/bkdr_loader/data/bkdr_loader.hjson; D2 file not found: hw/ip/bkdr_loader/rtl/bkdr_loader_pkg.sv | present | persistent |
+| 025-C2 | NumBkdrTgts in Earl Grey's CW340 FPGA top | absent: R1 file not found: hw/ip/bkdr_loader/doc/interfaces.md; D3 text not found in hw/top_earlgrey/rtl/autogen/chip_earlgrey_cw340.sv | present | persistent |
+| 026-C1 | every Earl Grey sram_ctrl instance has InstrExec = 1 (1 yes, 0 no) | absent: D2 text not found in hw/top_earlgrey/rtl/autogen/top_earlgrey.sv; D3 text not found in hw/top_earlgrey/rtl/autogen/top_earlgrey.sv; D4 text not found in hw/top_earlgrey/rtl/autogen/top_earlgrey.sv | absent: R1 text not found in hw/ip/sram_ctrl/doc/interfaces.md | not yet reverified; read: **resolved**. The row says "(multiple values)" on master of 2026-12-21. |
+| 026-C3 | the type of otp_en_sram_ifetch_i is otp_ctrl_pkg's (1 yes, 0 no) | present | absent: R2 text not found in hw/ip/sram_ctrl/doc/interfaces.md | not yet reverified; read: **resolved**. The row gives `prim_mubi_pkg::mubi8_t` on master of 2026-12-21. |
+| 027-C1 | default of AsyncOn in prim_alert_sender | present | present | persistent |
+| 028-C1 | prim_flash has a port named flash_test_mode_a_i (1 yes, 0 no) | present | present | persistent |
+| 028-C2 | the test-mode port is an input (1 yes, 0 no) | present | present | persistent |
+| 028-C3 | the test-voltage port is an input (1 yes, 0 no) | present | present | persistent |
+| 028-C4 | prim_flash has an output flash_alert_po (1 yes, 0 no) | present | present | persistent |
+| 029-C1 | rom_ctrl has a parameter RndCnstRomNonce (1 yes, 0 no) | present | present | persistent |
+| 029-C2 | rom_ctrl has a parameter RndCnstRomKey (1 yes, 0 no) | present | present | persistent |
+| 030-C1 | the type of edn_o is otp_edn_req_t (1 yes, 0 no) | present | present | persistent |
+| 030-C2 | the type of edn_i is otp_edn_rsp_t (1 yes, 0 no) | present | present | persistent |
+| 030-C3 | the alert handler has localparams named EscCntWidth and AccuCntWidth (1 yes, 0 no) | present | present | persistent |
+| 031-C1 | the interface has parameters named CmdWidth, ErrWidth and PwrSeqWidth (1 yes, 0 no) | present | absent: R1 text not found in hw/ip_templates/otp_ctrl/doc/theory_of_operation.md; R2 text not found in hw/ip_templates/otp_ctrl/doc/theory_of_operation.md | not yet reverified; read: **resolved**. The table names `OtpCmdWidth` and the other package constants on master of 2026-12-21. |
+| 031-C4 | number of OTP words in Earl Grey | absent: D4 text not found in hw/top_earlgrey/ip_autogen/otp_ctrl/rtl/otp_ctrl_macro_pkg.sv | absent: R3 text not found in hw/ip_templates/otp_ctrl/doc/theory_of_operation.md; D4 text not found in hw/top_earlgrey/ip_autogen/otp_ctrl/rtl/otp_ctrl_macro_pkg.sv | not yet reverified; read: **resolved**. The table says the depth is set by the memory map on master of 2026-12-21, where Earl Grey's `OtpDepth` is now 1140. |
 
 ## names
 

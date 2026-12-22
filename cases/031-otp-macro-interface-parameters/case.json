@@ -1,0 +1,154 @@
+{
+ "schema": 2,
+ "id": "031",
+ "title": "otp_ctrl: the parameters of the OTP macro interface",
+ "module": "otp_ctrl",
+ "opentitan_repository": "https://github.com/lowRISC/opentitan",
+ "opentitan_revision": "0ea5236fe749e70ba18f56ba19c4be982ef46da7",
+ "conditions": [
+  "A vendor implementing an OTP macro for Earl Grey's controller.",
+  "Earl Grey's values are those of otp_ctrl_macro_pkg rendered for Earl Grey from its OTP memory map."
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "file": "hw/ip_templates/otp_ctrl/doc/theory_of_operation.md",
+   "line": 476,
+   "text": "`CmdWidth`     | 7                       | 7                       | Width of the OTP command.",
+   "note": "Parameter table: default, then Earl Grey. The rows below are ErrWidth (477) and PwrSeqWidth (478)."
+  },
+  {
+   "id": "R2",
+   "file": "hw/ip_templates/otp_ctrl/doc/theory_of_operation.md",
+   "line": 477,
+   "text": "`ErrWidth`     | 3                       | 3                       | Width of error code output signal."
+  },
+  {
+   "id": "R3",
+   "file": "hw/ip_templates/otp_ctrl/doc/theory_of_operation.md",
+   "line": 475,
+   "text": "`Depth`        | 1024                    | 1024                    | Depth of OTP macro."
+  },
+  {
+   "id": "R4",
+   "file": "hw/ip_templates/otp_ctrl/doc/theory_of_operation.md",
+   "line": 474,
+   "text": "`Width`        | 16                      | 16                      | Native OTP word width."
+  }
+ ],
+ "design": [
+  {
+   "id": "D1",
+   "kind": "absent",
+   "file": "hw/top_earlgrey/ip_autogen/otp_ctrl/rtl/otp_ctrl_macro_pkg.sv",
+   "pattern": "\\b(CmdWidth|ErrWidth|PwrSeqWidth)\\b",
+   "value": 0,
+   "description": "the macro package has no parameter CmdWidth, ErrWidth or PwrSeqWidth; they are OtpCmdWidth, OtpErrWidth and OtpPwrSeqWidth"
+  },
+  {
+   "id": "D2",
+   "kind": "line",
+   "file": "hw/top_earlgrey/ip_autogen/otp_ctrl/rtl/otp_ctrl_macro_pkg.sv",
+   "line": 36,
+   "text": "parameter int OtpCmdWidth = 7;",
+   "value": 7
+  },
+  {
+   "id": "D3",
+   "kind": "line",
+   "file": "hw/top_earlgrey/ip_autogen/otp_ctrl/rtl/otp_ctrl_macro_pkg.sv",
+   "line": 66,
+   "text": "parameter int OtpErrWidth      = 3;",
+   "value": 3
+  },
+  {
+   "id": "D4",
+   "kind": "line",
+   "file": "hw/top_earlgrey/ip_autogen/otp_ctrl/rtl/otp_ctrl_macro_pkg.sv",
+   "line": 18,
+   "text": "parameter int OtpDepth         = 1032;",
+   "value": 1032,
+   "note": "The total number of 16-bit words of Earl Grey's OTP."
+  },
+  {
+   "id": "D5",
+   "kind": "line",
+   "file": "hw/top_earlgrey/ip_autogen/otp_ctrl/rtl/otp_ctrl_macro_pkg.sv",
+   "line": 16,
+   "text": "parameter int OtpWidth         = 16;",
+   "value": 16
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "setting": "the interface has parameters named CmdWidth, ErrWidth and PwrSeqWidth (1 yes, 0 no)",
+   "requirements": [
+    "R1",
+    "R2"
+   ],
+   "stated": 1,
+   "design": [
+    "D1"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C2",
+   "setting": "width of the OTP command in Earl Grey, in bits",
+   "requirements": [
+    "R1"
+   ],
+   "stated": 7,
+   "design": [
+    "D2"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C3",
+   "setting": "width of the error code in Earl Grey, in bits",
+   "requirements": [
+    "R2"
+   ],
+   "stated": 3,
+   "design": [
+    "D3"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C4",
+   "setting": "number of OTP words in Earl Grey",
+   "requirements": [
+    "R3"
+   ],
+   "stated": 1024,
+   "design": [
+    "D4"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C5",
+   "setting": "width of an OTP word in Earl Grey, in bits",
+   "requirements": [
+    "R4"
+   ],
+   "stated": 16,
+   "design": [
+    "D5"
+   ],
+   "label": "agrees"
+  }
+ ],
+ "generated_from_same_input": "D1 to D5 are in otp_ctrl_macro_pkg.sv, rendered by topgen for Earl Grey from a hand-written template and Earl Grey's OTP memory map. R1 to R4 are hand-written. The generic otp_macro module (hw/ip/otp_macro/rtl/otp_macro.sv) has parameters Width = 16 and Depth = 1024, which match the table's default column; Earl Grey does not instantiate it at the top level.",
+ "finding": "The table describes the macro interface's widths as parameters named CmdWidth, ErrWidth and PwrSeqWidth. They are package constants named OtpCmdWidth, OtpErrWidth and OtpPwrSeqWidth, with the values given. The Earl Grey column gives a depth of 1024 words, the generic macro's default; Earl Grey's macro package, generated from its OTP memory map, gives 1032. A vendor sizing an OTP macro from the table would make it eight words too small.",
+ "missing_information": "Why Earl Grey's depth is 1032 rather than a power of two is not explained here; it is what the memory map generates.",
+ "ambiguities": [
+  "The table's default column matches the generic otp_macro module; C2 to C5 compare the Earl Grey column with Earl Grey's package."
+ ],
+ "out_of_scope": [
+  "SizeWidth and IfWidth, and the signals of the interface."
+ ]
+}

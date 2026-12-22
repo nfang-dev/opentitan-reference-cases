@@ -52,6 +52,8 @@ Some of the 35:
 - **AES:** the key sideload port's type is written `keymgr_pgk::hw_key_req_t`, a typo of the old key manager's package. Between the earlier revision (2026-05-01) and the recorded one, the design moved to `keymgr_dpe_pkg` and the row's link was updated to the new key manager, but its type was not.
 - **prim_alert_sender/receiver:** one default, 1'b0, is given for `AsyncOn` in both; the sender's default is 1'b1.
 
+Cases 021 to 031 record eleven groups of these findings as reference cases.
+
 ### Later and earlier revisions
 
 [`revisions/`](../revisions/README.md) runs the same checks on OpenTitan's master branch of 2026-12-21 and on the earlier revision of 2026-05-01. Of the 40 findings that are disagreements or inconsistent declarations:

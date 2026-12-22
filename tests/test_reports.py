@@ -37,6 +37,21 @@ class MethodsTest(unittest.TestCase):
         self.assertEqual(methods.name_hits(by_name, "pinmux", findings[2:]), [])
 
 
+class FlagsTest(unittest.TestCase):
+
+    def test_what_counts_as_flagging_a_disagreement(self):
+        row = {"names": ["X.Y (not in description)"], "review": ["agrees"], "context": [],
+               "tables": ["agrees", "disagrees"], "ai": []}
+        self.assertTrue(methods.flags(row, "names"))
+        self.assertFalse(methods.flags(row, "review"))      # agreement is not a flag
+        self.assertFalse(methods.flags(row, "context"))
+        self.assertTrue(methods.flags(row, "tables"))
+        self.assertEqual(methods.flagged(row), ["names", "tables"])
+        rows = [dict(row, label="disagrees"), {**{m: None for m in methods.METHODS}, "label": "disagrees"}]
+        c = methods.counts(rows, methods.METHODS)
+        self.assertEqual((c["scanned"], c["names"], c["tables"], c["none"]), (1, 1, 1, 0))
+
+
 class RetrievalPairsTest(unittest.TestCase):
 
     def test_exact_mcnemar(self):

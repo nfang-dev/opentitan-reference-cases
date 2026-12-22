@@ -1,0 +1,181 @@
+{
+ "schema": 2,
+ "id": "028",
+ "title": "prim: port names and directions of the flash wrapper",
+ "module": "prim",
+ "opentitan_repository": "https://github.com/lowRISC/opentitan",
+ "opentitan_revision": "0ea5236fe749e70ba18f56ba19c4be982ef46da7",
+ "conditions": [
+  "A technology integrator writing a flash wrapper that must match the generic one.",
+  "Each setting is encoded as 1 if the statement about the design holds and 0 if it does not."
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "file": "hw/ip/prim/doc/prim_flash.md",
+   "line": 45,
+   "text": "flash_test_mode_a_i     | input  | flash test mode values (analog connection)",
+   "note": "Port table of prim_flash."
+  },
+  {
+   "id": "R2",
+   "file": "hw/ip/prim/doc/prim_flash.md",
+   "line": 46,
+   "text": "flash_test_voltage_h_i  | input  | flash test mode voltage (high voltage connection)"
+  },
+  {
+   "id": "R3",
+   "file": "hw/ip/prim/doc/prim_flash.md",
+   "line": 48,
+   "text": "flash_alert_po          | output | flash positive detector alert",
+   "note": "Followed by flash_alert_no, flash_alert_ack and flash_alert_trig (lines 49 to 51)."
+  },
+  {
+   "id": "R4",
+   "file": "hw/ip/prim/doc/prim_flash.md",
+   "line": 29,
+   "text": "clk_i                   | input  | Clock input"
+  },
+  {
+   "id": "R5",
+   "file": "hw/ip/prim/doc/prim_flash.md",
+   "line": 52,
+   "text": "tl_i                    | input  |"
+  }
+ ],
+ "design": [
+  {
+   "id": "D1",
+   "kind": "absent",
+   "file": "hw/ip/prim_generic/rtl/prim_flash.sv",
+   "pattern": "flash_test_mode_a_i\\b",
+   "value": 0,
+   "description": "prim_flash has no port flash_test_mode_a_i"
+  },
+  {
+   "id": "D2",
+   "kind": "line",
+   "file": "hw/ip/prim_generic/rtl/prim_flash.sv",
+   "line": 34,
+   "text": "inout [TestModeWidth-1:0] flash_test_mode_a_io,",
+   "value": 0,
+   "note": "The test-mode port is an inout named flash_test_mode_a_io: value 0 for 'is an input'."
+  },
+  {
+   "id": "D3",
+   "kind": "line",
+   "file": "hw/ip/prim_generic/rtl/prim_flash.sv",
+   "line": 35,
+   "text": "inout flash_test_voltage_h_io,",
+   "value": 0,
+   "note": "The test-voltage port is an inout."
+  },
+  {
+   "id": "D4",
+   "kind": "absent",
+   "file": "hw/ip/prim_generic/rtl/prim_flash.sv",
+   "pattern": "flash_alert",
+   "value": 0,
+   "description": "prim_flash has no flash_alert_* port; its alerts are fatal_alert_o and recov_alert_o (lines 38 and 39)"
+  },
+  {
+   "id": "D5",
+   "kind": "line",
+   "file": "hw/ip/prim_generic/rtl/prim_flash.sv",
+   "line": 18,
+   "text": "input clk_i,",
+   "value": 1
+  },
+  {
+   "id": "D6",
+   "kind": "line",
+   "file": "hw/ip/prim_generic/rtl/prim_flash.sv",
+   "line": 40,
+   "text": "input tlul_pkg::tl_h2d_t tl_i,",
+   "value": 1
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "setting": "prim_flash has a port named flash_test_mode_a_i (1 yes, 0 no)",
+   "requirements": [
+    "R1"
+   ],
+   "stated": 1,
+   "design": [
+    "D1"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C2",
+   "setting": "the test-mode port is an input (1 yes, 0 no)",
+   "requirements": [
+    "R1"
+   ],
+   "stated": 1,
+   "design": [
+    "D2"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C3",
+   "setting": "the test-voltage port is an input (1 yes, 0 no)",
+   "requirements": [
+    "R2"
+   ],
+   "stated": 1,
+   "design": [
+    "D3"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C4",
+   "setting": "prim_flash has an output flash_alert_po (1 yes, 0 no)",
+   "requirements": [
+    "R3"
+   ],
+   "stated": 1,
+   "design": [
+    "D4"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C5",
+   "setting": "clk_i is an input (1 yes, 0 no)",
+   "requirements": [
+    "R4"
+   ],
+   "stated": 1,
+   "design": [
+    "D5"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C6",
+   "setting": "tl_i is an input (1 yes, 0 no)",
+   "requirements": [
+    "R5"
+   ],
+   "stated": 1,
+   "design": [
+    "D6"
+   ],
+   "label": "agrees"
+  }
+ ],
+ "generated_from_same_input": "D1 to D6 are in the hand-written generic implementation prim_generic/rtl/prim_flash.sv. R1 to R5 are hand-written.",
+ "finding": "The analog test ports are inouts named flash_test_mode_a_io and flash_test_voltage_h_io; the table names them with an _i suffix and calls them inputs. The four flash_alert_* ports the table lists do not exist: the wrapper reports alerts through fatal_alert_o and recov_alert_o, which the table does not list. A technology wrapper written from the table would not plug into the places where the generic one is used. The clock and bus inputs agree.",
+ "missing_information": "Only the generic implementation is compared; the document may describe a vendor wrapper that is not public.",
+ "ambiguities": [
+  "The document describes the wrapper's interface in general; C1 to C4 compare it with the only public implementation."
+ ],
+ "out_of_scope": [
+  "The flash request and response struct fields, listed in a second table."
+ ]
+}

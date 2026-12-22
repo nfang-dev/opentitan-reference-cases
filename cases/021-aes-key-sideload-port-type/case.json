@@ -1,0 +1,112 @@
+{
+ "schema": 2,
+ "id": "021",
+ "title": "aes: the type of the key sideload port, across three revisions",
+ "module": "aes",
+ "opentitan_repository": "https://github.com/lowRISC/opentitan",
+ "opentitan_revision": "0ea5236fe749e70ba18f56ba19c4be982ef46da7",
+ "earlier_revision": "63c8a5025a0b02f50c3502e8ae0653cfd4a36ff9",
+ "conditions": [
+  "An integrator connecting AES's key sideload port.",
+  "R2 is quoted from the documentation at the earlier revision 63c8a5025a0b (2026-05-01) to show what the row said before the design changed; all design evidence is at the case's revision.",
+  "Each setting is encoded as 1 if the statement about the design holds and 0 if it does not."
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "file": "hw/ip/aes/doc/interfaces.md",
+   "line": 79,
+   "text": "`keymgr_pgk::hw_key_req_t` | Key sideload request coming from [key manager](../../keymgr_dpe/README.md).",
+   "note": "Signal table."
+  },
+  {
+   "id": "R2",
+   "revision": "earlier",
+   "file": "hw/ip/aes/doc/interfaces.md",
+   "line": 77,
+   "text": "`keymgr_pgk::hw_key_req_t` | Key sideload request coming from [key manager](../../keymgr/README.md).",
+   "note": "The same row at the earlier revision."
+  },
+  {
+   "id": "R3",
+   "file": "hw/ip/aes/doc/interfaces.md",
+   "line": 79,
+   "text": "`keymgr_key_i`     | `input`",
+   "note": "Same row: the direction."
+  }
+ ],
+ "design": [
+  {
+   "id": "D1",
+   "kind": "line",
+   "file": "hw/ip/aes/rtl/aes.sv",
+   "line": 63,
+   "text": "input  keymgr_dpe_pkg::hw_key_req_t               keymgr_key_i,",
+   "value": 1,
+   "note": "The port's type is keymgr_dpe_pkg::hw_key_req_t, an input. Value 1 for C1 to C3: the package is keymgr_dpe_pkg, the key manager is keymgr_dpe, and the port is an input."
+  },
+  {
+   "id": "D2",
+   "kind": "line",
+   "file": "hw/ip/keymgr_dpe/rtl/keymgr_dpe_pkg.sv",
+   "line": 237,
+   "text": "} hw_key_req_t;",
+   "note": "keymgr_dpe_pkg defines hw_key_req_t."
+  },
+  {
+   "id": "D3",
+   "kind": "absent",
+   "file": "hw/ip/aes/rtl/aes.sv",
+   "pattern": "keymgr_pgk",
+   "description": "aes.sv never names a package keymgr_pgk"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "setting": "the type of keymgr_key_i is in keymgr_dpe's package (1 yes, 0 no)",
+   "requirements": [
+    "R1"
+   ],
+   "stated": 0,
+   "design": [
+    "D1"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C2",
+   "setting": "keymgr_key_i comes from the keymgr_dpe key manager (1 yes, 0 no)",
+   "requirements": [
+    "R1"
+   ],
+   "stated": 1,
+   "design": [
+    "D1"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C3",
+   "setting": "keymgr_key_i is an input (1 yes, 0 no)",
+   "requirements": [
+    "R3"
+   ],
+   "stated": 1,
+   "design": [
+    "D1"
+   ],
+   "label": "agrees"
+  }
+ ],
+ "generated_from_same_input": "D1 to D3 are hand-written RTL. R1 to R3 are hand-written. At the earlier revision the port was declared `input keymgr_pkg::hw_key_req_t keymgr_key_i` (aes.sv line 59 there), read separately and not part of the recorded evidence.",
+ "finding": "The row's type names the package keymgr_pgk, a misspelling of keymgr_pkg, the package of the old key manager. At the earlier revision that was the design's package (apart from the spelling), and the row linked to the old key manager. Between the two revisions the design moved to keymgr_dpe_pkg, and the row's link was updated to the keymgr_dpe document, but its type was not: at the case's revision the row names one key manager in its link and the other in its type. The direction agrees.",
+ "missing_information": "None. The type is read from the port declaration; how AES uses the key is out of scope.",
+ "ambiguities": [
+  "The spelling keymgr_pgk was wrong at both revisions; C1 would disagree at the earlier revision too, for the spelling alone."
+ ],
+ "out_of_scope": [
+  "The other rows of the signal table.",
+  "The sideload protocol."
+ ]
+}

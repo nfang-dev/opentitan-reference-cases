@@ -4,6 +4,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -13,6 +15,10 @@
   "review": [
    "disagrees"
   ],
+  "context": [
+   "disagrees"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -22,6 +28,10 @@
   "review": [
    "agrees"
   ],
+  "context": [
+   "agrees"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -29,6 +39,10 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [
+   "agrees"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -36,6 +50,10 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [
+   "agrees"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -46,6 +64,10 @@
    "INT_STATE_WRITE_ENABLE (not in description)"
   ],
   "review": [],
+  "context": [
+   "agrees"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -55,6 +77,10 @@
   "review": [
    "agrees"
   ],
+  "context": [
+   "agrees"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -64,6 +90,10 @@
   "review": [
    "agrees"
   ],
+  "context": [
+   "agrees"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -71,6 +101,8 @@
   "label": "disagrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -78,6 +110,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -85,6 +119,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -92,6 +128,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -99,6 +137,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -109,6 +149,8 @@
    "STATUS.BREAK (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -119,6 +161,8 @@
    "STATUS.BREAK (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -128,6 +172,8 @@
    "CMD.start (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -137,6 +183,8 @@
    "CMD.start (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -144,6 +192,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -153,6 +203,8 @@
    "CMD.start (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -162,6 +214,8 @@
    "CMD.mode (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -169,6 +223,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -178,6 +234,8 @@
    "STATUS.squeeze (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -187,6 +245,8 @@
    "STATUS.squeeze (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -196,6 +256,8 @@
    "ERR_CODE.PROG_INTG_ERR (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -205,6 +267,8 @@
    "ERR_CODE.PROG_INTG_ERR (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -214,6 +278,8 @@
    "FAULT_STATUS.PROG_INTG_ERR (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -223,6 +289,8 @@
    "FAULT_STATUS.LCMGR_INTG_ERR (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -232,6 +300,8 @@
    "FAULT_STATUS.LCMGR_INTG_ERR (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -241,6 +311,8 @@
    "FAULT_STATUS.PROG_INTG_ERR (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -250,6 +322,8 @@
    "FAULT_STATUS.PROG_INTG_ERR (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -259,6 +333,8 @@
    "CLASSA_ACCUM_THRESH (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -268,6 +344,8 @@
    "CLASSA_PHASE0_CYC (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -279,6 +357,10 @@
   "review": [
    "name not in design"
   ],
+  "context": [
+   "name not in design"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -290,6 +372,10 @@
   "review": [
    "name not in design"
   ],
+  "context": [
+   "name not in design"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -299,6 +385,8 @@
    "CLASSA_CTRL_SHADOWED.E0_MAP (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -308,6 +396,8 @@
    "CLASSA_CTRL_SHADOWED.E0_MAP (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -317,6 +407,8 @@
    "CLASSA_CTRL_SHADOWED.REGWEN (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -326,6 +418,8 @@
    "CLASSA_CTRL_SHADOWED.REGWEN (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -335,6 +429,8 @@
    "PING_TIMER_EN (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -344,6 +440,8 @@
    "PING_TIMER_EN (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -353,6 +451,8 @@
    "ERROR_STATUS.CMDERR (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -362,6 +462,8 @@
    "ERROR_STATUS.CMDERR (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -369,6 +471,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -376,6 +480,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -383,6 +489,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": [
    "agrees"
   ]
@@ -392,6 +500,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": [
    "agrees"
   ]
@@ -403,6 +513,8 @@
    "TIMING4.T_STO (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -412,6 +524,8 @@
    "TIMING4.T_STO (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -421,6 +535,8 @@
    "FIFO_CTRL.FMTILVL (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -428,6 +544,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": [
    "agrees",
    "disagrees"
@@ -438,6 +556,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": [
    "agrees"
   ]
@@ -447,6 +567,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -454,6 +576,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": [
    "agrees"
   ]
@@ -465,6 +589,8 @@
    "WKUP_THOLD_HI (wrong register)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -474,6 +600,8 @@
    "WKUP_THOLD_HI (wrong register)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -481,6 +609,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": [
    "disagrees"
   ]
@@ -490,6 +620,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -497,6 +629,8 @@
   "label": "disagrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -504,6 +638,8 @@
   "label": "disagrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -511,6 +647,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -518,6 +656,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -525,6 +665,10 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
   "ai": []
  },
  {
@@ -532,6 +676,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -539,6 +685,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -546,6 +694,10 @@
   "label": "disagrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
   "ai": []
  },
  {
@@ -553,6 +705,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -560,6 +714,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -567,6 +723,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -574,6 +732,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -583,6 +743,8 @@
    "IP (link format)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -590,6 +752,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -597,6 +761,10 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [
+   "agrees"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -604,6 +772,10 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [
+   "agrees"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -611,6 +783,10 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [
+   "agrees"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -618,6 +794,10 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [
+   "disagrees"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -625,6 +805,10 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [
+   "agrees"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -632,6 +816,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -639,6 +825,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -646,6 +834,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -653,6 +843,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -660,6 +852,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -667,6 +861,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -674,6 +870,10 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [
+   "agrees"
+  ],
+  "tables": [],
   "ai": []
  },
  {
@@ -681,6 +881,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -688,6 +890,8 @@
   "label": "disagrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -695,6 +899,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -704,6 +910,8 @@
    "CMD.process (not in description)"
   ],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -711,6 +919,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -718,6 +928,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -725,6 +937,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -732,6 +946,8 @@
   "label": "disagrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -739,6 +955,8 @@
   "label": "disagrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -746,6 +964,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -753,6 +973,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -760,6 +982,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -767,6 +991,8 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [],
   "ai": []
  },
  {
@@ -774,6 +1000,8 @@
   "label": "disagrees",
   "names": null,
   "review": null,
+  "context": null,
+  "tables": null,
   "ai": null
  },
  {
@@ -781,6 +1009,10 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
   "ai": []
  },
  {
@@ -788,6 +1020,521 @@
   "label": "agrees",
   "names": [],
   "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "021-C1",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "type differs (package)"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "021-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "type differs (package)"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "021-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "type differs (package)"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "022-C1",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "022-C2",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "022-C3",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "type differs"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "022-C4",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "type differs"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "022-C5",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "022-C6",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "023-C1",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "023-C2",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "023-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "023-C4",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "024-C1",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "024-C2",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "024-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "024-C4",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "025-C1",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "025-C2",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "025-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "026-C1",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "026-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "026-C3",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "type differs (package)"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "027-C1",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "027-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "disagrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "028-C1",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "028-C2",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "028-C3",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "028-C4",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "028-C5",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "028-C6",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "029-C1",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "029-C2",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "029-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "029-C4",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "030-C1",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "type differs"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "030-C2",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees",
+   "type differs"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "030-C3",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "030-C4",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "030-C5",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "031-C1",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "031-C2",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "031-C3",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "name not in design"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "031-C4",
+  "label": "disagrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
+  "ai": []
+ },
+ {
+  "claim": "031-C5",
+  "label": "agrees",
+  "names": [],
+  "review": [],
+  "context": [],
+  "tables": [
+   "agrees"
+  ],
   "ai": []
  }
 ]

@@ -19,22 +19,22 @@ At the later revision a finding still reported is **persistent**. One that is no
 
 | Source | Findings | Persistent | Not yet reverified | ... read: resolved | ... read: still there |
 |---|---:|---:|---:|---:|---:|
-| Reference cases | 29 | 22 | 6 | 3 | 3 |
+| Reference cases | 55 | 36 | 18 | 14 | 4 |
 | Name checks | 38 | 31 | 7 | 7 | 0 |
 | Table checks | 40 | 23 | 17 | 17 | 0 |
 | Review tool | 4 | 3 | 1 | 1 | 0 |
 
-The sources overlap (some case claims are also name-check findings), so the rows do not add up to distinct errors. Case 020's claim is quoted from the earlier revision by design and is counted as resolved before the recorded revision.
+The sources overlap (some case claims are also name-check findings), so the rows do not add up to distinct errors. Case 020's disagreeing claim is quoted from the earlier revision by design and is counted as resolved before the recorded revision.
 
 What the readings showed:
 
-- **Corrected in the documentation** (24): case 001's table default; case 019's escalation section, rewritten to name the two channels the design has; the AES, lc_ctrl, prim_ram_1p_scr, sram_ctrl and OTP tables; three register names (two of them also proposed in lowRISC/opentitan#32162, which is not merged).
+- **Corrected in the documentation** (35, counting each source separately): case 001's table default; case 019's escalation section, rewritten to name the two channels the design has; the AES, lc_ctrl, prim_ram_1p_scr, sram_ctrl and OTP tables (17 table findings, and 11 claims of cases 021, 022, 023, 026 and 031); three register names (two of them also proposed in lowRISC/opentitan#32162, which is not merged).
 - **Resolved by a design change** (4): csrng's internal-state write registers, which the documentation described before the design had them.
-- **Still there although the check no longer matches** (3): case 004's sentence is unchanged while the design lines it was compared with were reworded; case 013's text is unchanged while Earl Grey's alert count went from 69 to 70, and the bit widths it gives still do not fit.
+- **Still there although the check no longer matches** (4): case 004's sentence is unchanged while the design lines it was compared with were reworded; case 013's text is unchanged while Earl Grey's alert count went from 69 to 70, and the bit widths it gives still do not fit (2 claims); case 022's escalation row changed its description but still gives the type the RTL does not declare.
 
 None of these corrections came through this repository: its pull requests to OpenTitan (named in the main README) are not merged, and the table findings were never reported.
 
-At the earlier revision, 39 of the 40 table findings and 34 of the 38 name findings were already there (the exceptions are documents or registers that did not exist yet). For case claims the count is lower, 20 of 29, because a claim is counted as present only if all its quoted lines are found word for word; several design lines were worded differently in May, although the disagreement may have existed.
+At the earlier revision, 39 of the 40 table findings and 34 of the 38 name findings were already there (the exceptions are documents or registers that did not exist yet). For case claims the count is lower, 37 of 55, because a claim is counted as present only if all its quoted lines are found word for word; several design lines were worded differently in May, although the disagreement may have existed.
 
 ## Running
 

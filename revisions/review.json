@@ -125,6 +125,54 @@
   "review:hw/ip_templates/pinmux/doc/programmers_guide.md:mio_outsel:disagrees": {
    "status": "resolved",
    "note": "Case 001's table default, corrected on master of 2026-12-21 (commit 0a235665)."
+  },
+  "cases:021-C1": {
+   "status": "resolved",
+   "note": "The row gives `keymgr_dpe_pkg::hw_key_req_t` on master of 2026-12-21."
+  },
+  "cases:022-C1": {
+   "status": "resolved",
+   "note": "The rewritten signal table lists `lc_clk_byp_ack_i` as an input on master of 2026-12-21."
+  },
+  "cases:022-C2": {
+   "status": "resolved",
+   "note": "The rewritten signal table lists `lc_nvm_rma_ack_i` as an input on master of 2026-12-21."
+  },
+  "cases:022-C3": {
+   "status": "resolved",
+   "note": "The rewritten signal table gives `otp_macro_pkg::otp_test_req_t` on master of 2026-12-21."
+  },
+  "cases:022-C4": {
+   "status": "persistent",
+   "note": "Only the row's description changed on master of 2026-12-21: it still gives `prim_esc_pkg::esc_tx_t`, and lc_ctrl.sv still declares the port as `esc_rx_t` (line 62)."
+  },
+  "cases:023-C1": {
+   "status": "resolved",
+   "note": "The parameter table moved to lc_ctrl's README on master of 2026-12-21 and gives `{NumAlerts{1'b1}}`."
+  },
+  "cases:023-C2": {
+   "status": "resolved",
+   "note": "The moved table says Earl Grey's value is set by topgen on master of 2026-12-21."
+  },
+  "cases:023-C4": {
+   "status": "resolved",
+   "note": "The moved table gives `jtag_id_pkg::LC_CTRL_JTAG_IDCODE` for Earl Grey on master of 2026-12-21."
+  },
+  "cases:026-C1": {
+   "status": "resolved",
+   "note": "The row says \"(multiple values)\" on master of 2026-12-21."
+  },
+  "cases:026-C3": {
+   "status": "resolved",
+   "note": "The row gives `prim_mubi_pkg::mubi8_t` on master of 2026-12-21."
+  },
+  "cases:031-C1": {
+   "status": "resolved",
+   "note": "The table names `OtpCmdWidth` and the other package constants on master of 2026-12-21."
+  },
+  "cases:031-C4": {
+   "status": "resolved",
+   "note": "The table says the depth is set by the memory map on master of 2026-12-21, where Earl Grey's `OtpDepth` is now 1140."
   }
  }
 }

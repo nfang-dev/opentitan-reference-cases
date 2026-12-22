@@ -39,16 +39,29 @@ The cases are meant to serve as labeled examples for evaluating later automated 
 | [018](cases/018-hmac-digest-registers-and-error-codes/README.md) | hmac | Digest registers per digest size, and error codes | 5 agree, 1 disagrees |
 | [019](cases/019-lc-ctrl-escalation-and-fsm/README.md) | lc_ctrl | Escalation channels, FSM states and the transition limit | 5 agree, 2 disagree |
 | [020](cases/020-sram-ctrl-memsizeram-unit/README.md) | sram_ctrl | The unit of MemSizeRam, before and after a documentation fix | 2 agree, 1 disagrees (resolved) |
+| [021](cases/021-aes-key-sideload-port-type/README.md) | aes | The type of the key sideload port, across three revisions | 2 agree, 1 disagrees |
+| [022](cases/022-lc-ctrl-signal-directions-and-types/README.md) | lc_ctrl | Directions and types in the signal table | 2 agree, 4 disagree |
+| [023](cases/023-lc-ctrl-parameter-defaults-and-earl-grey-values/README.md) | lc_ctrl | Parameter defaults and Earl Grey's values | 1 agrees, 3 disagree |
+| [024](cases/024-rv-core-ibex-cfg-port-directions/README.md) | rv_core_ibex | One table, two directions for the same port | 2 agree, 2 disagree |
+| [025](cases/025-bkdr-loader-number-of-targets/README.md) | bkdr_loader | The number of RAM targets | 1 agrees, 2 disagree |
+| [026](cases/026-sram-ctrl-instr-exec-and-ifetch-type/README.md) | sram_ctrl | InstrExec in Earl Grey, and the type of the fetch-enable input | 1 agrees, 2 disagree |
+| [027](cases/027-prim-alert-asyncon-defaults/README.md) | prim | The default of AsyncOn in the alert sender and receiver | 1 agrees, 1 disagrees |
+| [028](cases/028-prim-flash-port-names/README.md) | prim | Port names and directions of the flash wrapper | 2 agree, 4 disagree |
+| [029](cases/029-rom-ctrl-parameter-names-and-size/README.md) | rom_ctrl | Scrambling parameter names and the ROM size | 2 agree, 2 disagree |
+| [030](cases/030-alert-handler-edn-types-and-counter-widths/README.md) | alert_handler | EDN port types and counter widths | 2 agree, 3 disagree |
+| [031](cases/031-otp-macro-interface-parameters/README.md) | otp_ctrl | The parameters of the OTP macro interface | 3 agree, 2 disagree |
 
-20 cases in 18 modules, 99 claims: 69 agree, 29 disagree, 1 unresolved. Cases 001 to 004 came from reading the documentation; cases 005 to 012 were chosen from the findings of the name checks in [`claims/`](claims/README.md), so most of their disagreements are wrong names. Each case also records the statements around the finding that agree with the design.
+31 cases in 23 modules, 144 claims: 88 agree, 55 disagree, 1 unresolved. Cases 001 to 004 came from reading the documentation; cases 005 to 012 were chosen from the findings of the name checks in [`claims/`](claims/README.md), so most of their disagreements are wrong names. Each case also records the statements around the finding that agree with the design.
 
 Cases 013 to 020 were added for v0.2.0 to cover other kinds of statement: values that depend on the top-level configuration (013, 014), behavior decided by a comparison operator or a handshake (015, 019), numbers in prose with different units (016), limits that follow from field widths (017), table entries (014, 018), state names (019), and a statement that changed between two revisions of the documentation (020). Four of them were found while writing or reviewing the retrieval questions; four are control cases or mostly control cases, kept to show what agreeing statements look like.
 
-All cases use OpenTitan revision [`0ea5236fe749`](https://github.com/lowRISC/opentitan/tree/0ea5236fe749e70ba18f56ba19c4be982ef46da7) (2026-11-03). Case 020 also quotes the documentation at the earlier revision [`63c8a5025a0b`](https://github.com/lowRISC/opentitan/tree/63c8a5025a0b02f50c3502e8ae0653cfd4a36ff9) (2026-05-01).
+Cases 021 to 031 were added for v0.3.0 from the [table checks](tables/README.md): parameter defaults and the values Earl Grey passes (023, 025, 026, 029, 031), port names, directions and types (022, 024, 028, 030), a table row covering two modules with different defaults (027), and a row whose link was updated when the design changed but whose type was not (021). Five of them were corrected, fully or in part, on OpenTitan's master branch by 2026-12-21; each case's Status section says which.
+
+All cases use OpenTitan revision [`0ea5236fe749`](https://github.com/lowRISC/opentitan/tree/0ea5236fe749e70ba18f56ba19c4be982ef46da7) (2026-11-03). Cases 020 and 021 also quote the documentation at the earlier revision [`63c8a5025a0b`](https://github.com/lowRISC/opentitan/tree/63c8a5025a0b02f50c3502e8ae0653cfd4a36ff9) (2026-05-01).
 
 ## Method
 
-1. **Choose a statement** in a hand-written (not generated) document about something the design implements: a setting's value after reset, a field or register, a limit, or a rule the logic follows.
+1. **Choose a statement** in a hand-written (not generated) document about something the design implements: a setting's value after reset, a field or register, a parameter or a port in an interface table, a limit, or a rule the logic follows.
 2. **Freeze the revision** of OpenTitan used for the case.
 3. **Identify the settings** the statement covers and translate the statement into a value for each, recording any parameter the translation depends on.
 4. **Locate the design evidence**: the register definition, every generated register flop, and the logic that gives the value its meaning. If a setting the statement names does not exist, record that as evidence too.
@@ -91,10 +104,21 @@ CI runs both on every push.
 
 - Case 001: documentation fix proposed in [lowRISC/opentitan#32161](https://github.com/lowRISC/opentitan/pull/32161). On 2026-11-19, OpenTitan's master branch corrected the same table entry in commit [`0a235665`](https://github.com/lowRISC/opentitan/commit/0a235665e9dc22691f0d3bd7b68237cb6077eabf) ("[pinmux,doc] Fix the MIO_OUTSEL default and the MIO_PERIPH_INSEL link"), which does not refer to the pull request. On master the case's evidence is no longer found, so `check_case.py` reports it as needing review, as intended.
 - Case 002: no change proposed; the documentation may describe work in progress. On OpenTitan's master branch of 2026-11-16, the design has the `INT_STATE_WRITE_ENABLE` register the documentation describes, with reset value 0x7 (enabled for all instances).
-- Case 004: documentation fix proposed in [lowRISC/opentitan#32203](https://github.com/lowRISC/opentitan/pull/32203).
+- Case 004: documentation fix proposed in [lowRISC/opentitan#32203](https://github.com/lowRISC/opentitan/pull/32203). The sentence is still on master as of 2026-12-21.
 - Cases 005 to 012: found by the name checks in [`claims/`](claims/README.md); the statements that disagree are still present on master as of 2026-11-16; not reported upstream.
-- Cases 013, 014, 018 and 019: the statements that disagree are still present on master as of 2026-11-28; not reported upstream.
+- Cases 013, 014, 018 and 019: not reported upstream. On master as of 2026-12-21, case 019's escalation section has been rewritten and agrees with the design; the statements of 013, 014 and 018 are still there.
+- Cases 021 to 031: not reported upstream. On master as of 2026-12-21, the disagreements of 021, 023, 026 and 031 and three of 022's four are corrected; those of 024, 025, 027, 028, 029 and 030 are still there.
 - Case 020: already corrected at the recorded revision.
+
+[`revisions/`](revisions/README.md) re-checks every finding of the repository on master and gives its status: persistent, resolved, or not yet reverified.
+
+## Table checks
+
+[`tables/`](tables/README.md) checks the parameter and signal tables of the hand-written documentation against the RTL: each parameter's default and the value each Earl Grey instance passes, and each port's name, direction and type. On 39 tables (477 checks) it found 42 mismatches; read one by one, 35 are documentation errors, 5 are ports the RTL declares with an unexpected type of the same width, and 2 are not disagreements. None of the earlier methods reaches these tables, and 17 of the 35 errors were corrected on OpenTitan's master branch within seven weeks, without being reported.
+
+## Findings across revisions
+
+[`revisions/`](revisions/README.md) re-runs every check on an earlier revision (2026-05-01) and on OpenTitan's master branch (2026-12-21), and classifies each finding at the recorded revision as persistent, resolved, or not yet reverified; the ones no longer reported were read, and the readings are recorded. Most findings were already there six months before the recorded revision; many table and case findings were corrected upstream after it.
 
 ## Behavior check
 
@@ -111,15 +135,15 @@ CI runs both on every push.
 ## Reset-value review
 
 [`review/`](review/README.md) puts the steps together for one kind of question, a register's value after reset: it finds the passages that answer the question, picks out the statements that give a value, looks up the register's reset value in the design, compares them, and writes a report with every source.
-It is evaluated against the labeled cases and on every statement in the documentation.
+It is evaluated against the labeled cases and on every statement in the documentation. With `--context` (v0.3.0) it also attributes statements that name no register from their paragraph and heading: 22 statements instead of 12, and 10 of the 15 labeled reset-value claims instead of 4.
 
 ## Retrieval comparison
 
 [`retrieval/`](retrieval/README.md) compares a keyword method (BM25) with a locally run text-embedding model on finding the passage in OpenTitan's documentation that answers a question about a setting, using the statements from these cases and further questions. On 108 questions, 38 of them written for v0.2.0 before either method was run on them, BM25 puts a correct passage first for 77 and the embedding model for 81; neither is shown to be better.
 
-## Comparison report
+## Comparison reports
 
-[`reports/comparison-v0.2.0.md`](reports/comparison-v0.2.0.md) compares the methods in this repository: the two retrieval methods, and the name checks, the reset-value review tool and the AI model with checks on the claims of the reference cases.
+[`reports/comparison-v0.3.0.md`](reports/comparison-v0.3.0.md) compares the v0.3.0 methods with the v0.2.0 baselines on the 31 reference cases and on the whole documentation, and analyzes the false alarms and misses of every method, where the retrieval methods go wrong, and what happened to the findings on a later revision. [`reports/comparison-v0.2.0.md`](reports/comparison-v0.2.0.md) is the v0.2.0 comparison.
 
 ## License
 

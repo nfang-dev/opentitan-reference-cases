@@ -97,3 +97,5 @@ RESULT: 5 agree, 1 disagree, 0 unresolved; all outcomes match the recorded label
 ## Status
 
 R2 is still present on OpenTitan's `master` branch as of 2026-11-28, and the case gives the same outcomes there. Not reported upstream.
+
+The same holds on `master` as of 2026-12-21.

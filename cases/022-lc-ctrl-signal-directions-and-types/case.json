@@ -1,0 +1,199 @@
+{
+ "schema": 2,
+ "id": "022",
+ "title": "lc_ctrl: directions and types in the signal table",
+ "module": "lc_ctrl",
+ "opentitan_repository": "https://github.com/lowRISC/opentitan",
+ "opentitan_revision": "0ea5236fe749e70ba18f56ba19c4be982ef46da7",
+ "conditions": [
+  "An integrator connecting lc_ctrl.",
+  "Each setting is encoded as 1 if the statement about the design holds and 0 if it does not."
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "file": "hw/ip/lc_ctrl/doc/interfaces.md",
+   "line": 139,
+   "text": "`lc_clk_byp_ack_i`           | `output`",
+   "note": "Signal table."
+  },
+  {
+   "id": "R2",
+   "file": "hw/ip/lc_ctrl/doc/interfaces.md",
+   "line": 141,
+   "text": "`lc_nvm_rma_ack_i`           | `output`"
+  },
+  {
+   "id": "R3",
+   "file": "hw/ip/lc_ctrl/doc/interfaces.md",
+   "line": 123,
+   "text": "`otp_ctrl_pkg::lc_otp_vendor_test_req_t`"
+  },
+  {
+   "id": "R4",
+   "file": "hw/ip/lc_ctrl/doc/interfaces.md",
+   "line": 108,
+   "text": "`esc_scrap_state0_tx_i`      | `input`          | `prim_esc_pkg::esc_tx_t`"
+  },
+  {
+   "id": "R5",
+   "file": "hw/ip/lc_ctrl/doc/interfaces.md",
+   "line": 106,
+   "text": "`jtag_i`                     | `input`"
+  },
+  {
+   "id": "R6",
+   "file": "hw/ip/lc_ctrl/doc/interfaces.md",
+   "line": 138,
+   "text": "`lc_clk_byp_req_o`           | `output`"
+  }
+ ],
+ "design": [
+  {
+   "id": "D1",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl.sv",
+   "line": 111,
+   "text": "input  lc_tx_t                                     lc_clk_byp_ack_i,",
+   "value": 0,
+   "note": "An input: value 0 for 'is an output'."
+  },
+  {
+   "id": "D2",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl.sv",
+   "line": 117,
+   "text": "input  lc_tx_t [NumRmaAckSigs-1:0]                 lc_nvm_rma_ack_i,",
+   "value": 0,
+   "note": "An input."
+  },
+  {
+   "id": "D3",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl.sv",
+   "line": 74,
+   "text": "output otp_macro_pkg::otp_test_req_t               lc_otp_vendor_test_o,",
+   "note": "The port's type is otp_macro_pkg::otp_test_req_t."
+  },
+  {
+   "id": "D4",
+   "kind": "absent",
+   "file": "hw/ip/otp_ctrl/rtl/otp_ctrl_pkg.sv",
+   "pattern": "lc_otp_vendor_test_req_t",
+   "value": 0,
+   "description": "otp_ctrl_pkg defines no type lc_otp_vendor_test_req_t"
+  },
+  {
+   "id": "D5",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl.sv",
+   "line": 62,
+   "text": "input  prim_esc_pkg::esc_rx_t                      esc_scrap_state0_tx_i,",
+   "value": 0,
+   "note": "Declared with esc_rx_t, the response type: value 0 for 'declared as esc_tx_t'."
+  },
+  {
+   "id": "D6",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl.sv",
+   "line": 51,
+   "text": "input  jtag_pkg::jtag_req_t                        jtag_i,",
+   "value": 1,
+   "note": "An input."
+  },
+  {
+   "id": "D7",
+   "kind": "line",
+   "file": "hw/ip/lc_ctrl/rtl/lc_ctrl.sv",
+   "line": 110,
+   "text": "output lc_tx_t                                     lc_clk_byp_req_o,",
+   "value": 1,
+   "note": "An output."
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "setting": "lc_clk_byp_ack_i is an output (1 yes, 0 no)",
+   "requirements": [
+    "R1"
+   ],
+   "stated": 1,
+   "design": [
+    "D1"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C2",
+   "setting": "lc_nvm_rma_ack_i is an output (1 yes, 0 no)",
+   "requirements": [
+    "R2"
+   ],
+   "stated": 1,
+   "design": [
+    "D2"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C3",
+   "setting": "the type of lc_otp_vendor_test_o, otp_ctrl_pkg::lc_otp_vendor_test_req_t, exists (1 yes, 0 no)",
+   "requirements": [
+    "R3"
+   ],
+   "stated": 1,
+   "design": [
+    "D3",
+    "D4"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C4",
+   "setting": "esc_scrap_state0_tx_i is declared as prim_esc_pkg::esc_tx_t (1 yes, 0 no)",
+   "requirements": [
+    "R4"
+   ],
+   "stated": 1,
+   "design": [
+    "D5"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C5",
+   "setting": "jtag_i is an input (1 yes, 0 no)",
+   "requirements": [
+    "R5"
+   ],
+   "stated": 1,
+   "design": [
+    "D6"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C6",
+   "setting": "lc_clk_byp_req_o is an output (1 yes, 0 no)",
+   "requirements": [
+    "R6"
+   ],
+   "stated": 1,
+   "design": [
+    "D7"
+   ],
+   "label": "agrees"
+  }
+ ],
+ "generated_from_same_input": "D1 to D7 are hand-written RTL. R1 to R6 are hand-written; the inter-module signal list that reggen generates into the same document is a separate, generated block and is not used.",
+ "finding": "Two acknowledgements that lc_ctrl receives, from the clock manager and from the non-volatile memory controllers, are listed as outputs; their names end in _i and the RTL declares them as inputs. The vendor-test request is listed with a type, otp_ctrl_pkg::lc_otp_vendor_test_req_t, that does not exist; the port's type is otp_macro_pkg::otp_test_req_t. For the escalation port the table gives the request type esc_tx_t, which is what the alert handler drives, while the RTL declares the port with the response type esc_rx_t (and its partner _rx_o with esc_tx_t); both structs are two bits wide, so the design works, and here the table describes the intent better than the declaration. The two control rows agree.",
+ "missing_information": "None for the ports. Whether a lint tool flags the swapped escalation types was not checked.",
+ "ambiguities": [
+  "C4: the disagreement is in the design's declaration rather than the documentation; the same holds for esc_scrap_state1 and for otp_manuf_state_i, which is declared as a device ID."
+ ],
+ "out_of_scope": [
+  "The other 30 rows.",
+  "The generated inter-module signal list."
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "schema": 2,
+ "id": "024",
+ "title": "rv_core_ibex: one table, two directions for the same port",
+ "module": "rv_core_ibex",
+ "opentitan_repository": "https://github.com/lowRISC/opentitan",
+ "opentitan_revision": "0ea5236fe749e70ba18f56ba19c4be982ef46da7",
+ "conditions": [
+  "An integrator connecting the processor wrapper's register interface.",
+  "Each setting is encoded as 1 if the statement about the design holds and 0 if it does not."
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "file": "hw/top_earlgrey/ip_autogen/rv_core_ibex/doc/interfaces.md",
+   "line": 105,
+   "text": "`cfg_tl_d_i`            | `output`  | `tlul_pkg::tl_h2d_t`                                  | Outgoing data tlul request for peripheral registers.",
+   "note": "Signal table, first pair."
+  },
+  {
+   "id": "R2",
+   "file": "hw/top_earlgrey/ip_autogen/rv_core_ibex/doc/interfaces.md",
+   "line": 106,
+   "text": "`cfg_tl_d_o`            | `input`   | `tlul_pkg::tl_d2h_t`"
+  },
+  {
+   "id": "R3",
+   "file": "hw/top_earlgrey/ip_autogen/rv_core_ibex/doc/interfaces.md",
+   "line": 113,
+   "text": "`cfg_tl_d_i`            | `input`   | `tlul_pkg::tl_h2d_t`                                  | Incoming configuration bus request.",
+   "note": "Second pair, same table."
+  },
+  {
+   "id": "R4",
+   "file": "hw/top_earlgrey/ip_autogen/rv_core_ibex/doc/interfaces.md",
+   "line": 114,
+   "text": "`cfg_tl_d_o`            | `output`  | `tlul_pkg::tl_d2h_t`"
+  }
+ ],
+ "design": [
+  {
+   "id": "D1",
+   "kind": "line",
+   "file": "hw/top_earlgrey/ip_autogen/rv_core_ibex/rtl/rv_core_ibex.sv",
+   "line": 130,
+   "text": "input  tlul_pkg::tl_h2d_t cfg_tl_d_i,",
+   "value": 1,
+   "note": "An input: the request into the wrapper's registers."
+  },
+  {
+   "id": "D2",
+   "kind": "line",
+   "file": "hw/top_earlgrey/ip_autogen/rv_core_ibex/rtl/rv_core_ibex.sv",
+   "line": 131,
+   "text": "output tlul_pkg::tl_d2h_t cfg_tl_d_o,",
+   "value": 1,
+   "note": "An output: the response."
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "setting": "cfg_tl_d_i is an input (1 yes, 0 no), first row",
+   "requirements": [
+    "R1"
+   ],
+   "stated": 0,
+   "design": [
+    "D1"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C2",
+   "setting": "cfg_tl_d_o is an output (1 yes, 0 no), first row",
+   "requirements": [
+    "R2"
+   ],
+   "stated": 0,
+   "design": [
+    "D2"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C3",
+   "setting": "cfg_tl_d_i is an input (1 yes, 0 no), second row",
+   "requirements": [
+    "R3"
+   ],
+   "stated": 1,
+   "design": [
+    "D1"
+   ],
+   "label": "agrees"
+  },
+  {
+   "id": "C4",
+   "setting": "cfg_tl_d_o is an output (1 yes, 0 no), second row",
+   "requirements": [
+    "R4"
+   ],
+   "stated": 1,
+   "design": [
+    "D2"
+   ],
+   "label": "agrees"
+  }
+ ],
+ "generated_from_same_input": "D1 and D2 are in rv_core_ibex.sv, rendered for Earl Grey from the hand-written template. R1 to R4 are in the rendered document, from a hand-written template.",
+ "finding": "The table lists the register interface twice. The first pair calls the request an outgoing output and the response an incoming input, as if the wrapper were the host on this bus; the second pair, eight lines below in the same table, gives the directions the RTL has. The first pair describes the bus from the wrong side: the wrapper is a device on its configuration bus (the _d in the name), so it receives requests.",
+ "missing_information": "None.",
+ "ambiguities": [
+  "The first pair's descriptions (\"peripheral registers\") might have been meant for a host port to the peripherals; the processor's data port to the peripherals is cored_tl_h, listed separately."
+ ],
+ "out_of_scope": [
+  "The other 28 rows."
+ ]
+}

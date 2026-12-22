@@ -1,11 +1,11 @@
 # The review tool against the labeled reference cases
 
-Each labeled claim of cases 001 to 020 is compared with what `review.py scan` reports for the requirement lines the claim comes from.
+Each labeled claim of cases 001 to 031 is compared with what `review.py scan` reports for the requirement lines the claim comes from.
 
 - Same outcome as the label: 4
 - Different outcome: 1
 - Requirement not found by the tool: 10
-- Outside the tool's scope (not a reset value): 84
+- Outside the tool's scope (not a reset value): 129
 
 | Claim | Setting | Label | Tool | Result |
 |---|---|---|---|---|
@@ -108,6 +108,51 @@ Each labeled claim of cases 001 to 020 is compared with what `review.py scan` re
 | 020-C1 | MemSizeRam counts bytes (1 yes, 0 no), as stated at the earlier revision | disagrees | - | outside scope |
 | 020-C2 | MemSizeRam counts bytes (1 yes, 0 no), as stated at the case's revision | agrees | - | outside scope |
 | 020-C3 | InstSize counts bytes (1 yes, 0 no) | agrees | - | outside scope |
+| 021-C1 | the type of keymgr_key_i is in keymgr_dpe's package (1 yes, 0 no) | disagrees | - | outside scope |
+| 021-C2 | keymgr_key_i comes from the keymgr_dpe key manager (1 yes, 0 no) | agrees | - | outside scope |
+| 021-C3 | keymgr_key_i is an input (1 yes, 0 no) | agrees | - | outside scope |
+| 022-C1 | lc_clk_byp_ack_i is an output (1 yes, 0 no) | disagrees | - | outside scope |
+| 022-C2 | lc_nvm_rma_ack_i is an output (1 yes, 0 no) | disagrees | - | outside scope |
+| 022-C3 | the type of lc_otp_vendor_test_o, otp_ctrl_pkg::lc_otp_vendor_test_req_t, exists (1 yes, 0 no) | disagrees | - | outside scope |
+| 022-C4 | esc_scrap_state0_tx_i is declared as prim_esc_pkg::esc_tx_t (1 yes, 0 no) | disagrees | - | outside scope |
+| 022-C5 | jtag_i is an input (1 yes, 0 no) | agrees | - | outside scope |
+| 022-C6 | lc_clk_byp_req_o is an output (1 yes, 0 no) | agrees | - | outside scope |
+| 023-C1 | default of AlertAsyncOn | disagrees | - | outside scope |
+| 023-C2 | Earl Grey's value of AlertAsyncOn | disagrees | - | outside scope |
+| 023-C3 | default of IdcodeValue | agrees | - | outside scope |
+| 023-C4 | Earl Grey's value of IdcodeValue | disagrees | - | outside scope |
+| 024-C1 | cfg_tl_d_i is an input (1 yes, 0 no), first row | disagrees | - | outside scope |
+| 024-C2 | cfg_tl_d_o is an output (1 yes, 0 no), first row | disagrees | - | outside scope |
+| 024-C3 | cfg_tl_d_i is an input (1 yes, 0 no), second row | agrees | - | outside scope |
+| 024-C4 | cfg_tl_d_o is an output (1 yes, 0 no), second row | agrees | - | outside scope |
+| 025-C1 | default of NumBkdrTgts | disagrees | - | outside scope |
+| 025-C2 | NumBkdrTgts in Earl Grey's CW340 FPGA top | disagrees | - | outside scope |
+| 025-C3 | default of MaxWordWidthDiv32 | agrees | - | outside scope |
+| 026-C1 | every Earl Grey sram_ctrl instance has InstrExec = 1 (1 yes, 0 no) | disagrees | - | outside scope |
+| 026-C2 | default of InstrExec | agrees | - | outside scope |
+| 026-C3 | the type of otp_en_sram_ifetch_i is otp_ctrl_pkg's (1 yes, 0 no) | disagrees | - | outside scope |
+| 027-C1 | default of AsyncOn in prim_alert_sender | disagrees | - | outside scope |
+| 027-C2 | default of AsyncOn in prim_alert_receiver | agrees | - | outside scope |
+| 028-C1 | prim_flash has a port named flash_test_mode_a_i (1 yes, 0 no) | disagrees | - | outside scope |
+| 028-C2 | the test-mode port is an input (1 yes, 0 no) | disagrees | - | outside scope |
+| 028-C3 | the test-voltage port is an input (1 yes, 0 no) | disagrees | - | outside scope |
+| 028-C4 | prim_flash has an output flash_alert_po (1 yes, 0 no) | disagrees | - | outside scope |
+| 028-C5 | clk_i is an input (1 yes, 0 no) | agrees | - | outside scope |
+| 028-C6 | tl_i is an input (1 yes, 0 no) | agrees | - | outside scope |
+| 029-C1 | rom_ctrl has a parameter RndCnstRomNonce (1 yes, 0 no) | disagrees | - | outside scope |
+| 029-C2 | rom_ctrl has a parameter RndCnstRomKey (1 yes, 0 no) | disagrees | - | outside scope |
+| 029-C3 | default ROM size in bytes | agrees | - | outside scope |
+| 029-C4 | Earl Grey's ROM size in bytes | agrees | - | outside scope |
+| 030-C1 | the type of edn_o is otp_edn_req_t (1 yes, 0 no) | disagrees | - | outside scope |
+| 030-C2 | the type of edn_i is otp_edn_rsp_t (1 yes, 0 no) | disagrees | - | outside scope |
+| 030-C3 | the alert handler has localparams named EscCntWidth and AccuCntWidth (1 yes, 0 no) | disagrees | - | outside scope |
+| 030-C4 | width of the escalation counters in Earl Grey, in bits | agrees | - | outside scope |
+| 030-C5 | width of the accumulation counters in Earl Grey, in bits | agrees | - | outside scope |
+| 031-C1 | the interface has parameters named CmdWidth, ErrWidth and PwrSeqWidth (1 yes, 0 no) | disagrees | - | outside scope |
+| 031-C2 | width of the OTP command in Earl Grey, in bits | agrees | - | outside scope |
+| 031-C3 | width of the error code in Earl Grey, in bits | agrees | - | outside scope |
+| 031-C4 | number of OTP words in Earl Grey | disagrees | - | outside scope |
+| 031-C5 | width of an OTP word in Earl Grey, in bits | agrees | - | outside scope |
 
 ## Statements the tool found outside the reference cases (7)
 

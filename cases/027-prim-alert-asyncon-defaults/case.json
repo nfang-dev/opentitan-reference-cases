@@ -1,0 +1,83 @@
+{
+ "schema": 2,
+ "id": "027",
+ "title": "prim: the default of AsyncOn in the alert sender and receiver",
+ "module": "prim",
+ "opentitan_repository": "https://github.com/lowRISC/opentitan",
+ "opentitan_revision": "0ea5236fe749e70ba18f56ba19c4be982ef46da7",
+ "conditions": [
+  "A designer instantiating an alert sender or receiver without setting AsyncOn.",
+  "OpenTitan's IPs pass AsyncOn explicitly, so the default applies only where a designer leaves it out."
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "file": "hw/top_earlgrey/ip_autogen/alert_handler/doc/theory_of_operation.md",
+   "line": 39,
+   "text": "`AsyncOn`      | `1'b0` (`1'b1`)  |",
+   "note": "Parameter table: default (max)."
+  },
+  {
+   "id": "R2",
+   "file": "hw/top_earlgrey/ip_autogen/alert_handler/doc/theory_of_operation.md",
+   "line": 34,
+   "text": "The next table lists free parameters in the `prim_alert_sender` and",
+   "note": "The sentence introducing the table; it continues \"`prim_alert receiver` submodules.\""
+  }
+ ],
+ "design": [
+  {
+   "id": "D1",
+   "kind": "line",
+   "file": "hw/ip/prim/rtl/prim_alert_sender.sv",
+   "line": 48,
+   "text": "parameter bit AsyncOn = 1'b1,",
+   "value": 1
+  },
+  {
+   "id": "D2",
+   "kind": "line",
+   "file": "hw/ip/prim/rtl/prim_alert_receiver.sv",
+   "line": 37,
+   "text": "parameter bit AsyncOn = 1'b0,",
+   "value": 0
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "setting": "default of AsyncOn in prim_alert_sender",
+   "requirements": [
+    "R1",
+    "R2"
+   ],
+   "stated": 0,
+   "design": [
+    "D1"
+   ],
+   "label": "disagrees"
+  },
+  {
+   "id": "C2",
+   "setting": "default of AsyncOn in prim_alert_receiver",
+   "requirements": [
+    "R1",
+    "R2"
+   ],
+   "stated": 0,
+   "design": [
+    "D2"
+   ],
+   "label": "agrees"
+  }
+ ],
+ "generated_from_same_input": "D1 and D2 are hand-written. R1 and R2 are in the alert handler document rendered for Earl Grey from a hand-written template; the table is the same for every top level.",
+ "finding": "The table gives one default for AsyncOn in both primitives. The receiver's default matches it, but the sender's default is the opposite: a sender instantiated without AsyncOn assumes an asynchronous crossing and adds synchronizers. Both defaults are safe in one direction or the other, so the effect is on area and latency rather than function, but a designer relying on the table would expect the sender to be synchronous by default.",
+ "missing_information": "When the two defaults came to differ was not traced; at the earlier revision (2026-05-01) the table and both defaults are already as they are at the case's revision.",
+ "ambiguities": [
+  "Which default is intended is not stated anywhere; the case records only that the table does not hold for the sender."
+ ],
+ "out_of_scope": [
+  "The alert handler's own localparams (case 030)."
+ ]
+}

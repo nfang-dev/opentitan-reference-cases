@@ -98,3 +98,5 @@ RESULT: 3 agree, 2 disagree, 0 unresolved; all outcomes match the recorded label
 ## Status
 
 R2 and R3 are still present on OpenTitan's `master` branch as of 2026-11-28, where Earl Grey has 70 alerts (still a 7-bit alert ID), and the case gives the same outcomes there. Not reported upstream.
+
+The same holds on `master` as of 2026-12-21: the text is unchanged and Earl Grey has 70 alerts.

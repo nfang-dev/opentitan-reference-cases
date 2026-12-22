@@ -103,3 +103,5 @@ RESULT: 5 agree, 2 disagree, 0 unresolved; all outcomes match the recorded label
 ## Status
 
 R3 and R4 are still present on OpenTitan's `master` branch as of 2026-11-28, and the case gives the same outcomes there. Not reported upstream.
+
+On `master` as of 2026-12-21, the section Escalation Handling has been rewritten: it names the two escalation receivers `esc_scrap_state0` and `esc_scrap_state1` and says that either one moves the FSM into `EscalateSt`. R3 and R4 are gone, so the two disagreements are resolved there ([`revisions/`](../../revisions/README.md)).

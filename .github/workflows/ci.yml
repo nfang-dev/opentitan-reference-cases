@@ -19,6 +19,10 @@ jobs:
           python reports/methods.py --out methods.md --json methods.json
           diff -u reports/methods.md methods.md
           diff -u reports/methods.json methods.json
+      - name: Re-generate the numbers of the v0.3.0 baseline comparison and compare
+        run: |
+          python reports/baseline.py --out baseline.md
+          diff -u reports/baseline-v0.3.0.md baseline.md
 
   recheck-cases:
     runs-on: ubuntu-latest

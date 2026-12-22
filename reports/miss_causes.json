@@ -1,0 +1,13 @@
+{
+ "about": "For each disagreement in the reference cases that no automated method flags, what disagrees, what kind of requirement it is, and what a check would need to find it. Readings by the author, 2026-12-21.",
+ "claims": {
+  "004-C1": {"what": "One sentence says the root key can be latched only once; three other sentences and the control logic allow loading it again.", "kind": "statements that contradict each other", "needs": "comparing statements about the same operation with each other and with hand-written control logic"},
+  "013-C2": {"what": "The ping timer uses 24 bits of the LFSR state, a width that fits a larger alert count than Earl Grey's.", "kind": "value that depends on the top-level configuration", "needs": "evaluating widths from top-level parameters, and knowing which text a template renders unchanged"},
+  "013-C3": {"what": "Bits [23:16] select the alert to ping; Earl Grey needs 7 bits, not 8.", "kind": "value that depends on the top-level configuration", "needs": "as 013-C2"},
+  "014-C4": {"what": "A parameter table gives 3 PRINCE half rounds for Earl Grey; only one of the four SRAM instances uses 3.", "kind": "table entry, value per instance below the top level", "needs": "following parameters through submodule instances (sram_ctrl to prim_ram_1p_scr)"},
+  "018-C2": {"what": "The README's range of digest registers for SHA-2 384 is one register too long.", "kind": "range in prose", "needs": "computing the range from the digest size and comparing it with the register description's text"},
+  "019-C2": {"what": "A section describes an escalation input, esc_wipe_secrets, the design does not have.", "kind": "behavior: ports and state machine", "needs": "checking port names named in prose, not only in tables"},
+  "019-C3": {"what": "The same section says one escalation input leaves the life cycle state unchanged; both move the FSM.", "kind": "behavior: ports and state machine", "needs": "reading which inputs move a state machine"},
+  "031-C4": {"what": "The OTP interface table gives Earl Grey 1024 words; Earl Grey's generated macro package gives 1032.", "kind": "table entry, value from a generated package", "needs": "taking Earl Grey's value from a generated package when the module is not instantiated at the top level"}
+ }
+}
