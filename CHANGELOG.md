@@ -2,7 +2,7 @@
 
 All versions use OpenTitan revision [`0ea5236fe749`](https://github.com/lowRISC/opentitan/tree/0ea5236fe749e70ba18f56ba19c4be982ef46da7) (2026-11-03).
 
-## v0.3.0 (2026-12-21)
+## v0.3.0 (2026-12-28)
 
 Tables, descriptions that run over several paragraphs, and successive revisions; eleven new reference cases; a baseline comparison and error analysis.
 
