@@ -1,0 +1,21 @@
+opentitan-reference-cases
+Copyright 2026 Nan Fang
+
+This repository quotes short excerpts of the documentation and design files of
+the OpenTitan(R) project (https://www.opentitan.org,
+https://github.com/lowRISC/opentitan): the lines the reference cases cite, the
+sentences and table rows in the committed results of the checks, and file
+paths and line numbers. Each excerpt names the OpenTitan file, line and
+revision it comes from. OpenTitan is licensed under the Apache License,
+Version 2.0, and its NOTICE reads in part:
+
+  The OpenTitan Project
+  Copyright 2024 lowRISC contributors (OpenTitan project).
+
+  This product includes hardware and/or software developed as part of the
+  OpenTitan(R) project (https://www.opentitan.org,
+  https://github.com/lowRISC/opentitan).
+
+No OpenTitan source file is copied into this repository; the scripts fetch
+OpenTitan from its own repository when they run. This project is not
+affiliated with or endorsed by lowRISC or the OpenTitan project.

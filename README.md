@@ -148,4 +148,5 @@ It is evaluated against the labeled cases and on every statement in the document
 ## License
 
 Apache-2.0. Copyright 2026 Nan Fang.
+The cases and results quote short excerpts of OpenTitan's documentation and design files, which are also Apache-2.0, each with its file, line and revision; [NOTICE](NOTICE) gives OpenTitan's attribution. No OpenTitan file is copied into this repository.
 Not affiliated with or endorsed by lowRISC or the OpenTitan project.
